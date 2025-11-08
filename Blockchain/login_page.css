@@ -1,0 +1,34 @@
+:root {
+    /* Use Poppins for this page via existing CSS variable */
+    --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"
+    }
+/* Login page tweaks (reuse global tokens/utilities) */
+.logo-img {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    box-shadow: var(--shadow-0)
+    }
+/* Make primary actions comfortably tappable */
+.login-form-container .btn {
+    min-height: 42px
+    }
+#biometricBtn .fa-fingerprint {
+    font-size: 1.1rem
+    }
+/* Biometric availability state helpers */
+.biometric-available #biometricNote {
+    display: none
+    }
+.biometric-available #biometricBtn {
+    display: block !important
+    }
+/* Alert spacing inside the form */
+#formAlert {
+    margin-top: 4px;
+    margin-bottom: 8px
+    }
+/* Improve input group button contrast on light backgrounds */
+.input-group > .btn.btn-light {
+    border: 1px solid var(--border-color)
+    }

@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Certification Update | BHT Regulator
+  </title>
+  <!-- Brand Typography: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" referrerpolicy="no-referrer" rel="stylesheet">
+   <!-- Site Theme CSS -->
+   <link href="style.css" rel="stylesheet">
+    <!-- Page-specific CSS -->
+    <link href="certification_update.css" rel="stylesheet"/>
+    <!-- SweetAlert2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.min.css" rel="stylesheet"/>
+    <style>
+     /* Sidebar color/style as provided (kept inline to preserve cross-page consistency for this shared component) */
+    :root{--primary:#0000FF;--secondary:#FFFF00;}
+    #regSidebar{background:var(--primary);color:#fff;}
+    #regSidebar .nav-link{color:#fff;border-radius:.375rem;}
+    #regSidebar .nav-link:hover{background:rgba(255,255,255,0.15);}
+    #regSidebar .nav-link.active{background:var(--secondary);color:#000;font-weight:600;}
+    #regHeader.navbar{background:var(--primary)!important;}
+    #regFooter a{color:#6c757d;text-decoration:none;}
+    #regFooter a:hover{color:#000;}
+    </style>
+   </link>
+  </link>
+ </head>
+ <body>
+  <div class="d-flex flex-column min-vh-100" style="font-family: 'Poppins', var(--font-sans);">
+   <!-- Header (Common Component) -->
+   <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" id="regHeader">
+    <div class="container-fluid">
+     <button aria-controls="offcanvasReg" aria-label="Open menu" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#offcanvasReg" data-bs-toggle="offcanvas" type="button">
+      <i class="fas fa-bars">
+      </i>
+     </button>
+     <a class="navbar-brand fw-bold" href="./regulator_dashboard.html">
+      BHT
+     </a>
+     <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
+      <div class="input-group">
+       <span class="input-group-text bg-white">
+        <i class="fas fa-search">
+        </i>
+       </span>
+       <input aria-label="Search" class="form-control" placeholder="Search Batch ID for Audit..." type="search"/>
+      </div>
+     </form>
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item me-2">
+       <a class="btn btn-warning text-dark" href="./certification_update.html">
+        <i class="fas fa-certificate me-1">
+        </i>
+        Certify
+       </a>
+      </li>
+      <li class="nav-item me-2 position-relative">
+       <a aria-label="Notifications" class="nav-link position-relative" href="./regulator_dashboard.html#alerts">
+        <i class="fas fa-bell">
+        </i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+         5
+        </span>
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#">
+        <img alt="Regulator Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/regavatar/32/32'" src="https://via.placeholder.com/32"/>
+        <span>
+         Regulator
+        </span>
+       </a>
+       <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="#">
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item text-danger" href="./login_page.html">
+          Logout
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </div>
+   </nav>
+   <!-- Main Section: Sidebar + Content -->
+   <div class="container-fluid flex-grow-1 d-flex p-0">
+    <!-- Left Sidebar (Common Component) - shown on lg and up -->
+    <div class="d-none d-lg-flex">
+     <div class="d-flex flex-column flex-shrink-0 p-3" id="regSidebar" style="width:260px;min-height:100vh;">
+      <div class="d-flex align-items-center mb-3">
+       <span class="fs-5 fw-bold text-white">
+        <i class="fas fa-gavel me-2">
+        </i>
+        BHT
+       </span>
+      </div>
+      <div class="d-flex align-items-center mb-3">
+       <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/regavatar40/40/40'" src="https://via.placeholder.com/40"/>
+       <div>
+        <div class="fw-semibold">
+         Regulator Name
+        </div>
+        <small class="text-light opacity-75">
+         Regulatory Agent
+        </small>
+       </div>
+      </div>
+      <hr class="text-light opacity-25"/>
+      <ul class="nav nav-pills flex-column mb-auto">
+       <li class="nav-item">
+        <a class="nav-link" href="./regulator_dashboard.html">
+         <i class="fas fa-gavel me-2">
+         </i>
+         Dashboard
+        </a>
+       </li>
+       <li>
+        <a class="nav-link" href="./batch_details.html">
+         <i class="fas fa-search me-2">
+         </i>
+         Search &amp; Audit
+        </a>
+       </li>
+       <li>
+        <a aria-controls="certGroup" aria-expanded="true" class="nav-link active" data-bs-toggle="collapse" href="#certGroup" role="button">
+         <i class="fas fa-certificate me-2">
+         </i>
+         Certifications
+        </a>
+        <div class="collapse show" id="certGroup">
+         <ul class="nav flex-column ms-3 mt-1">
+          <li>
+           <a class="nav-link active" href="./certification_update.html">
+            <span class="badge bg-success me-2">
+             New
+            </span>
+            Issue/Revoke
+           </a>
+          </li>
+         </ul>
+        </div>
+       </li>
+       <li>
+        <a class="nav-link" href="./regulator_dashboard.html#alerts">
+         <i class="fas fa-exclamation-triangle me-2">
+         </i>
+         Compliance Alerts
+        </a>
+       </li>
+      </ul>
+      <div class="mt-auto pt-3 border-top border-light opacity-25">
+       <a class="nav-link" href="#">
+        <i class="fas fa-cog me-2">
+        </i>
+        Settings
+       </a>
+       <a class="nav-link" href="./login_page.html">
+        <i class="fas fa-sign-out-alt me-2">
+        </i>
+        Logout
+       </a>
+      </div>
+     </div>
+    </div>
+    <!-- Content Area -->
+    <main class="main-panel flex-grow-1">
+     <!-- Breadcrumb -->
+     <nav aria-label="breadcrumb" class="breadcrumb">
+      <ol class="breadcrumb m-0">
+       <li class="breadcrumb-item">
+        <a href="./regulator_dashboard.html">
+         Regulator
+        </a>
+       </li>
+       <li class="breadcrumb-item">
+        <a href="./batch_details.html">
+         Batch Details
+        </a>
+       </li>
+       <li aria-current="page" class="breadcrumb-item active">
+        Certification Update
+       </li>
+      </ol>
+     </nav>
+     <!-- Page Header -->
+     <div class="page-header">
+      <div class="d-flex align-items-center gap-2">
+       <h1 class="page-title m-0">
+        <i class="fa-solid fa-certificate me-2 text-warning">
+        </i>
+        Certification Update
+       </h1>
+       <span class="badge bg-info text-dark">
+        Blockchain-Backed
+       </span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+       <button class="btn btn-light" id="openAsModalBtn">
+        <i class="fa-regular fa-window-restore me-1">
+        </i>
+        Open as Modal
+       </button>
+       <a class="btn btn-outline-primary" href="./batch_details.html">
+        <i class="fa-solid fa-arrow-left me-1">
+        </i>
+        Back to Batch
+       </a>
+      </div>
+     </div>
+     <!-- System Feedback placeholder -->
+     <div class="alert alert-info d-none" id="systemFeedback" role="alert">
+      <i class="fa-solid fa-circle-info me-1">
+      </i>
+      System message goes here.
+     </div>
+     <!-- Certification Management Form Card -->
+     <section aria-labelledby="certFormTitle" class="card app-card mb-4">
+      <div class="card-header">
+       <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-leaf text-success">
+        </i>
+        <h2 class="title m-0" id="certFormTitle">
+         Manage Certification
+        </h2>
+       </div>
+       <div>
+        <span class="text-muted small">
+         All actions are recorded immutably
+        </span>
+       </div>
+      </div>
+      <div class="card-body">
+       <!-- Batch Summary Header -->
+       <div class="row g-3 align-items-center mb-3" id="batchSummary">
+        <div class="col-md-4">
+         <div class="d-flex flex-column">
+          <span class="text-muted small">
+           Batch ID
+          </span>
+          <span class="fw-bold" id="batchIdText">
+           BATCH-2026-000182
+          </span>
+         </div>
+        </div>
+        <div class="col-md-4">
+         <div class="d-flex flex-column">
+          <span class="text-muted small">
+           Herb
+          </span>
+          <span class="fw-bold" id="herbNameText">
+           Ashwagandha
+          </span>
+         </div>
+        </div>
+        <div class="col-md-4">
+         <div class="d-flex flex-column">
+          <span class="text-muted small">
+           Current Status
+          </span>
+          <span class="badge rounded-pill bg-secondary" id="currentStatusBadge">
+           Pending Review
+          </span>
+         </div>
+        </div>
+       </div>
+       <hr/>
+       <!-- Certification Action Panel -->
+       <div class="mb-3">
+        <label class="form-label fw-semibold">
+         Select Action
+        </label>
+        <div aria-label="Certification action selector" class="btn-group action-toggle" role="group">
+         <input autocomplete="off" class="btn-check" id="actionIssue" name="certAction" type="radio" value="Issue"/>
+         <label class="btn btn-outline-success" for="actionIssue">
+          <i class="fa-solid fa-check-circle me-1">
+          </i>
+          Issue Certification
+         </label>
+         <input autocomplete="off" class="btn-check" id="actionSuspend" name="certAction" type="radio" value="Suspend"/>
+         <label class="btn btn-outline-warning" for="actionSuspend">
+          <i class="fa-solid fa-pause-circle me-1">
+          </i>
+          Suspend
+         </label>
+         <input autocomplete="off" class="btn-check" id="actionRevoke" name="certAction" type="radio" value="Revoke"/>
+         <label class="btn btn-outline-danger" for="actionRevoke">
+          <i class="fa-solid fa-ban me-1">
+          </i>
+          Revoke
+         </label>
+        </div>
+        <div class="form-text">
+         Choose the appropriate action after verifying audit evidence.
+        </div>
+       </div>
+       <!-- Justification Section -->
+       <div class="mb-3">
+        <label class="form-label" for="justificationText">
+         Justification
+         <span class="text-danger">
+          *
+         </span>
+        </label>
+        <textarea class="form-control" id="justificationText" placeholder="Provide a clear justification for this action..." required="" rows="4"></textarea>
+        <div class="form-text">
+         Required. This note will be permanently recorded.
+        </div>
+       </div>
+       <!-- Digital Signature Section -->
+       <div class="row g-3 mb-3">
+        <div class="col-md-4">
+         <label class="form-label" for="sigMethod">
+          Signature Method
+         </label>
+         <select class="form-select" id="sigMethod">
+          <option selected="" value="hsm">
+           HSM / Secure Key
+          </option>
+          <option value="pem">
+           Upload .pem
+          </option>
+          <option value="wallet">
+           Hardware Wallet
+          </option>
+         </select>
+        </div>
+        <div class="col-md-4">
+         <label class="form-label" for="regId">
+          Regulator ID
+         </label>
+         <input class="form-control" id="regId" readonly="" type="text" value="REG-0942-AC">
+         </input>
+        </div>
+        <div class="col-md-4">
+         <label class="form-label" for="pin">
+          Authorization PIN
+         </label>
+         <div class="input-group">
+          <input aria-describedby="togglePin" class="form-control" id="pin" placeholder="Enter secure PIN" type="password">
+           <button aria-label="Show/Hide PIN" class="btn btn-outline-secondary" id="togglePin" type="button">
+            <i class="fa-regular fa-eye">
+            </i>
+           </button>
+          </input>
+         </div>
+         <div class="form-text">
+          Used locally to sign the transaction. Not stored.
+         </div>
+        </div>
+       </div>
+       <!-- Submission Controls -->
+       <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-primary" disabled="" id="submitBtn">
+         <span class="submit-label">
+          <i class="fa-solid fa-shield-halved me-1">
+          </i>
+          Sign &amp; Submit
+         </span>
+         <span class="submit-spinner d-none">
+          <span aria-hidden="true" class="spinner-border spinner-border-sm me-1" role="status">
+          </span>
+          Submitting...
+         </span>
+        </button>
+        <button class="btn btn-light" id="cancelBtn">
+         Cancel
+        </button>
+        <div class="ms-auto d-flex align-items-center gap-2">
+         <span class="text-muted small">
+          Last updated:
+         </span>
+         <span class="small" id="lastUpdated">
+          —
+         </span>
+        </div>
+       </div>
+      </div>
+     </section>
+     <!-- Batch Audit Snapshot & Activity -->
+     <div class="row g-4">
+      <!-- Chart Card -->
+      <div class="col-12 col-xl-6">
+       <div class="card h-100">
+        <div class="card-header">
+         <div class="d-flex align-items-center gap-2">
+          <i class="fa-solid fa-chart-line text-primary">
+          </i>
+          <span class="widget-title">
+           Quality Checks Over Time
+          </span>
+         </div>
+         <div class="text-muted small">
+          Interactive chart with tooltips
+         </div>
+        </div>
+        <div class="card-body">
+         <canvas height="200" id="qcChart">
+         </canvas>
+         <div class="mt-2 small text-muted">
+          Hover to inspect values. Pinch-zoom/scroll to explore.
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Audit Trail Table -->
+      <div class="col-12 col-xl-6">
+       <div class="card h-100">
+        <div class="card-header">
+         <div class="d-flex align-items-center gap-2">
+          <i class="fa-solid fa-list-check text-success">
+          </i>
+          <span class="widget-title">
+           Audit Trail
+          </span>
+         </div>
+         <div class="d-flex align-items-center gap-2">
+          <div class="input-group input-group-sm" style="max-width: 260px;">
+           <span class="input-group-text bg-white">
+            <i class="fa-solid fa-magnifying-glass">
+            </i>
+           </span>
+           <input class="form-control" id="auditSearch" placeholder="Search user, action, tx..." type="search">
+           </input>
+          </div>
+          <select class="form-select form-select-sm" id="actionFilter" style="max-width: 180px;">
+           <option value="">
+            All Actions
+           </option>
+           <option>
+            Issue
+           </option>
+           <option>
+            Revoke
+           </option>
+           <option>
+            Suspend
+           </option>
+           <option>
+            QC Pass
+           </option>
+           <option>
+            QC Fail
+           </option>
+          </select>
+         </div>
+        </div>
+        <div class="card-body p-0">
+         <div class="table-responsive">
+          <table class="table table-theme table-hover mb-0 align-middle" id="auditTable">
+           <thead>
+            <tr>
+             <th class="sortable" data-sort="date">
+              Date
+              <i class="fa-solid fa-sort text-muted">
+              </i>
+             </th>
+             <th class="sortable" data-sort="action">
+              Action
+              <i class="fa-solid fa-sort text-muted">
+              </i>
+             </th>
+             <th class="sortable" data-sort="user">
+              User
+              <i class="fa-solid fa-sort text-muted">
+              </i>
+             </th>
+             <th>
+              Justification
+             </th>
+             <th>
+              Tx Hash
+             </th>
+             <th class="sortable" data-sort="block">
+              Block
+              <i class="fa-solid fa-sort text-muted">
+              </i>
+             </th>
+            </tr>
+           </thead>
+           <tbody>
+            <!-- Mock rows -->
+            <tr>
+             <td data-date="2026-05-02T09:15:00Z">
+              02 May 2026, 09:15
+             </td>
+             <td>
+              <span class="badge bg-success-subtle text-success border">
+               QC Pass
+              </span>
+             </td>
+             <td data-user="auditor.jlee">
+              auditor.jlee
+             </td>
+             <td>
+              Moisture within 7% threshold
+             </td>
+             <td>
+              <code>
+               0x8f2a...92cd
+              </code>
+             </td>
+             <td class="text-end" data-block="1052391">
+              1,052,391
+             </td>
+            </tr>
+            <tr>
+             <td data-date="2026-05-01T16:42:00Z">
+              01 May 2026, 16:42
+             </td>
+             <td>
+              <span class="badge bg-danger-subtle text-danger border">
+               QC Fail
+              </span>
+             </td>
+             <td data-user="lab.nair">
+              lab.nair
+             </td>
+             <td>
+              Aflatoxin slightly elevated
+             </td>
+             <td>
+              <code>
+               0xb17c...aa01
+              </code>
+             </td>
+             <td class="text-end" data-block="1051883">
+              1,051,883
+             </td>
+            </tr>
+            <tr>
+             <td data-date="2026-04-28T12:02:00Z">
+              28 Apr 2026, 12:02
+             </td>
+             <td>
+              <span class="badge bg-warning-subtle text-warning border">
+               Suspend
+              </span>
+             </td>
+             <td data-user="reg.singh">
+              reg.singh
+             </td>
+             <td>
+              Awaiting confirmatory test
+             </td>
+             <td>
+              <code>
+               0x91de...a0e3
+              </code>
+             </td>
+             <td class="text-end" data-block="1049074">
+              1,049,074
+             </td>
+            </tr>
+            <tr>
+             <td data-date="2026-04-15T10:20:00Z">
+              15 Apr 2026, 10:20
+             </td>
+             <td>
+              <span class="badge bg-success-subtle text-success border">
+               Issue
+              </span>
+             </td>
+             <td data-user="reg.hernandez">
+              reg.hernandez
+             </td>
+             <td>
+              Meets BIS standards
+             </td>
+             <td>
+              <code>
+               0xa0fe...c9b4
+              </code>
+             </td>
+             <td class="text-end" data-block="1040120">
+              1,040,120
+             </td>
+            </tr>
+            <tr>
+             <td data-date="2026-04-10T08:41:00Z">
+              10 Apr 2026, 08:41
+             </td>
+             <td>
+              <span class="badge bg-danger-subtle text-danger border">
+               Revoke
+              </span>
+             </td>
+             <td data-user="reg.hernandez">
+              reg.hernandez
+             </td>
+             <td>
+              Detected adulteration
+             </td>
+             <td>
+              <code>
+               0xd10a...77fe
+              </code>
+             </td>
+             <td class="text-end" data-block="1036889">
+              1,036,889
+             </td>
+            </tr>
+            <tr>
+             <td data-date="2026-04-01T15:05:00Z">
+              01 Apr 2026, 15:05
+             </td>
+             <td>
+              <span class="badge bg-success-subtle text-success border">
+               QC Pass
+              </span>
+             </td>
+             <td data-user="auditor.krao">
+              auditor.krao
+             </td>
+             <td>
+              Microbial within limits
+             </td>
+             <td>
+              <code>
+               0x7b2e...11df
+              </code>
+             </td>
+             <td class="text-end" data-block="1031210">
+              1,031,210
+             </td>
+            </tr>
+           </tbody>
+          </table>
+         </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+         <div class="small text-muted">
+          Showing 1–6 of 18
+         </div>
+         <nav aria-label="Audit pagination">
+          <ul class="pagination pagination-sm mb-0">
+           <li class="page-item disabled">
+            <span class="page-link">
+             Previous
+            </span>
+           </li>
+           <li class="page-item active">
+            <a class="page-link" href="#">
+             1
+            </a>
+           </li>
+           <li class="page-item">
+            <a class="page-link" href="#">
+             2
+            </a>
+           </li>
+           <li class="page-item">
+            <a class="page-link" href="#">
+             3
+            </a>
+           </li>
+           <li class="page-item">
+            <a class="page-link" href="#">
+             Next
+            </a>
+           </li>
+          </ul>
+         </nav>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Support/Help -->
+     <div class="alert alert-warning mt-4" role="alert">
+      <i class="fa-solid fa-triangle-exclamation me-2">
+      </i>
+      Only authorized regulators can perform certification updates. All transactions are signed and recorded on-chain.
+     </div>
+    </main>
+   </div>
+   <!-- Footer (Common Component) -->
+   <footer class="bg-light border-top py-2 mt-auto" id="regFooter">
+    <div class="container-fluid d-flex justify-content-between align-items-center small">
+     <div>
+      <span class="fw-bold" style="color:#0000FF;">
+       BHT
+      </span>
+      © 2026
+     </div>
+     <div class="d-flex align-items-center gap-3">
+      <a href="#">
+       Terms
+      </a>
+      <a href="#">
+       Privacy
+      </a>
+      <a class="btn btn-outline-primary btn-sm" href="./regulator_dashboard.html#alerts">
+       <i class="fas fa-exclamation-triangle me-1">
+       </i>
+       Alerts
+      </a>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <!-- Offcanvas (Mobile Sidebar) -->
+  <div aria-labelledby="offcanvasRegLabel" class="offcanvas offcanvas-start" id="offcanvasReg" tabindex="-1">
+   <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasRegLabel">
+     <i class="fas fa-gavel me-2">
+     </i>
+     BHT Menu
+    </h5>
+    <button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body">
+    <div class="d-flex align-items-center mb-3">
+     <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/regavatar40/40/40'" src="https://via.placeholder.com/40"/>
+     <div>
+      <div class="fw-semibold">
+       Regulator Name
+      </div>
+      <small class="text-muted">
+       Regulatory Agent
+      </small>
+     </div>
+    </div>
+    <hr/>
+    <ul class="nav nav-pills flex-column mb-auto">
+     <li class="nav-item">
+      <a class="nav-link" href="./regulator_dashboard.html">
+       <i class="fas fa-gavel me-2">
+       </i>
+       Dashboard
+      </a>
+     </li>
+     <li>
+      <a class="nav-link" href="./batch_details.html">
+       <i class="fas fa-search me-2">
+       </i>
+       Search &amp; Audit
+      </a>
+     </li>
+     <li class="mb-2">
+      <span class="text-muted small d-block mb-1">
+       <i class="fas fa-certificate me-2">
+       </i>
+       Certifications
+      </span>
+      <a class="nav-link" href="./certification_update.html">
+       <span class="badge bg-success me-2">
+        New
+       </span>
+       Issue/Revoke
+      </a>
+     </li>
+     <li>
+      <a class="nav-link" href="./regulator_dashboard.html#alerts">
+       <i class="fas fa-exclamation-triangle me-2">
+       </i>
+       Compliance Alerts
+      </a>
+     </li>
+    </ul>
+    <hr/>
+    <a class="nav-link" href="#">
+     <i class="fas fa-cog me-2">
+     </i>
+     Settings
+    </a>
+    <a class="nav-link" href="./login_page.html">
+     <i class="fas fa-sign-out-alt me-2">
+     </i>
+     Logout
+    </a>
+   </div>
+  </div>
+  <!-- Toasts Container -->
+  <div class="position-fixed top-0 end-0 p-3" style="z-index: 1080">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-primary border-0" id="liveToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      <i class="fa-solid fa-circle-info me-2">
+      </i>
+      Action completed.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Required JS Libraries -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.all.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js">
+  </script>
+  <script>
+   // Initialize tooltips
+const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+tooltipTriggerList.map(function(tooltipTriggerEl) {
+    return new bootstrap.Tooltip(tooltipTriggerEl)
+});
+
+// Toggle PIN visibility
+const pinInput = document.getElementById('pin');
+const togglePinBtn = document.getElementById('togglePin');
+togglePinBtn?.addEventListener('click', () => {
+    if (!pinInput) return;
+    const icon = togglePinBtn.querySelector('i');
+    if (pinInput.type === 'password') {
+        pinInput.type = 'text';
+        icon?.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+        pinInput.type = 'password';
+        icon?.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+});
+
+// Status badge coloring based on current status
+const currentStatusBadge = document.getElementById('currentStatusBadge');
+const statusText = (currentStatusBadge?.textContent || 'Pending').toLowerCase();
+if (currentStatusBadge) {
+    currentStatusBadge.classList.remove('bg-secondary');
+    if (statusText.includes('certified') || statusText.includes('issue')) {
+        currentStatusBadge.classList.add('bg-success');
+        currentStatusBadge.textContent = 'Certified';
+    } else if (statusText.includes('revoke')) {
+        currentStatusBadge.classList.add('bg-danger');
+        currentStatusBadge.textContent = 'Revoked';
+    } else if (statusText.includes('suspend') || statusText.includes('pending')) {
+        currentStatusBadge.classList.add('bg-warning');
+        currentStatusBadge.textContent = 'Suspended';
+    } else {
+        currentStatusBadge.classList.add('bg-secondary');
+    }
+}
+
+// Form validation: enable submit when action selected and justification entered
+const submitBtn = document.getElementById('submitBtn');
+const justification = document.getElementById('justificationText');
+const actionRadios = document.querySelectorAll('input[name="certAction"]');
+
+function isFormValid() {
+    const actionSelected = Array.from(actionRadios).some(r => r.checked);
+    const justificationProvided = (justification?.value.trim().length || 0) > 10; // minimum 10 chars
+    const pinOk = (pinInput?.value.trim().length || 0) >= 4; // minimal PIN length
+    return actionSelected && justificationProvided && pinOk;
+}
+
+function updateSubmitState() {
+    if (!submitBtn) return;
+    submitBtn.disabled = !isFormValid();
+}
+actionRadios.forEach(r => r.addEventListener('change', updateSubmitState));
+justification?.addEventListener('input', updateSubmitState);
+pinInput?.addEventListener('input', updateSubmitState);
+
+// Submit handler with SweetAlert2 and simulated API
+const lastUpdated = document.getElementById('lastUpdated');
+
+function setSubmitting(isSubmitting) {
+    const label = submitBtn?.querySelector('.submit-label');
+    const spinner = submitBtn?.querySelector('.submit-spinner');
+    if (!submitBtn || !label || !spinner) return;
+    if (isSubmitting) {
+        submitBtn.disabled = true;
+        label.classList.add('d-none');
+        spinner.classList.remove('d-none');
+    } else {
+        label.classList.remove('d-none');
+        spinner.classList.add('d-none');
+        updateSubmitState();
+    }
+}
+
+submitBtn?.addEventListener('click', async (e) => {
+    e.preventDefault();
+    if (!isFormValid()) return;
+    const selectedAction = Array.from(actionRadios).find(r => r.checked)?.value || '';
+    const batchId = document.getElementById('batchIdText')?.textContent?.trim() || '';
+    const note = justification?.value.trim() || '';
+
+    const confirm = await Swal.fire({
+        title: 'Confirm Transaction',
+        html: `<div class="text-start">` +
+            `<div><strong>Action:</strong> ${selectedAction}</div>` +
+            `<div><strong>Batch:</strong> ${batchId}</div>` +
+            `<div class="mt-2 small text-muted">Your digital signature will be applied and the transaction sent to the blockchain.</div>` +
+            `</div>`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, sign & submit',
+        cancelButtonText: 'Cancel',
+        focusConfirm: false
+    });
+    if (!confirm.isConfirmed) return;
+
+    try {
+        setSubmitting(true);
+        // Simulate backend call
+        await new Promise(res => setTimeout(res, 1400));
+        const fakeTx = '0x' + Math.random().toString(16).slice(2, 8) + '...' + Math.random().toString(16).slice(2, 8);
+
+        Swal.fire({
+            title: 'Transaction Submitted',
+            html: `<div class="text-start">` +
+                `<div>Batch <code>${batchId}</code> updated to <strong>${selectedAction}</strong>.</div>` +
+                `<div class="mt-2">Tx Hash: <code>${fakeTx}</code></div>` +
+                `<div class="small text-muted mt-1">A permanent audit event has been logged.</div>` +
+                `</div>`,
+            icon: 'success',
+            confirmButtonText: 'Done'
+        });
+        if (lastUpdated) lastUpdated.textContent = new Date().toLocaleString();
+        // Optionally refresh audit table with a new row
+    } catch (err) {
+        Swal.fire({
+            title: 'Submission Failed',
+            text: 'Please try again later.',
+            icon: 'error'
+        });
+    } finally {
+        setSubmitting(false);
+    }
+});
+
+// Cancel behavior
+document.getElementById('cancelBtn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    Swal.fire({
+        title: 'Cancel Changes?',
+        text: 'Your unsaved changes will be lost.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Discard',
+        cancelButtonText: 'Keep Editing'
+    }).then(res => {
+        if (res.isConfirmed) window.location.href = './batch_details.html';
+    });
+});
+
+// Open as Modal example using SweetAlert2
+document.getElementById('openAsModalBtn')?.addEventListener('click', () => {
+    Swal.fire({
+        title: 'Certification Update',
+        html: `<div class="text-start">` +
+            `<div class="mb-2"><strong>Batch:</strong> BATCH-2026-000182</div>` +
+            `<div class="mb-2"><strong>Herb:</strong> Ashwagandha</div>` +
+            `<div class="mb-2"><strong>Status:</strong> <span class="badge bg-warning">Suspended</span></div>` +
+            `<div class="small text-muted">Use the main form on the page to submit changes.</div>` +
+            `</div>`,
+        icon: 'info',
+        confirmButtonText: 'Close'
+    });
+});
+
+// Bootstrap Toast helper
+function showToast(message, variant = 'primary') {
+    const toast = document.getElementById('liveToast');
+    if (!toast) return;
+    toast.className = `toast align-items-center text-bg-${variant} border-0`;
+    toast.querySelector('.toast-body').innerHTML = `<i class="fa-solid fa-circle-info me-2"></i>${message}`;
+    new bootstrap.Toast(toast).show();
+}
+
+// Audit table sorting and filtering
+const auditTable = document.getElementById('auditTable');
+const auditSearch = document.getElementById('auditSearch');
+const actionFilter = document.getElementById('actionFilter');
+let sortState = {
+    key: 'date',
+    dir: 'desc'
+};
+
+document.querySelectorAll('#auditTable thead th.sortable').forEach(th => {
+    th.style.cursor = 'pointer';
+    th.addEventListener('click', () => {
+        const key = th.getAttribute('data-sort');
+        if (!key) return;
+        if (sortState.key === key) sortState.dir = (sortState.dir === 'asc' ? 'desc' : 'asc');
+        else {
+            sortState.key = key;
+            sortState.dir = 'asc';
+        }
+        sortAudit();
+    });
+});
+
+function sortAudit() {
+    const tbody = auditTable.querySelector('tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const dir = sortState.dir === 'asc' ? 1 : -1;
+    rows.sort((a, b) => {
+        if (sortState.key === 'date') {
+            const av = new Date(a.querySelector('[data-date]')?.getAttribute('data-date') || 0).getTime();
+            const bv = new Date(b.querySelector('[data-date]')?.getAttribute('data-date') || 0).getTime();
+            return (av - bv) * dir;
+        }
+        if (sortState.key === 'block') {
+            const av = parseInt(a.querySelector('[data-block]')?.getAttribute('data-block') || '0', 10);
+            const bv = parseInt(b.querySelector('[data-block]')?.getAttribute('data-block') || '0', 10);
+            return (av - bv) * dir;
+        }
+        if (sortState.key === 'user') {
+            const av = (a.querySelector('[data-user]')?.getAttribute('data-user') || '').toLowerCase();
+            const bv = (b.querySelector('[data-user]')?.getAttribute('data-user') || '').toLowerCase();
+            return av.localeCompare(bv) * dir;
+        }
+        if (sortState.key === 'action') {
+            const av = (a.children[1]?.innerText || '').toLowerCase();
+            const bv = (b.children[1]?.innerText || '').toLowerCase();
+            return av.localeCompare(bv) * dir;
+        }
+        return 0;
+    });
+    rows.forEach(r => tbody.appendChild(r));
+}
+
+function filterAudit() {
+    const q = (auditSearch?.value || '').toLowerCase();
+    const f = (actionFilter?.value || '').toLowerCase();
+    const rows = auditTable.querySelectorAll('tbody tr');
+    rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const action = (row.children[1]?.innerText || '').toLowerCase();
+        const matchesQuery = q === '' || text.includes(q);
+        const matchesFilter = f === '' || action.includes(f);
+        row.style.display = (matchesQuery && matchesFilter) ? '' : 'none';
+    });
+}
+auditSearch?.addEventListener('input', filterAudit);
+actionFilter?.addEventListener('change', filterAudit);
+
+// Initialize chart
+const ctx = document.getElementById('qcChart');
+if (ctx) {
+    // Simple line + area chart
+    const data = {
+        labels: ['Apr 01', 'Apr 10', 'Apr 15', 'Apr 28', 'May 01', 'May 02'],
+        datasets: [{
+            label: 'QC Score',
+            data: [78, 62, 85, 70, 60, 88],
+            fill: true,
+            backgroundColor: 'rgba(0, 153, 210, 0.15)',
+            borderColor: 'rgba(0, 153, 210, 1)',
+            tension: 0.3,
+            pointRadius: 3
+        }]
+    };
+    const qcChart = new Chart(ctx, {
+        type: 'line',
+        data,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    enabled: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    suggestedMax: 100
+                }
+            }
+        }
+    });
+}
+
+// Initial state
+updateSubmitState();
+sortAudit();
+  </script>
+ </body>
+</html>

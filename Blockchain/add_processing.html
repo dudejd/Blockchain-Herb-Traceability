@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Add Processing Information • Herb Traceability
+  </title>
+  <!-- Brand Typography: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <!-- Font Awesome 6 -->
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+   <!-- SweetAlert2 -->
+   <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.min.css" rel="stylesheet"/>
+   <!-- Site Theme CSS (provided) -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page-specific CSS -->
+   <link href="add_processing.css" rel="stylesheet"/>
+  </link>
+ </head>
+ <body>
+  <!-- Processor Header (common component) -->
+  <style>
+   .processor-header { background: var(--primary); color:#fff; }
+    .processor-header .navbar-brand { color:#fff; font-weight:600; }
+    .processor-header .btn-toggle { color:#fff; }
+    .processor-header .action-btn:hover { background: var(--secondary); color:#000; }
+  </style>
+  <header class="processor-header">
+   <nav class="navbar navbar-expand-lg navbar-dark px-3">
+    <button aria-controls="processorSidebar" aria-label="Toggle navigation" class="btn btn-link text-white d-lg-none me-2 btn-toggle" id="sidebarToggleBtn" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand" href="./user_dashboard.html">
+     <i class="fas fa-leaf me-2">
+     </i>
+     Herb Traceability
+    </a>
+    <div class="ms-auto d-flex align-items-center gap-2">
+     <a class="btn btn-outline-light action-btn" href="./batch_details.html">
+      <i class="fas fa-qrcode me-1">
+      </i>
+      Scan
+     </a>
+     <a class="btn btn-outline-light action-btn" href="./add_processing.html">
+      <i class="fas fa-tools me-1">
+      </i>
+      Add Processing
+     </a>
+     <div class="dropdown">
+      <button class="btn btn-outline-light dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+       <i class="far fa-user-circle">
+       </i>
+       <span id="headerUserName">
+        {{userName}}
+       </span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="#profile">
+         <i class="fas fa-user me-2">
+         </i>
+         Profile
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#settings">
+         <i class="fas fa-cog me-2">
+         </i>
+         Settings
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item text-danger" href="./login_page.html">
+         <i class="fas fa-sign-out-alt me-2">
+         </i>
+         Logout
+        </a>
+       </li>
+      </ul>
+     </div>
+    </div>
+   </nav>
+  </header>
+  <!-- Processor Sidebar (common component) -->
+  <style>
+   .processor-sidebar { width: 280px; background:#ffffff; border-right:1px solid #e9ecef; position:fixed; top:0; bottom:0; left:0; z-index:1030; transform:translateX(-100%); transition:transform .3s ease; }
+    .processor-sidebar.show { transform:translateX(0); }
+    .processor-sidebar .sidebar-brand { background: var(--primary); color:#fff; padding:1rem; display:flex; align-items:center; gap:.5rem; }
+    .processor-sidebar .profile { padding:1rem; border-bottom:1px solid #f1f3f5; }
+    .processor-sidebar .avatar { width:40px; height:40px; border-radius:50%; background:#e9ecef; display:inline-flex; align-items:center; justify-content:center; color:#6c757d; }
+    .processor-sidebar .nav-link { color:#0d6efd; border-radius:.375rem; }
+    .processor-sidebar .nav-link:hover { background: rgba(255,255,0,.25); color:#000; }
+    .processor-sidebar .nav-link.active { background: var(--primary); color:#fff; }
+    @media (min-width:992px){ .processor-sidebar { transform:translateX(0); } }
+  </style>
+  <aside class="processor-sidebar d-lg-block" id="processorSidebar">
+   <div class="sidebar-brand">
+    <i class="fas fa-industry">
+    </i>
+    <span>
+     Processor Console
+    </span>
+   </div>
+   <div class="profile d-flex align-items-center gap-2">
+    <div class="avatar">
+     <i class="far fa-user">
+     </i>
+    </div>
+    <div>
+     <div class="fw-semibold" id="sidebarUserName">
+      {{userName}}
+     </div>
+     <div class="text-muted small">
+      Herb Processor
+     </div>
+    </div>
+   </div>
+   <nav class="nav flex-column p-3">
+    <a class="nav-link" href="./user_dashboard.html">
+     <i class="fas fa-home me-2">
+     </i>
+     Dashboard
+    </a>
+    <a class="nav-link" href="./batch_details.html">
+     <i class="fas fa-qrcode me-2">
+     </i>
+     Scan &amp; Verify
+    </a>
+    <a class="nav-link active" href="./add_processing.html">
+     <i class="fas fa-tools me-2">
+     </i>
+     Add Processing
+    </a>
+    <a class="nav-link" href="#qc">
+     <i class="fas fa-vials me-2">
+     </i>
+     Quality Control
+    </a>
+    <div class="mt-3">
+     <div class="text-muted text-uppercase small mb-1">
+      Shortcuts
+     </div>
+     <a class="nav-link" href="#audit">
+      <i class="fas fa-clipboard-check me-2">
+      </i>
+      Audit Readiness
+     </a>
+    </div>
+   </nav>
+  </aside>
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+   <div class="container-fluid">
+    <!-- Breadcrumbs -->
+    <nav aria-label="breadcrumb" class="pt-3">
+     <ol class="breadcrumb mb-2">
+      <li class="breadcrumb-item">
+       <a href="./user_dashboard.html">
+        Dashboard
+       </a>
+      </li>
+      <li class="breadcrumb-item">
+       <a href="./batch_details.html" id="breadcrumbBatchLink">
+        Batch Details
+       </a>
+      </li>
+      <li aria-current="page" class="breadcrumb-item active">
+       Add Processing
+      </li>
+     </ol>
+    </nav>
+    <!-- Page Header -->
+    <div class="page-header mb-3">
+     <div class="d-flex align-items-center gap-3">
+      <h1 class="page-title mb-0">
+       <i class="fas fa-tools text-primary me-2">
+       </i>
+       Add Processing Information
+      </h1>
+      <span class="badge-soft info" id="currentStatusBadge">
+       Status: Loading...
+      </span>
+     </div>
+     <div aria-label="View switcher" class="view-switcher" role="group">
+      <div class="option active" title="Form view">
+       <i class="fa-solid fa-list-check me-1">
+       </i>
+       Form
+      </div>
+      <div class="option" title="Logs">
+       <i class="fa-solid fa-clock-rotate-left me-1">
+       </i>
+       Logs
+      </div>
+     </div>
+    </div>
+    <!-- System feedback area -->
+    <div class="alert alert-info d-none" id="systemAlertArea" role="alert">
+     <i class="fa-solid fa-circle-info me-2">
+     </i>
+     <span id="systemAlertText">
+      Loading batch details...
+     </span>
+    </div>
+    <!-- Batch Summary Header Card -->
+    <section aria-labelledby="batchSummaryHeading" class="card mb-4">
+     <div class="card-header">
+      <div class="d-flex align-items-center justify-content-between w-100">
+       <h2 class="widget-title mb-0" id="batchSummaryHeading">
+        Batch Summary
+       </h2>
+       <div>
+        <button class="btn btn-light btn-sm" id="refreshBatchBtn">
+         <i class="fa-solid fa-rotate me-1">
+         </i>
+         Refresh
+        </button>
+       </div>
+      </div>
+     </div>
+     <div class="card-body">
+      <div class="row g-3 align-items-center">
+       <div class="col-md-8">
+        <div class="row g-3">
+         <div class="col-12 col-sm-6">
+          <div class="text-muted small">
+           Batch ID
+          </div>
+          <div class="fw-semibold skeleton" id="batchIdDisplay">
+          </div>
+         </div>
+         <div class="col-12 col-sm-6">
+          <div class="text-muted small">
+           Herb Type
+          </div>
+          <div class="fw-semibold skeleton" id="herbNameDisplay">
+          </div>
+         </div>
+         <div class="col-12 col-sm-6">
+          <div class="text-muted small">
+           Current Status
+          </div>
+          <div class="fw-semibold skeleton" id="currentStatusDisplay">
+          </div>
+         </div>
+         <div class="col-12 col-sm-6">
+          <div class="text-muted small">
+           Harvest Date
+          </div>
+          <div class="fw-semibold skeleton" id="harvestDateDisplay">
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="col-md-4 d-flex justify-content-md-end justify-content-start">
+        <img alt="Herb" class="rounded border" height="140" id="herbImage" onerror="this.onerror=null;this.src='https://picsum.photos/id/237/220/140';" src="https://picsum.photos/seed/herb/220/140" width="220"/>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- Processing Data Form (Accordion sections) -->
+    <form id="processingForm" novalidate="">
+     <div class="accordion mb-4" id="processingAccordion">
+      <!-- Processing Details -->
+      <div class="accordion-item">
+       <h2 class="accordion-header" id="headingDetails">
+        <button aria-controls="collapseDetails" aria-expanded="true" class="accordion-button" data-bs-target="#collapseDetails" data-bs-toggle="collapse" type="button">
+         <i class="fa-solid fa-clipboard-list me-2 text-primary">
+         </i>
+         Processing Details
+        </button>
+       </h2>
+       <div aria-labelledby="headingDetails" class="accordion-collapse collapse show" data-bs-parent="#processingAccordion" id="collapseDetails">
+        <div class="accordion-body">
+         <div class="mb-3">
+          <label class="form-label" for="processingStepInput">
+           Describe Processing Activities
+           <span class="text-danger">
+            *
+           </span>
+          </label>
+          <textarea class="form-control" id="processingStepInput" maxlength="500" placeholder="Describe the processing activities..." required=""></textarea>
+          <div class="d-flex justify-content-between">
+           <div class="invalid-feedback">
+            Please describe the processing step (max 500 characters).
+           </div>
+           <small class="text-muted">
+            <span id="stepCharCount">
+             0
+            </span>
+            /500
+           </small>
+          </div>
+         </div>
+         <div class="row g-3">
+          <div class="col-md-6">
+           <label class="form-label" for="processingDateInput">
+            Processing Date
+            <span class="text-danger">
+             *
+            </span>
+           </label>
+           <input class="form-control" id="processingDateInput" required="" type="date"/>
+           <div class="invalid-feedback" id="dateInvalidFeedback">
+            Please choose a valid date (not in the future, after harvest date).
+           </div>
+          </div>
+          <div class="col-md-6">
+           <label class="form-label" for="technicianNameInput">
+            Technician Name
+           </label>
+           <input class="form-control" id="technicianNameInput" placeholder="e.g., A. Rivera" type="text"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Quality Control -->
+      <div class="accordion-item">
+       <h2 class="accordion-header" id="headingQC">
+        <button aria-controls="collapseQC" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapseQC" data-bs-toggle="collapse" type="button">
+         <i class="fa-solid fa-vial-circle-check me-2 text-success">
+         </i>
+         Quality Control
+        </button>
+       </h2>
+       <div aria-labelledby="headingQC" class="accordion-collapse collapse" data-bs-parent="#processingAccordion" id="collapseQC">
+        <div class="accordion-body">
+         <div class="row g-3">
+          <div class="col-md-6">
+           <label class="form-label" for="testTypeSelect">
+            Test Type
+            <span class="text-danger">
+             *
+            </span>
+           </label>
+           <select class="form-select" id="testTypeSelect" required="">
+            <option disabled="" selected="" value="">
+             Select a test type
+            </option>
+           </select>
+           <div class="invalid-feedback">
+            Please select a QC test type.
+           </div>
+          </div>
+          <div class="col-12">
+           <label class="form-label" for="testResultInput">
+            Test Results
+            <span class="text-danger">
+             *
+            </span>
+           </label>
+           <textarea class="form-control" id="testResultInput" placeholder="Enter lab results and observations..." required=""></textarea>
+           <div class="invalid-feedback">
+            Please provide the test results.
+           </div>
+          </div>
+         </div>
+         <!-- Document Uploader -->
+         <div class="mt-3">
+          <label class="form-label" for="labReportInput">
+           Upload Lab Report
+          </label>
+          <input accept=".pdf,.jpg,.jpeg,.png" class="form-control" id="labReportInput" multiple="" type="file"/>
+          <div class="form-text">
+           Allowed file types: pdf, jpg, png. Max size: 10 MB each.
+          </div>
+          <div class="text-danger small d-none mt-1" id="fileErrorText">
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-2" id="selectedFilesList">
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Status & Actions -->
+      <div class="accordion-item">
+       <h2 class="accordion-header" id="headingStatus">
+        <button aria-controls="collapseStatus" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapseStatus" data-bs-toggle="collapse" type="button">
+         <i class="fa-solid fa-traffic-light me-2 text-warning">
+         </i>
+         Status Update &amp; Actions
+        </button>
+       </h2>
+       <div aria-labelledby="headingStatus" class="accordion-collapse collapse" data-bs-parent="#processingAccordion" id="collapseStatus">
+        <div class="accordion-body">
+         <div class="row g-3 align-items-end">
+          <div class="col-md-6">
+           <label class="form-label" for="newStatusSelect">
+            Set New Batch Status
+            <span class="text-danger">
+             *
+            </span>
+           </label>
+           <select class="form-select" id="newStatusSelect" required="">
+            <option disabled="" selected="" value="">
+             Select new status
+            </option>
+           </select>
+           <div class="invalid-feedback">
+            Please select the next valid status.
+           </div>
+          </div>
+          <div class="col-md-6 d-flex gap-2 justify-content-md-end justify-content-start">
+           <button class="btn btn-light" id="cancelBtn" type="button">
+            <i class="fa-solid fa-circle-xmark me-1">
+            </i>
+            Cancel
+           </button>
+           <button class="btn btn-primary" disabled="" id="submitBtn" type="button">
+            <i class="fa-solid fa-signature me-1">
+            </i>
+            Sign and Submit to Blockchain
+           </button>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </form>
+    <!-- QC Trends Chart -->
+    <section class="card mb-4">
+     <div class="card-header">
+      <div class="d-flex align-items-center justify-content-between w-100">
+       <h2 class="widget-title mb-0">
+        QC Trends
+       </h2>
+       <div class="d-flex gap-2">
+        <button class="btn btn-sm btn-light" id="resetZoomBtn">
+         <i class="fa-solid fa-magnifying-glass-minus me-1">
+         </i>
+         Reset Zoom
+        </button>
+       </div>
+      </div>
+     </div>
+     <div class="card-body">
+      <div class="row g-3">
+       <div class="col-12 col-lg-8">
+        <canvas aria-label="Quality control potency trend chart" height="120" id="qcTrendChart" role="img">
+        </canvas>
+       </div>
+       <div class="col-12 col-lg-4">
+        <div class="metric-card">
+         <div class="metric-title">
+          Latest Potency
+         </div>
+         <div class="metric-value" id="latestPotencyVal">
+          --%
+         </div>
+         <div class="text-muted">
+          From last lab report
+         </div>
+        </div>
+        <div class="metric-card">
+         <div class="metric-title">
+          QC Pass Rate
+         </div>
+         <div class="metric-value" id="qcPassRateVal">
+          --%
+         </div>
+         <div class="text-muted">
+          Last 6 tests
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- Recent Processing Logs (Table) -->
+    <section class="card mb-5">
+     <div class="card-header">
+      <h2 class="widget-title mb-0">
+       Recent Processing Logs
+      </h2>
+     </div>
+     <div class="card-body">
+      <div class="row g-2 align-items-center mb-3">
+       <div class="col-12 col-md-6">
+        <div class="input-group">
+         <span class="input-group-text">
+          <i class="fa-solid fa-magnifying-glass">
+          </i>
+         </span>
+         <input class="form-control" id="logsSearchInput" placeholder="Search by step, technician or notes..." type="text"/>
+        </div>
+       </div>
+       <div class="col-12 col-md-3">
+        <select class="form-select" id="logsStatusFilter">
+         <option value="">
+          All Statuses
+         </option>
+         <option value="In-Processing">
+          In-Processing
+         </option>
+         <option value="QC-Pending">
+          QC-Pending
+         </option>
+         <option value="QC-Passed">
+          QC-Passed
+         </option>
+         <option value="QC-Failed">
+          QC-Failed
+         </option>
+        </select>
+       </div>
+       <div class="col-12 col-md-3 text-md-end">
+        <span class="text-muted small" id="paginationInfo">
+         1–6 of 24
+        </span>
+       </div>
+      </div>
+      <div class="table-responsive">
+       <table class="table table-theme" id="logsTable">
+        <thead>
+         <tr>
+          <th class="sortable" data-sort="date" scope="col">
+           Date
+           <i class="fa-solid fa-sort ms-1 text-muted">
+           </i>
+          </th>
+          <th class="sortable" data-sort="step" scope="col">
+           Processing Step
+           <i class="fa-solid fa-sort ms-1 text-muted">
+           </i>
+          </th>
+          <th scope="col">
+           Technician
+          </th>
+          <th class="sortable" data-sort="status" scope="col">
+           QC Status
+           <i class="fa-solid fa-sort ms-1 text-muted">
+           </i>
+          </th>
+          <th scope="col">
+           Notes
+          </th>
+          <th class="text-end" scope="col">
+           Actions
+          </th>
+         </tr>
+        </thead>
+        <tbody id="logsTableBody">
+         <!-- rows populated by JS -->
+        </tbody>
+       </table>
+      </div>
+      <div class="d-flex align-items-center justify-content-between mt-2">
+       <div class="text-muted small">
+        Showing page 1 of 4
+       </div>
+       <div aria-label="Pagination controls" class="btn-group" role="group">
+        <button class="btn btn-light btn-sm" disabled="">
+         <i class="fa-solid fa-chevron-left">
+         </i>
+        </button>
+        <button class="btn btn-light btn-sm active">
+         1
+        </button>
+        <button class="btn btn-light btn-sm">
+         2
+        </button>
+        <button class="btn btn-light btn-sm">
+         3
+        </button>
+        <button class="btn btn-light btn-sm">
+         4
+        </button>
+        <button class="btn btn-light btn-sm">
+         <i class="fa-solid fa-chevron-right">
+         </i>
+        </button>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div>
+  </main>
+  <!-- Processor Footer (common component) -->
+  <style>
+   .processor-footer { background:#f8f9fa; border-top:3px solid var(--primary); color:#6c757d; }
+    .processor-footer a { color:#0d6efd; text-decoration:none; }
+    .processor-footer a:hover { text-decoration:underline; }
+  </style>
+  <footer class="processor-footer py-3 px-3">
+   <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center gap-2">
+     <i class="fas fa-industry text-primary">
+     </i>
+     <span class="fw-semibold">
+      Processor
+     </span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <a href="#terms">
+      Terms
+     </a>
+     <a href="#privacy">
+      Privacy
+     </a>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <a class="btn btn-sm btn-outline-primary" href="./add_processing.html">
+      <i class="fas fa-tools me-1">
+      </i>
+      Log Step
+     </a>
+     <a class="btn btn-sm btn-outline-primary" href="#qc">
+      <i class="fas fa-vials me-1">
+      </i>
+      QC Log
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Toast Container -->
+  <div class="position-fixed top-0 end-0 p-3" style="z-index: 1080">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-primary border-0" id="globalToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      <i class="fa-solid fa-circle-check me-2">
+      </i>
+      <span id="toastMessage">
+       Loaded.
+      </span>
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Submitting Overlay -->
+  <div aria-hidden="true" class="submitting-overlay d-none" id="submittingOverlay">
+   <div class="overlay-content">
+    <div aria-hidden="true" class="spinner-border text-primary" role="status">
+    </div>
+    <div class="mt-2 fw-semibold">
+     Submitting to blockchain...
+    </div>
+   </div>
+  </div>
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- SweetAlert2 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.all.min.js">
+  </script>
+  <!-- Chart.js + Zoom plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.umd.min.js">
+  </script>
+  <script>
+   // Utilities
+function qs(sel, ctx = document) {
+    return ctx.querySelector(sel);
+}
+
+function qsa(sel, ctx = document) {
+    return Array.from(ctx.querySelectorAll(sel));
+}
+
+// Global mock state
+const state = {
+    currentUser: {
+        name: 'Alex Processor'
+    },
+    batch: null,
+    qcConfig: {
+        testTypes: []
+    },
+    validNextStatuses: [],
+    formDirty: false,
+    files: []
+};
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', () => {
+    // Map header/sidebar username
+    qs('#headerUserName').textContent = state.currentUser.name;
+    qs('#sidebarUserName').textContent = state.currentUser.name;
+
+    // Sidebar toggle on mobile
+    qs('#sidebarToggleBtn').addEventListener('click', () => {
+        qs('#processorSidebar').classList.toggle('show');
+    });
+
+    // Load initial data
+    loadInitialData();
+
+    // Hook up form interactivity
+    setupFormValidation();
+    setupUploader();
+    setupLogsTable();
+});
+
+function getParam(name, url = window.location.href) {
+    name = name.replace(/[\[\]]/g, '\\$&');
+    const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+        results = regex.exec(url);
+    if (!results) return null;
+    if (!results[2]) return '';
+    return decodeURIComponent(results[2].replace(/\+/g, ' '));
+}
+
+async function loadInitialData() {
+    showSystemAlert('Loading batch details...', 'info');
+    const batchId = getParam('batchId') || 'HB-2025-0012';
+
+    // Simulate parallel fetches
+    const [batch, testTypes] = await Promise.all([
+        mockFetchBatch(batchId),
+        mockFetchQCTestTypes()
+    ]);
+    state.batch = batch;
+    state.qcConfig.testTypes = testTypes;
+
+    // Populate UI
+    populateBatchSummary(batch);
+    populateTestTypes(testTypes);
+    populateNextStatuses(batch.currentStatus);
+    initQCChart();
+
+    // Update breadcrumbs
+    qs('#breadcrumbBatchLink').setAttribute('href', `./batch_details.html?batchId=${encodeURIComponent(batch.batchId)}`);
+
+    // Toast
+    showToast('Batch details loaded');
+    hideSystemAlert();
+}
+
+function populateBatchSummary(batch) {
+    const fields = [
+        ['#batchIdDisplay', batch.batchId],
+        ['#herbNameDisplay', batch.herbName],
+        ['#currentStatusDisplay', batch.currentStatus],
+        ['#harvestDateDisplay', formatDate(batch.harvestDate)]
+    ];
+    fields.forEach(([sel, val]) => {
+        const el = qs(sel);
+        el.classList.remove('skeleton');
+        el.textContent = val;
+    });
+    const badge = qs('#currentStatusBadge');
+    badge.textContent = `Status: ${batch.currentStatus}`;
+    badge.className = 'badge-soft ' + (batch.currentStatus.includes('QC-Failed') ? 'error' : batch.currentStatus.includes('QC-Passed') ? 'success' : 'info');
+    // Set date max to today
+    const today = new Date();
+    qs('#processingDateInput').setAttribute('max', today.toISOString().split('T')[0]);
+}
+
+function populateTestTypes(types) {
+    const select = qs('#testTypeSelect');
+    types.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = t.name;
+        select.appendChild(opt);
+    });
+}
+
+function populateNextStatuses(currentStatus) {
+    const select = qs('#newStatusSelect');
+    select.innerHTML = '<option value="" selected disabled>Select new status</option>';
+    const options = mockNextStatuses(currentStatus);
+    state.validNextStatuses = options;
+    options.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.value;
+        opt.textContent = s.label;
+        select.appendChild(opt);
+    });
+}
+
+function setupFormValidation() {
+    const stepInput = qs('#processingStepInput');
+    const dateInput = qs('#processingDateInput');
+    const testType = qs('#testTypeSelect');
+    const testResult = qs('#testResultInput');
+    const statusSelect = qs('#newStatusSelect');
+    const submitBtn = qs('#submitBtn');
+    const cancelBtn = qs('#cancelBtn');
+
+    // Char count and dirty flag
+    stepInput.addEventListener('input', () => {
+        qs('#stepCharCount').textContent = stepInput.value.length;
+        state.formDirty = true;
+        validateForm();
+    });
+    dateInput.addEventListener('change', () => {
+        state.formDirty = true;
+        validateForm();
+    });
+    testType.addEventListener('change', () => {
+        state.formDirty = true;
+        validateForm();
+    });
+    testResult.addEventListener('input', () => {
+        state.formDirty = true;
+        validateForm();
+    });
+    statusSelect.addEventListener('change', () => {
+        state.formDirty = true;
+        validateForm();
+    });
+    qs('#technicianNameInput').addEventListener('input', () => {
+        state.formDirty = true;
+    });
+
+    // Refresh batch
+    qs('#refreshBatchBtn').addEventListener('click', async () => {
+        showSystemAlert('Refreshing batch...', 'info');
+        const updated = await mockFetchBatch(state.batch.batchId);
+        state.batch = updated;
+        populateBatchSummary(updated);
+        populateNextStatuses(updated.currentStatus);
+        hideSystemAlert();
+        showToast('Batch updated');
+    });
+
+    // Cancel
+    cancelBtn.addEventListener('click', async () => {
+        if (!state.formDirty) {
+            window.history.length > 1 ? window.history.back() : window.location.assign('./batch_details.html');
+            return;
+        }
+        const res = await Swal.fire({
+            icon: 'warning',
+            title: 'Discard changes?',
+            text: 'You have unsaved changes. This action cannot be undone.',
+            showCancelButton: true,
+            confirmButtonText: 'Discard',
+            cancelButtonText: 'Keep editing'
+        });
+        if (res.isConfirmed) {
+            window.location.assign(`./batch_details.html?batchId=${encodeURIComponent(state.batch.batchId)}`);
+        }
+    });
+
+    // Submit
+    submitBtn.addEventListener('click', async () => {
+        if (!validateForm()) return;
+
+        const confirmRes = await Swal.fire({
+            icon: 'question',
+            title: 'Sign and submit?',
+            html: '<div class="text-start">This will commit the processing record to the blockchain and cannot be reversed.</div>',
+            showCancelButton: true,
+            confirmButtonText: 'Continue',
+            cancelButtonText: 'Cancel'
+        });
+        if (!confirmRes.isConfirmed) return;
+
+        const pinRes = await Swal.fire({
+            title: 'Enter your signature PIN',
+            input: 'password',
+            inputLabel: 'PIN',
+            inputPlaceholder: '••••',
+            inputAttributes: {
+                maxlength: 6
+            },
+            showCancelButton: true,
+            confirmButtonText: 'Sign',
+            inputValidator: (value) => !value ? 'PIN is required' : undefined
+        });
+        if (!pinRes.isConfirmed) return;
+
+        // Simulate submission
+        toggleSubmitting(true);
+        try {
+            const payload = collectFormData();
+            await mockSubmitToBlockchain(payload);
+            toggleSubmitting(false);
+            await Swal.fire({
+                icon: 'success',
+                title: 'Submitted',
+                text: 'Transaction confirmed on-chain.'
+            });
+            window.location.assign(`./batch_details.html?batchId=${encodeURIComponent(state.batch.batchId)}`);
+        } catch (e) {
+            toggleSubmitting(false);
+            Swal.fire({
+                icon: 'error',
+                title: 'Submission failed',
+                text: e?.message || 'Unexpected error'
+            });
+        }
+    });
+
+    function validateForm() {
+        const batch = state.batch || {};
+        let valid = true;
+
+        // Step description
+        if (!stepInput.value.trim() || stepInput.value.length > 500) {
+            stepInput.classList.add('is-invalid');
+            valid = false;
+        } else {
+            stepInput.classList.remove('is-invalid');
+        }
+
+        // Date validation: not future, after harvest date
+        const dateVal = dateInput.value;
+        const feedback = qs('#dateInvalidFeedback');
+        if (!dateVal) {
+            dateInput.classList.add('is-invalid');
+            valid = false;
+        } else {
+            const d = new Date(dateVal);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const harvest = batch.harvestDate ? new Date(batch.harvestDate) : null;
+            let dateOk = d <= today;
+            if (harvest) dateOk = dateOk && d >= harvest;
+            if (!dateOk) {
+                dateInput.classList.add('is-invalid');
+                valid = false;
+            } else {
+                dateInput.classList.remove('is-invalid');
+            }
+        }
+
+        // Test type
+        if (!qs('#testTypeSelect').value) {
+            qs('#testTypeSelect').classList.add('is-invalid');
+            valid = false;
+        } else {
+            qs('#testTypeSelect').classList.remove('is-invalid');
+        }
+
+        // Test results
+        if (!qs('#testResultInput').value.trim()) {
+            qs('#testResultInput').classList.add('is-invalid');
+            valid = false;
+        } else {
+            qs('#testResultInput').classList.remove('is-invalid');
+        }
+
+        // New status
+        if (!qs('#newStatusSelect').value) {
+            qs('#newStatusSelect').classList.add('is-invalid');
+            valid = false;
+        } else {
+            qs('#newStatusSelect').classList.remove('is-invalid');
+        }
+
+        qs('#submitBtn').disabled = !valid;
+        return valid;
+    }
+
+    function collectFormData() {
+        return {
+            batchId: state.batch.batchId,
+            processingDetails: {
+                description: qs('#processingStepInput').value.trim(),
+                date: qs('#processingDateInput').value,
+                technician: qs('#technicianNameInput').value.trim()
+            },
+            qcResults: {
+                testTypeId: qs('#testTypeSelect').value,
+                testResults: qs('#testResultInput').value.trim()
+            },
+            uploadedFiles: state.files.map(f => ({
+                name: f.name,
+                size: f.size,
+                type: f.type
+            })),
+            newBatchStatus: qs('#newStatusSelect').value
+        };
+    }
+}
+
+function setupUploader() {
+    const input = qs('#labReportInput');
+    const list = qs('#selectedFilesList');
+    const errorText = qs('#fileErrorText');
+    const MAX_BYTES = 10 * 1024 * 1024; // 10MB
+    const allowed = ['application/pdf', 'image/jpeg', 'image/png'];
+
+    input.addEventListener('change', () => {
+        errorText.classList.add('d-none');
+        const toAdd = Array.from(input.files);
+        for (const file of toAdd) {
+            if (!allowed.includes(file.type)) {
+                showFileError(`File type not allowed: ${file.name}`);
+                continue;
+            }
+            if (file.size > MAX_BYTES) {
+                showFileError(`File too large (>10MB): ${file.name}`);
+                continue;
+            }
+            state.files.push(file);
+        }
+        input.value = '';
+        renderFileList();
+    });
+
+    function showFileError(msg) {
+        errorText.textContent = msg;
+        errorText.classList.remove('d-none');
+    }
+
+    function renderFileList() {
+        list.innerHTML = '';
+        state.files.forEach((f, idx) => {
+            const pill = document.createElement('div');
+            pill.className = 'file-pill';
+            pill.innerHTML = `
+            <i class="fa-solid fa-file me-1"></i>
+            <span class="file-name" title="${f.name}">${truncate(f.name, 26)}</span>
+            <span class="text-muted small">(${prettyBytes(f.size)})</span>
+            <button type="button" class="btn btn-sm btn-light ms-2" aria-label="Remove file"><i class="fa-solid fa-xmark"></i></button>
+          `;
+            pill.querySelector('button').addEventListener('click', () => {
+                state.files.splice(idx, 1);
+                renderFileList();
+            });
+            list.appendChild(pill);
+        });
+    }
+}
+
+function setupLogsTable() {
+    const tbody = qs('#logsTableBody');
+    const searchInput = qs('#logsSearchInput');
+    const statusFilter = qs('#logsStatusFilter');
+    const rows = mockLogs();
+
+    let sortBy = 'date';
+    let sortDir = 'desc';
+    let filtered = [...rows];
+
+    function render() {
+        tbody.innerHTML = '';
+        const q = searchInput.value.toLowerCase();
+        const sf = statusFilter.value;
+
+        filtered = rows.filter(r => {
+            const matchesSearch = [r.step, r.technician, r.notes].join(' ').toLowerCase().includes(q);
+            const matchesStatus = !sf || r.status === sf;
+            return matchesSearch && matchesStatus;
+        }).sort((a, b) => {
+            const m = sortDir === 'asc' ? 1 : -1;
+            if (sortBy === 'date') return (new Date(a.date) - new Date(b.date)) * m;
+            if (sortBy === 'step') return a.step.localeCompare(b.step) * m;
+            if (sortBy === 'status') return a.status.localeCompare(b.status) * m;
+            return 0;
+        });
+
+        filtered.slice(0, 6).forEach(r => tbody.appendChild(renderRow(r)));
+        qs('#paginationInfo').textContent = `${filtered.length ? 1 : 0}–${Math.min(6, filtered.length)} of ${filtered.length}`;
+    }
+
+    function renderRow(r) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${formatDate(r.date)}</td>
+          <td>${r.step}</td>
+          <td>${r.technician}</td>
+          <td>${renderStatusBadge(r.status)}</td>
+          <td>${r.notes}</td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-light me-1" title="View"><i class="fa-solid fa-eye"></i></button>
+            <button class="btn btn-sm btn-light" title="Duplicate"><i class="fa-solid fa-copy"></i></button>
+          </td>
+        `;
+        return tr;
+    }
+
+    function renderStatusBadge(s) {
+        if (s === 'QC-Passed') return '<span class="badge-soft success">QC-Passed</span>';
+        if (s === 'QC-Failed') return '<span class="badge-soft error">QC-Failed</span>';
+        if (s === 'QC-Pending') return '<span class="badge-soft warning">QC-Pending</span>';
+        return '<span class="badge-soft info">In-Processing</span>';
+    }
+
+    searchInput.addEventListener('input', render);
+    statusFilter.addEventListener('change', render);
+    qsa('#logsTable thead th.sortable').forEach(th => {
+        th.style.cursor = 'pointer';
+        th.addEventListener('click', () => {
+            const key = th.getAttribute('data-sort');
+            if (sortBy === key) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+            else {
+                sortBy = key;
+                sortDir = 'asc';
+            }
+            render();
+        });
+    });
+
+    render();
+}
+
+// Charts
+let qcChart;
+
+function initQCChart() {
+    const ctx = qs('#qcTrendChart');
+    const data = mockQCSeries();
+    qs('#latestPotencyVal').textContent = `${data.values[data.values.length - 1]}%`;
+    const passRate = Math.round((data.values.filter(v => v >= 85).length / data.values.length) * 100);
+    qs('#qcPassRateVal').textContent = `${passRate}%`;
+
+    qcChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: data.labels,
+            datasets: [{
+                label: 'Potency %',
+                data: data.values,
+                borderColor: getComputedStyle(document.documentElement).getPropertyValue('--color-info') || '#0099D2',
+                backgroundColor: 'rgba(0,153,210,0.12)',
+                fill: true,
+                tension: 0.25,
+                pointRadius: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    suggestedMin: 70,
+                    suggestedMax: 100,
+                    ticks: {
+                        callback: v => v + '%'
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    enabled: true
+                },
+                zoom: {
+                    zoom: {
+                        wheel: {
+                            enabled: true
+                        },
+                        pinch: {
+                            enabled: true
+                        },
+                        mode: 'x'
+                    },
+                    pan: {
+                        enabled: true,
+                        mode: 'x'
+                    }
+                }
+            }
+        }
+    });
+
+    qs('#resetZoomBtn').addEventListener('click', () => qcChart.resetZoom());
+}
+
+// Submitting overlay
+function toggleSubmitting(show) {
+    qs('#submittingOverlay').classList.toggle('d-none', !show);
+}
+
+// Alerts/Toasts
+function showSystemAlert(text, type = 'info') {
+    const area = qs('#systemAlertArea');
+    area.classList.remove('d-none', 'alert-info', 'alert-success', 'alert-warning', 'alert-danger');
+    area.classList.add(`alert-${type}`);
+    qs('#systemAlertText').textContent = text;
+}
+
+function hideSystemAlert() {
+    qs('#systemAlertArea').classList.add('d-none');
+}
+
+function showToast(message) {
+    qs('#toastMessage').textContent = message;
+    const toast = new bootstrap.Toast(qs('#globalToast'));
+    toast.show();
+}
+
+// Mock APIs
+function mockFetchBatch(batchId) {
+    return new Promise(res => setTimeout(() => res({
+        batchId,
+        herbName: 'Chamomile',
+        currentStatus: 'In-Processing',
+        harvestDate: '2025-08-10'
+    }), 500));
+}
+
+function mockFetchQCTestTypes() {
+    return new Promise(res => setTimeout(() => res([{
+        id: 'potency',
+        name: 'Potency Test'
+    }, {
+        id: 'contaminants',
+        name: 'Contaminant Screen'
+    }, {
+        id: 'microbial',
+        name: 'Microbial Test'
+    }, {
+        id: 'moisture',
+        name: 'Moisture Content'
+    }]), 300));
+}
+
+function mockNextStatuses(current) {
+    if (current === 'Harvested') return [{
+        value: 'In-Processing',
+        label: 'In-Processing'
+    }];
+    if (current === 'In-Processing') return [{
+        value: 'QC-Pending',
+        label: 'QC-Pending'
+    }, {
+        value: 'On-Hold',
+        label: 'On-Hold'
+    }];
+    if (current === 'QC-Pending') return [{
+        value: 'QC-Passed',
+        label: 'QC-Passed'
+    }, {
+        value: 'QC-Failed',
+        label: 'QC-Failed'
+    }];
+    if (current === 'QC-Passed') return [{
+        value: 'Ready-for-Packaging',
+        label: 'Ready for Packaging'
+    }];
+    return [{
+        value: 'In-Processing',
+        label: 'In-Processing'
+    }];
+}
+
+function mockSubmitToBlockchain(payload) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            // 10% chance of failure
+            Math.random() < 0.9 ? resolve(true) : reject(new Error('Network congestion. Please retry.'));
+        }, 1600);
+    });
+}
+
+function mockQCSeries() {
+    const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'];
+    const values = [82, 85, 88, 86, 90, 92, 89];
+    return {
+        labels,
+        values
+    };
+}
+
+function mockLogs() {
+    return [{
+        date: '2025-08-20',
+        step: 'Drying',
+        technician: 'J. Chen',
+        status: 'In-Processing',
+        notes: 'Low heat for 8h'
+    }, {
+        date: '2025-08-22',
+        step: 'Grinding',
+        technician: 'M. Patel',
+        status: 'QC-Pending',
+        notes: 'Fine grind 80μm'
+    }, {
+        date: '2025-08-23',
+        step: 'Extraction',
+        technician: 'A. Rivera',
+        status: 'QC-Passed',
+        notes: 'Yield 18%'
+    }, {
+        date: '2025-08-25',
+        step: 'Contaminant Screen',
+        technician: 'L. Gomez',
+        status: 'QC-Passed',
+        notes: 'ND for heavy metals'
+    }, {
+        date: '2025-08-28',
+        step: 'Moisture Test',
+        technician: 'P. Singh',
+        status: 'QC-Failed',
+        notes: 'Moisture 14%, above 12%'
+    }, {
+        date: '2025-08-30',
+        step: 'Re-drying',
+        technician: 'J. Chen',
+        status: 'In-Processing',
+        notes: 'Additional 2h'
+    }];
+}
+
+// Helpers
+function prettyBytes(bytes) {
+    const units = ['B', 'KB', 'MB', 'GB'];
+    let i = 0;
+    let num = bytes;
+    while (num >= 1024 && i < units.length - 1) {
+        num /= 1024;
+        i++;
+    }
+    return `${num.toFixed(num >= 10 || i === 0 ? 0 : 1)} ${units[i]}`;
+}
+
+function truncate(str, n) {
+    return str.length > n ? str.slice(0, n - 1) + '…' : str;
+}
+
+function formatDate(iso) {
+    const d = new Date(iso);
+    if (isNaN(d)) return iso;
+    return d.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit'
+    });
+}
+  </script>
+ </body>
+</html>

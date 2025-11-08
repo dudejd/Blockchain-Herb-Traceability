@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   BHT • Batch Registration
+  </title>
+  <!-- Poppins font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-NFR9cYFhP7C9q1H+1MeQ+PZlRe7sC37UjWOf2z/3sqn8/KlBCcJ3XPeS63m2i5jY2aVQJ4F9X6XzR6nX9vKQGg==" referrerpolicy="no-referrer" rel="stylesheet">
+   <!-- SweetAlert2 -->
+   <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Site Theme -->
+    <link href="style.css" rel="stylesheet"/>
+    <!-- Page-specific CSS -->
+    <link href="batch_registration.css" rel="stylesheet"/>
+    <!-- Common Component Styles (kept consistent across pages) -->
+    <style>
+     :root{--primary:#0000FF;--secondary:#FFFF00;}
+    #farmerSidebar{background:var(--primary);color:#fff;}
+    #farmerSidebar .nav-link{color:#fff;border-radius:.375rem;}
+    #farmerSidebar .nav-link:hover{background:rgba(255,255,255,0.15);}
+    #farmerSidebar .nav-link.active{background:var(--secondary);color:#000;font-weight:600;}
+    #farmerHeader.navbar{background:var(--primary)!important;}
+    #farmerFooter a{color:#6c757d;text-decoration:none;}
+    #farmerFooter a:hover{color:#000;}
+    </style>
+   </link>
+  </link>
+ </head>
+ <body>
+  <!-- Header (Common Component) -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" id="farmerHeader">
+   <div class="container-fluid">
+    <button aria-controls="offcanvasFarmer" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#offcanvasFarmer" data-bs-toggle="offcanvas" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand fw-bold" href="./farmer_dashboard.html">
+     BHT
+    </a>
+    <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
+     <div class="input-group">
+      <span class="input-group-text bg-white">
+       <i class="fas fa-search">
+       </i>
+      </span>
+      <input aria-label="Search" class="form-control" placeholder="Search My Batches..." type="search"/>
+     </div>
+    </form>
+    <ul class="navbar-nav ms-auto align-items-center">
+     <li class="nav-item me-2">
+      <a class="btn btn-warning text-dark" href="./batch_registration.html">
+       <i class="fas fa-plus-circle me-1">
+       </i>
+       Register Batch
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative" href="#">
+       <i class="fas fa-bell">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+        1
+       </span>
+      </a>
+     </li>
+     <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#">
+       <img alt="User" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/farmer/32/32';" src="https://via.placeholder.com/32"/>
+       <span>
+        Farmer
+       </span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="#">
+         Settings
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item text-danger" href="./login_page.html">
+         Logout
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <!-- Offcanvas Sidebar for Mobile -->
+  <div aria-labelledby="offcanvasFarmerLabel" class="offcanvas offcanvas-start" id="offcanvasFarmer" style="width:260px;" tabindex="-1">
+   <div class="offcanvas-header" style="background:#0000FF;color:#fff;">
+    <h5 class="offcanvas-title" id="offcanvasFarmerLabel">
+     <i class="fas fa-leaf me-2">
+     </i>
+     BHT
+    </h5>
+    <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body p-0">
+    <div class="d-flex flex-column flex-shrink-0 p-3" id="farmerSidebar" style="width:100%;min-height:100%;">
+     <div class="d-flex align-items-center mb-3">
+      <span class="fs-5 fw-bold text-white">
+       <i class="fas fa-leaf me-2">
+       </i>
+       BHT
+      </span>
+     </div>
+     <div class="d-flex align-items-center mb-3">
+      <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/avatar/40/40';" src="https://via.placeholder.com/40"/>
+      <div>
+       <div class="fw-semibold">
+        Farmer Name
+       </div>
+       <small class="text-light opacity-75">
+        Herbal Farmer
+       </small>
+      </div>
+     </div>
+     <hr class="text-light opacity-25"/>
+     <ul class="nav nav-pills flex-column mb-auto">
+      <li class="nav-item">
+       <a class="nav-link" href="./farmer_dashboard.html">
+        <i class="fas fa-home me-2">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li>
+       <a class="nav-link active" href="./batch_registration.html">
+        <i class="fas fa-plus-circle me-2">
+        </i>
+        Register New Batch
+       </a>
+      </li>
+      <li>
+       <a aria-controls="farmerBatchesOff" aria-expanded="true" class="nav-link" data-bs-toggle="collapse" href="#farmerBatchesOff" role="button">
+        <i class="fas fa-folder-open me-2">
+        </i>
+        Batches
+       </a>
+       <div class="collapse show" id="farmerBatchesOff">
+        <ul class="nav flex-column ms-3 mt-1">
+         <li>
+          <a class="nav-link" href="./farmer_dashboard.html#active">
+           <span class="badge bg-success me-2">
+            Active
+           </span>
+           My Active
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./farmer_dashboard.html#processing">
+           <span class="badge bg-primary me-2">
+            Proc
+           </span>
+           In Processing
+          </a>
+         </li>
+        </ul>
+       </div>
+      </li>
+     </ul>
+     <div class="mt-auto pt-3 border-top border-light opacity-25">
+      <a class="nav-link" href="#">
+       <i class="fas fa-cog me-2">
+       </i>
+       Settings
+      </a>
+      <a class="nav-link" href="./login_page.html">
+       <i class="fas fa-sign-out-alt me-2">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="d-flex">
+   <!-- Static Sidebar for lg+ screens (Common Component) -->
+   <div class="d-none d-lg-block">
+    <div class="d-flex flex-column flex-shrink-0 p-3" id="farmerSidebar" style="width:260px;min-height:100vh;">
+     <div class="d-flex align-items-center mb-3">
+      <span class="fs-5 fw-bold text-white">
+       <i class="fas fa-leaf me-2">
+       </i>
+       BHT
+      </span>
+     </div>
+     <div class="d-flex align-items-center mb-3">
+      <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/avatar/40/40';" src="https://via.placeholder.com/40"/>
+      <div>
+       <div class="fw-semibold">
+        Farmer Name
+       </div>
+       <small class="text-light opacity-75">
+        Herbal Farmer
+       </small>
+      </div>
+     </div>
+     <hr class="text-light opacity-25"/>
+     <ul class="nav nav-pills flex-column mb-auto">
+      <li class="nav-item">
+       <a class="nav-link" href="./farmer_dashboard.html">
+        <i class="fas fa-home me-2">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li>
+       <a class="nav-link active" href="./batch_registration.html">
+        <i class="fas fa-plus-circle me-2">
+        </i>
+        Register New Batch
+       </a>
+      </li>
+      <li>
+       <a aria-controls="farmerBatches" aria-expanded="true" class="nav-link" data-bs-toggle="collapse" href="#farmerBatches" role="button">
+        <i class="fas fa-folder-open me-2">
+        </i>
+        Batches
+       </a>
+       <div class="collapse show" id="farmerBatches">
+        <ul class="nav flex-column ms-3 mt-1">
+         <li>
+          <a class="nav-link" href="./farmer_dashboard.html#active">
+           <span class="badge bg-success me-2">
+            Active
+           </span>
+           My Active
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./farmer_dashboard.html#processing">
+           <span class="badge bg-primary me-2">
+            Proc
+           </span>
+           In Processing
+          </a>
+         </li>
+        </ul>
+       </div>
+      </li>
+     </ul>
+     <div class="mt-auto pt-3 border-top border-light opacity-25">
+      <a class="nav-link" href="#">
+       <i class="fas fa-cog me-2">
+       </i>
+       Settings
+      </a>
+      <a class="nav-link" href="./login_page.html">
+       <i class="fas fa-sign-out-alt me-2">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </div>
+   <!-- Main Content -->
+   <main class="flex-grow-1">
+    <div class="container-fluid py-3 py-lg-4 main-container">
+     <!-- Breadcrumb -->
+     <nav aria-label="breadcrumb" class="breadcrumb">
+      <ol class="breadcrumb mb-2">
+       <li class="breadcrumb-item">
+        <a href="./farmer_dashboard.html">
+         Dashboard
+        </a>
+       </li>
+       <li aria-current="page" class="breadcrumb-item active">
+        Batch Registration
+       </li>
+      </ol>
+     </nav>
+     <!-- Page Header -->
+     <div class="page-header">
+      <div class="d-flex align-items-center gap-2">
+       <h1 class="page-title mb-0">
+        <i class="fa-solid fa-seedling text-success me-2">
+        </i>
+        Register New Herb Batch
+       </h1>
+       <span class="badge-soft info">
+        Traceability • Blockchain
+       </span>
+      </div>
+      <div class="view-switcher d-none d-md-inline-flex">
+       <div class="option active">
+        <i class="fa-solid fa-mobile-screen-button me-1">
+        </i>
+        Mobile-first
+       </div>
+       <div class="option">
+        <i class="fa-solid fa-lock me-1">
+        </i>
+        Secure
+       </div>
+      </div>
+     </div>
+     <!-- Alerts / System Feedback Area -->
+     <div id="alertsArea">
+     </div>
+     <div class="alert alert-warning d-none" id="offlineBanner" role="alert">
+      <i class="fa-solid fa-wifi-slash me-2">
+      </i>
+      You are currently offline. You can save a draft or queue submission for when you're online.
+     </div>
+     <form class="needs-validation" id="batchForm" novalidate="">
+      <!-- Batch Info Section -->
+      <div class="card mb-3">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-leaf text-success">
+         </i>
+         <strong>
+          Batch Info
+         </strong>
+        </div>
+       </div>
+       <div class="card-body">
+        <div class="row g-3">
+         <div class="col-12">
+          <label class="form-label" for="herbName">
+           Herb Name
+           <span class="text-danger">
+            *
+           </span>
+          </label>
+          <select class="form-select" id="herbName" required="">
+           <option value="">
+            Select herb...
+           </option>
+          </select>
+          <div class="invalid-feedback">
+           Please select a herb from the list.
+          </div>
+         </div>
+         <div class="col-12 col-md-6">
+          <label class="form-label" for="harvestDate">
+           Harvest Date
+           <span class="text-danger">
+            *
+           </span>
+          </label>
+          <input class="form-control" id="harvestDate" max="" required="" type="date"/>
+          <div class="invalid-feedback">
+           Provide a valid date not in the future.
+          </div>
+         </div>
+         <div class="col-12 col-md-6">
+          <label class="form-label" for="batchName">
+           Batch Name/Code
+          </label>
+          <input class="form-control" id="batchName" placeholder="e.g., BHT-ALV-2026-03-15" type="text"/>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Location Section -->
+      <div class="card mb-3">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-location-crosshairs text-primary">
+         </i>
+         <strong>
+          Harvest Location
+         </strong>
+        </div>
+       </div>
+       <div class="card-body">
+        <div class="row g-3 align-items-end">
+         <div class="col-12 col-lg-8">
+          <label class="form-label" for="gpsDisplay">
+           GPS Coordinates
+           <span class="text-danger">
+            *
+           </span>
+          </label>
+          <input class="form-control" id="gpsDisplay" readonly="" type="text" value="Tap button to capture"/>
+          <div class="form-text" id="locationHelp">
+           Uses device GPS. We do not track your location continuously.
+          </div>
+          <div class="invalid-feedback d-block d-none" id="gpsInvalid">
+           Location required. Please capture current location.
+          </div>
+         </div>
+         <div class="col-12 col-lg-4 d-grid d-sm-flex gap-2">
+          <button class="btn btn-info" id="captureLocationBtn" type="button">
+           <i class="fa-solid fa-location-arrow me-2">
+           </i>
+           <span class="btn-text">
+            Get Current Location
+           </span>
+           <span aria-hidden="true" class="spinner-border spinner-border-sm ms-2 d-none" id="locSpinner" role="status">
+           </span>
+          </button>
+          <button class="btn btn-light d-none" id="retryLocationBtn" type="button">
+           <i class="fa-solid fa-rotate me-2">
+           </i>
+           Retry
+          </button>
+         </div>
+        </div>
+        <div class="mt-2 small text-muted" id="locationStatus">
+        </div>
+       </div>
+      </div>
+      <!-- Cultivation Details Section -->
+      <div class="card mb-3">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-tractor text-success">
+         </i>
+         <strong>
+          Cultivation Details
+         </strong>
+        </div>
+       </div>
+       <div class="card-body">
+        <div class="row g-3">
+         <div class="col-12 col-md-6">
+          <label class="form-label" for="cultivationType">
+           Cultivation Type
+           <span class="text-danger">
+            *
+           </span>
+          </label>
+          <select class="form-select" id="cultivationType" required="">
+           <option value="">
+            Select type...
+           </option>
+          </select>
+          <div class="invalid-feedback">
+           Select a cultivation type.
+          </div>
+         </div>
+         <div class="col-12 col-md-6">
+          <label class="form-label" for="farmSize">
+           Plot Size (acres)
+          </label>
+          <input class="form-control" id="farmSize" min="0" placeholder="e.g., 2.5" step="0.01" type="number"/>
+         </div>
+         <div class="col-12">
+          <label class="form-label" for="notes">
+           Notes
+          </label>
+          <textarea class="form-control" id="notes" placeholder="Fertilizers used, irrigation method, etc." rows="3"></textarea>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Document Upload Section -->
+      <div class="card mb-3">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-file-arrow-up text-primary">
+         </i>
+         <strong>
+          Supporting Documents
+         </strong>
+        </div>
+       </div>
+       <div class="card-body">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+         <input accept=".pdf,.jpg,.jpeg,.png" class="d-none" id="fileInput" multiple="" type="file"/>
+         <button class="btn btn-light" id="uploadBtn" type="button">
+          <i class="fa-solid fa-upload me-2">
+          </i>
+          Upload Documents
+         </button>
+         <small class="text-muted">
+          Accepted: PDF, JPG, PNG • Max 5MB each
+         </small>
+         <div class="ms-auto small text-muted" id="uploadStatus">
+         </div>
+        </div>
+        <ul class="list-group small" id="fileList">
+        </ul>
+       </div>
+      </div>
+     </form>
+     <!-- My Drafts (sample table with sorting/filtering) -->
+     <div class="card mb-5">
+      <div class="card-header">
+       <div class="d-flex w-100 align-items-center justify-content-between">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-floppy-disk text-secondary">
+         </i>
+         <strong>
+          My Drafts
+         </strong>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+         <input class="form-control form-control-sm" id="draftFilter" placeholder="Filter by herb..." style="max-width:220px;" type="text"/>
+        </div>
+       </div>
+      </div>
+      <div class="card-body p-0">
+       <div class="table-responsive">
+        <table class="table table-theme mb-0" id="draftsTable">
+         <thead>
+          <tr>
+           <th class="sortable" data-key="herb">
+            Herb
+            <i class="fa-solid fa-sort ms-1">
+            </i>
+           </th>
+           <th class="sortable" data-key="date">
+            Harvest Date
+            <i class="fa-solid fa-sort ms-1">
+            </i>
+           </th>
+           <th>
+            Location
+           </th>
+           <th>
+            Files
+           </th>
+           <th class="text-end">
+            Actions
+           </th>
+          </tr>
+         </thead>
+         <tbody id="draftsTbody">
+          <!-- rows injected -->
+         </tbody>
+        </table>
+       </div>
+      </div>
+      <div class="card-footer d-flex justify-content-between align-items-center">
+       <small class="text-muted" id="draftsInfo">
+        Showing 0 of 0
+       </small>
+       <div class="small text-muted">
+        Sorted:
+        <span id="sortInfo">
+         —
+        </span>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Sticky Action Bar -->
+    <div class="sticky-action-bar shadow">
+     <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2 small text-muted">
+       <i class="fa-solid fa-circle-info">
+       </i>
+       <span>
+        Required fields are marked with *
+       </span>
+       <span class="badge rounded-pill bg-success ms-2" id="onlineStatusBadge">
+        <i class="fa-solid fa-signal">
+        </i>
+        Online
+       </span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+       <button class="btn btn-light" id="saveDraftBtn" type="button">
+        <i class="fa-solid fa-floppy-disk me-2">
+        </i>
+        Save Draft
+       </button>
+       <button class="btn btn-primary" id="submitBtn" type="button">
+        <span class="submit-online">
+         <i class="fa-solid fa-paper-plane me-2">
+         </i>
+         Submit
+        </span>
+        <span class="submit-offline d-none">
+         <i class="fa-solid fa-cloud-arrow-up me-2">
+         </i>
+         Submit when Online
+        </span>
+        <span aria-hidden="true" class="spinner-border spinner-border-sm ms-2 d-none" id="submitSpinner" role="status">
+        </span>
+       </button>
+      </div>
+     </div>
+    </div>
+   </main>
+  </div>
+  <!-- Footer (Common Component) -->
+  <footer class="bg-light border-top py-2 mt-auto" id="farmerFooter">
+   <div class="container-fluid d-flex justify-content-between align-items-center small">
+    <div>
+     <span class="fw-bold" style="color:#0000FF;">
+      BHT
+     </span>
+     © 2026
+    </div>
+    <div class="d-flex align-items-center gap-3">
+     <a href="#">
+      Terms
+     </a>
+     <a href="#">
+      Privacy
+     </a>
+     <a class="btn btn-outline-primary btn-sm" href="./batch_registration.html">
+      <i class="fas fa-plus-circle me-1">
+      </i>
+      New Batch
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Toast Container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-primary border-0" id="toast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body" id="toastBody">
+      Action completed.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Scripts -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.all.min.js">
+  </script>
+  <script>
+   // Data sources
+const herbTypeList = [
+    'Tulsi (Holy Basil)', 'Ashwagandha', 'Neem', 'Aloe Vera', 'Turmeric', 'Moringa', 'Shatavari', 'Giloy', 'Brahmi', 'Lemongrass'
+];
+const cultivationTypeList = ['Organic', 'Conventional', 'Hydroponic', 'Wildcrafted'];
+
+// Form state
+const state = {
+    formData: {
+        herbName: '',
+        harvestDate: '',
+        batchName: '',
+        cultivationType: '',
+        farmSize: '',
+        notes: '',
+        location: null // { lat, lng, accuracy }
+    },
+    uploadedFiles: [],
+    isSubmitting: false,
+    isOffline: !navigator.onLine
+};
+
+// Elements
+const herbSelect = document.getElementById('herbName');
+const harvestDate = document.getElementById('harvestDate');
+const batchName = document.getElementById('batchName');
+const cultivationType = document.getElementById('cultivationType');
+const farmSize = document.getElementById('farmSize');
+const notes = document.getElementById('notes');
+
+const gpsDisplay = document.getElementById('gpsDisplay');
+const gpsInvalid = document.getElementById('gpsInvalid');
+const captureBtn = document.getElementById('captureLocationBtn');
+const retryLocationBtn = document.getElementById('retryLocationBtn');
+const locSpinner = document.getElementById('locSpinner');
+const locationStatus = document.getElementById('locationStatus');
+
+const fileInput = document.getElementById('fileInput');
+const uploadBtn = document.getElementById('uploadBtn');
+const fileList = document.getElementById('fileList');
+const uploadStatus = document.getElementById('uploadStatus');
+
+const submitBtn = document.getElementById('submitBtn');
+const submitSpinner = document.getElementById('submitSpinner');
+const saveDraftBtn = document.getElementById('saveDraftBtn');
+
+const offlineBanner = document.getElementById('offlineBanner');
+const onlineStatusBadge = document.getElementById('onlineStatusBadge');
+
+const alertsArea = document.getElementById('alertsArea');
+
+const draftsTbody = document.getElementById('draftsTbody');
+const draftsInfo = document.getElementById('draftsInfo');
+const sortInfo = document.getElementById('sortInfo');
+const draftFilter = document.getElementById('draftFilter');
+
+const toastEl = document.getElementById('toast');
+const toastBody = document.getElementById('toastBody');
+const toast = new bootstrap.Toast(toastEl);
+
+// Init selects
+function populateSelect(select, list) {
+    list.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item;
+        opt.textContent = item;
+        select.appendChild(opt);
+    });
+}
+populateSelect(herbSelect, herbTypeList);
+populateSelect(cultivationType, cultivationTypeList);
+
+// Set max date to today
+(function setMaxDateToday() {
+    const t = new Date();
+    const yyyy = t.getFullYear();
+    const mm = String(t.getMonth() + 1).padStart(2, '0');
+    const dd = String(t.getDate()).padStart(2, '0');
+    const today = `${yyyy}-${mm}-${dd}`;
+    harvestDate.max = today;
+})();
+
+// Connectivity handling
+function updateOnlineUI() {
+    state.isOffline = !navigator.onLine;
+    if (state.isOffline) {
+        offlineBanner.classList.remove('d-none');
+        onlineStatusBadge.classList.remove('bg-success');
+        onlineStatusBadge.classList.add('bg-warning');
+        onlineStatusBadge.innerHTML = '<i class="fa-solid fa-wifi-slash"></i> Offline';
+        submitBtn.querySelector('.submit-online').classList.add('d-none');
+        submitBtn.querySelector('.submit-offline').classList.remove('d-none');
+    } else {
+        offlineBanner.classList.add('d-none');
+        onlineStatusBadge.classList.add('bg-success');
+        onlineStatusBadge.classList.remove('bg-warning');
+        onlineStatusBadge.innerHTML = '<i class="fa-solid fa-signal"></i> Online';
+        submitBtn.querySelector('.submit-online').classList.remove('d-none');
+        submitBtn.querySelector('.submit-offline').classList.add('d-none');
+    }
+}
+window.addEventListener('online', () => {
+    updateOnlineUI();
+    // Check queued submissions
+    const queued = JSON.parse(localStorage.getItem('bht_queued_submissions') || '[]');
+    if (queued.length > 0) {
+        Swal.fire({
+            icon: 'info',
+            title: 'Queued submission ready',
+            text: `${queued.length} batch(es) are queued. Submit now?`,
+            showCancelButton: true,
+            confirmButtonText: 'Submit Now'
+        }).then(res => {
+            if (res.isConfirmed) {
+                // Simulate submission and clear
+                localStorage.removeItem('bht_queued_submissions');
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Submitted',
+                    timer: 1400,
+                    showConfirmButton: false
+                });
+            }
+        });
+    }
+});
+window.addEventListener('offline', updateOnlineUI);
+updateOnlineUI();
+
+// Helpers
+function formatBytes(bytes) {
+    if (bytes === 0) return '0 B';
+    const k = 1024;
+    const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+function showAlert(type, message) {
+    const el = document.createElement('div');
+    el.className = `alert alert-${type} alert-dismissible fade show`;
+    el.role = 'alert';
+    el.innerHTML = `${message}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>`;
+    alertsArea.appendChild(el);
+}
+
+// Form state bindings
+herbSelect.addEventListener('change', (e) => {
+    state.formData.herbName = e.target.value;
+    validateField(herbSelect, !!state.formData.herbName);
+});
+harvestDate.addEventListener('change', (e) => {
+    state.formData.harvestDate = e.target.value;
+    validateDate();
+});
+batchName.addEventListener('input', (e) => state.formData.batchName = e.target.value);
+cultivationType.addEventListener('change', (e) => {
+    state.formData.cultivationType = e.target.value;
+    validateField(cultivationType, !!state.formData.cultivationType);
+});
+farmSize.addEventListener('input', (e) => state.formData.farmSize = e.target.value);
+notes.addEventListener('input', (e) => state.formData.notes = e.target.value);
+
+function validateField(el, ok) {
+    el.classList.toggle('is-invalid', !ok);
+    el.classList.toggle('is-valid', ok);
+}
+
+function validateDate() {
+    if (!harvestDate.value) {
+        validateField(harvestDate, false);
+        return false;
+    }
+    const input = new Date(harvestDate.value);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const ok = input <= today;
+    validateField(harvestDate, ok);
+    return ok;
+}
+
+function validateLocationRequired() {
+    const ok = !!state.formData.location;
+    gpsInvalid.classList.toggle('d-none', ok);
+    return ok;
+}
+
+function isFormValid() {
+    const a = !!state.formData.herbName;
+    const b = validateDate();
+    const c = !!state.formData.cultivationType;
+    const d = validateLocationRequired();
+    validateField(herbSelect, a);
+    validateField(cultivationType, c);
+    return a && b && c && d;
+}
+
+// Location capture
+function setLocLoading(loading) {
+    captureBtn.disabled = loading;
+    retryLocationBtn.classList.toggle('d-none', loading);
+    locSpinner.classList.toggle('d-none', !loading);
+}
+captureBtn.addEventListener('click', getLocation);
+retryLocationBtn.addEventListener('click', getLocation);
+
+function getLocation() {
+    if (!('geolocation' in navigator)) {
+        showAlert('danger', '<i class="fa-solid fa-triangle-exclamation me-2"></i>Geolocation is not supported by your browser.');
+        return;
+    }
+    setLocLoading(true);
+    locationStatus.textContent = 'Capturing location…';
+    navigator.geolocation.getCurrentPosition((pos) => {
+        const {
+            latitude,
+            longitude,
+            accuracy
+        } = pos.coords;
+        state.formData.location = {
+            lat: latitude,
+            lng: longitude,
+            accuracy
+        };
+        gpsDisplay.value = `${latitude.toFixed(6)}, ${longitude.toFixed(6)} (±${Math.round(accuracy)}m)`;
+        locationStatus.textContent = 'Location captured successfully.';
+        setLocLoading(false);
+        validateLocationRequired();
+    }, (err) => {
+        setLocLoading(false);
+        state.formData.location = null;
+        gpsDisplay.value = 'Tap button to capture';
+        locationStatus.textContent = '';
+        validateLocationRequired();
+        Swal.fire({
+            icon: 'error',
+            title: 'Location Error',
+            text: err.message || 'Could not get your location. Please try again.'
+        });
+    }, {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0
+    });
+}
+
+// File uploads
+uploadBtn.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', handleFiles);
+
+function handleFiles(e) {
+    const files = Array.from(e.target.files || []);
+    const accepted = [];
+    let rejected = 0;
+    files.forEach(f => {
+        if (f.size > 5 * 1024 * 1024) {
+            rejected++;
+            return;
+        }
+        accepted.push(f);
+    });
+    state.uploadedFiles.push(...accepted);
+    renderFiles();
+    if (rejected > 0) showAlert('warning', `<i class=\"fa-solid fa-file-circle-xmark me-2\"></i>${rejected} file(s) skipped (over 5MB).`);
+    uploadStatus.textContent = `${state.uploadedFiles.length} file(s) selected`;
+    fileInput.value = '';
+}
+
+function renderFiles() {
+    fileList.innerHTML = '';
+    if (state.uploadedFiles.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'list-group-item d-flex align-items-center text-muted';
+        empty.innerHTML = '<i class="fa-regular fa-file me-2"></i>No files uploaded yet.';
+        fileList.appendChild(empty);
+        return;
+    }
+    state.uploadedFiles.forEach((f, idx) => {
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex align-items-center justify-content-between';
+        li.innerHTML = `
+          <div class="d-flex align-items-center gap-2">
+            <i class="fa-regular fa-file"></i>
+            <div>
+              <div class="fw-semibold">${f.name}</div>
+              <div class="text-muted">${formatBytes(f.size)}</div>
+            </div>
+          </div>
+          <button class="btn btn-sm btn-outline-danger" title="Remove" data-idx="${idx}"><i class="fa-solid fa-xmark"></i></button>
+        `;
+        li.querySelector('button').addEventListener('click', (ev) => {
+            const i = parseInt(ev.currentTarget.getAttribute('data-idx'), 10);
+            state.uploadedFiles.splice(i, 1);
+            renderFiles();
+            uploadStatus.textContent = `${state.uploadedFiles.length} file(s) selected`;
+        });
+        fileList.appendChild(li);
+    });
+}
+renderFiles();
+
+// Save Draft
+saveDraftBtn.addEventListener('click', () => {
+    const draft = {
+        id: `draft_${Date.now()}`,
+        herb: state.formData.herbName || '(unspecified)',
+        date: state.formData.harvestDate || '(unset)',
+        location: state.formData.location,
+        files: state.uploadedFiles.map(f => ({
+            name: f.name,
+            size: f.size
+        })),
+        savedAt: new Date().toISOString()
+    };
+    const drafts = JSON.parse(localStorage.getItem('bht_drafts') || '[]');
+    drafts.unshift(draft);
+    localStorage.setItem('bht_drafts', JSON.stringify(drafts.slice(0, 50)));
+    loadDrafts();
+    toastBody.textContent = 'Draft saved successfully.';
+    toast.show();
+    Swal.fire({
+        icon: 'success',
+        title: 'Draft Saved',
+        text: 'Your draft has been saved locally. Return to the dashboard now?',
+        showCancelButton: true,
+        confirmButtonText: 'Go to Dashboard'
+    }).then(res => {
+        if (res.isConfirmed) {
+            window.location.href = './farmer_dashboard.html';
+        }
+    });
+});
+
+// Submit
+submitBtn.addEventListener('click', async () => {
+    const valid = isFormValid();
+    if (!valid) {
+        showAlert('danger', '<i class="fa-solid fa-circle-exclamation me-2"></i>Please complete required fields.');
+        return;
+    }
+    if (state.isOffline) {
+        // Queue submission
+        const queued = JSON.parse(localStorage.getItem('bht_queued_submissions') || '[]');
+        queued.push({
+            ...state.formData,
+            files: state.uploadedFiles.map(f => ({
+                name: f.name,
+                size: f.size
+            })),
+            queuedAt: new Date().toISOString()
+        });
+        localStorage.setItem('bht_queued_submissions', JSON.stringify(queued));
+        Swal.fire({
+            icon: 'info',
+            title: 'Queued for submission',
+            text: 'We will submit this batch automatically when you are online.'
+        });
+        return;
+    }
+    // Simulate submission
+    state.isSubmitting = true;
+    submitBtn.disabled = true;
+    submitSpinner.classList.remove('d-none');
+    await new Promise(r => setTimeout(r, 1200));
+    state.isSubmitting = false;
+    submitBtn.disabled = false;
+    submitSpinner.classList.add('d-none');
+
+    Swal.fire({
+        icon: 'success',
+        title: 'Batch Registered',
+        text: 'Your batch has been registered successfully.',
+        confirmButtonText: 'View Details'
+    }).then(() => {
+        window.location.href = './batch_details.html';
+    });
+});
+
+// Drafts table (load and simple filter/sort)
+let draftsData = [];
+let sortState = {
+    key: null,
+    dir: 'asc'
+};
+
+function loadDrafts() {
+    const initial = [{
+        id: 'd1',
+        herb: 'Turmeric',
+        date: '2026-03-02',
+        location: {
+            lat: 10.9912,
+            lng: 76.9123
+        },
+        files: [{
+            name: 'soil.pdf',
+            size: 204800
+        }]
+    }, {
+        id: 'd2',
+        herb: 'Neem',
+        date: '2026-02-22',
+        location: null,
+        files: []
+    }, {
+        id: 'd3',
+        herb: 'Aloe Vera',
+        date: '2026-02-15',
+        location: {
+            lat: 11.111,
+            lng: 77.222
+        },
+        files: [{
+            name: 'cert.jpg',
+            size: 512000
+        }]
+    }, {
+        id: 'd4',
+        herb: 'Moringa',
+        date: '2026-01-28',
+        location: null,
+        files: []
+    }, {
+        id: 'd5',
+        herb: 'Tulsi (Holy Basil)',
+        date: '2026-01-12',
+        location: {
+            lat: 9.9123,
+            lng: 78.1234
+        },
+        files: []
+    }];
+    const local = JSON.parse(localStorage.getItem('bht_drafts') || '[]');
+    draftsData = [...local.map(d => ({
+        id: d.id,
+        herb: d.herb,
+        date: d.date,
+        location: d.location,
+        files: d.files || []
+    })), ...initial];
+    applyFilterSort();
+}
+
+function applyFilterSort() {
+    const filter = draftFilter.value.trim().toLowerCase();
+    let rows = draftsData.filter(r => r.herb.toLowerCase().includes(filter));
+    if (sortState.key) {
+        rows.sort((a, b) => {
+            let va = a[sortState.key] || '';
+            let vb = b[sortState.key] || '';
+            if (sortState.key === 'date') {
+                va = new Date(va).getTime() || 0;
+                vb = new Date(vb).getTime() || 0;
+            }
+            if (va < vb) return sortState.dir === 'asc' ? -1 : 1;
+            if (va > vb) return sortState.dir === 'asc' ? 1 : -1;
+            return 0;
+        });
+    }
+    renderDraftRows(rows);
+    draftsInfo.textContent = `Showing ${rows.length} of ${draftsData.length}`;
+    sortInfo.textContent = sortState.key ? `${sortState.key} (${sortState.dir})` : '—';
+}
+
+function renderDraftRows(rows) {
+    draftsTbody.innerHTML = '';
+    rows.forEach(r => {
+        const tr = document.createElement('tr');
+        const loc = r.location ? `${r.location.lat.toFixed(3)}, ${r.location.lng.toFixed(3)}` : '<span class="text-muted">—</span>';
+        const files = r.files?.length ? `${r.files.length}` : '0';
+        tr.innerHTML = `
+          <td>${r.herb}</td>
+          <td>${r.date || '<span class="text-muted">—</span>'}</td>
+          <td>${loc}</td>
+          <td>${files}</td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-outline-primary me-1" title="Resume"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-sm btn-outline-danger" title="Delete"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        `;
+        const [resumeBtn, delBtn] = tr.querySelectorAll('button');
+        resumeBtn.addEventListener('click', () => {
+            Swal.fire({
+                icon: 'info',
+                title: 'Resume Draft',
+                text: 'Loading this draft into the form…',
+                timer: 1200,
+                showConfirmButton: false
+            });
+            // In a real app, populate fields from draft
+        });
+        delBtn.addEventListener('click', () => {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Delete Draft?',
+                showCancelButton: true
+            }).then(res => {
+                if (!res.isConfirmed) return;
+                // Remove from localStorage if exists
+                const local = JSON.parse(localStorage.getItem('bht_drafts') || '[]');
+                const newLocal = local.filter(d => d.id !== r.id);
+                localStorage.setItem('bht_drafts', JSON.stringify(newLocal));
+                loadDrafts();
+            });
+        });
+        draftsTbody.appendChild(tr);
+    });
+}
+
+// Sorting
+document.querySelectorAll('#draftsTable thead th.sortable').forEach(th => {
+    th.style.cursor = 'pointer';
+    th.addEventListener('click', () => {
+        const key = th.getAttribute('data-key');
+        if (sortState.key === key) {
+            sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+        } else {
+            sortState.key = key;
+            sortState.dir = 'asc';
+        }
+        applyFilterSort();
+    });
+});
+
+draftFilter.addEventListener('input', applyFilterSort);
+
+// Initialize drafts on load
+loadDrafts();
+  </script>
+ </body>
+</html>

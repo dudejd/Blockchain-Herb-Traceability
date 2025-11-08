@@ -1,0 +1,168 @@
+/* Processor Dashboard - Page Specific Styles */
+:root {
+    --primary: #00F;
+    --secondary: #FF0
+    }
+/* Sidebar & Header (as per common components) */
+#operatorSidebar {
+    background: var(--primary);
+    color: #fff;
+    width: 260px;
+    min-height: 100vh
+    }
+#operatorSidebar .nav-link {
+    color: #fff;
+    border-radius: 0.375rem
+    }
+#operatorSidebar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.15)
+    }
+#operatorSidebar .nav-link.active {
+    background: var(--secondary);
+    color: #000;
+    font-weight: 600
+    }
+#operatorSidebar .accordion-button {
+    background: var(--secondary);
+    color: #000;
+    border-radius: 0.375rem
+    }
+#operatorHeader.navbar {
+    background: var(--primary) !important
+    }
+#operatorFooter a {
+    color: #6c757d;
+    text-decoration: none
+    }
+#operatorFooter a:hover {
+    color: #000
+    }
+/* Offcanvas (mobile) sidebar styles aligned with common look */
+#offcanvasOperator {
+    width: 260px;
+    background: var(--primary);
+    color: #fff
+    }
+#offcanvasOperator .offcanvas-header {
+    background: var(--primary)
+    }
+#offcanvasOperator .nav-link {
+    color: #fff;
+    border-radius: 0.375rem
+    }
+#offcanvasOperator .nav-link:hover {
+    background: rgba(255, 255, 255, 0.15)
+    }
+#offcanvasOperator .nav-link.active {
+    background: var(--secondary);
+    color: #000;
+    font-weight: 600
+    }
+#offcanvasOperator .accordion-button {
+    background: var(--secondary);
+    color: #000;
+    border-radius: 0.375rem
+    }
+#offcanvasOperator .accordion-item {
+    background: transparent;
+    border: 0
+    }
+/* Layout shell */
+.app-shell {
+    display: flex;
+    align-items: stretch;
+    min-height: 100vh
+    }
+.main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column
+    }
+/* Dashboard header */
+.dashboard-header .subtitle {
+    color: var(--text-muted)
+    }
+/* Metric cards */
+.metric-card {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-2);
+    background: var(--surface-0);
+    box-shadow: var(--shadow-1);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease
+    }
+.metric-card:hover {
+    transform: translatey(-1px);
+    box-shadow: var(--shadow-2)
+    }
+.metric-card.active {
+    border-color: var(--color-primary)
+    }
+.metric-title {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em
+    }
+.metric-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-strong)
+    }
+/* Chart card */
+.chart-card canvas {
+    max-height: 240px
+    }
+/* Status chips */
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.85rem
+    }
+.status-incoming {
+    background: var(--primary-soft);
+    color: var(--text-strong)
+    }
+.status-processing {
+    background: var(--secondary-soft);
+    color: #5a3f00
+    }
+.status-completed {
+    background: var(--success-soft);
+    color: #0d5c3d
+    }
+/* Table & sorting */
+.table-theme thead th.sortable {
+    cursor: pointer;
+    user-select: none
+    }
+.table-theme thead th .sort-indicator {
+    opacity: 0.5;
+    margin-left: 0.25rem
+    }
+.table-actions .btn {
+    white-space: nowrap
+    }
+/* Search fields */
+#searchInput {
+    max-width: 320px
+    }
+.skeleton-row {
+    height: 52px
+    }
+/* Toast position */
+#toastContainer {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: var(--z-toast)
+    }
+/* Responsive: hide desktop sidebar on small screens */
+@media (max-width: 991.98px) {
+    #operatorSidebar {
+        display: none
+        }
+    }

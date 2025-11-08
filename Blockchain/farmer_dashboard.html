@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   BHT - Herbal Farmer Dashboard
+  </title>
+  <!-- Google Font: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+   <!-- SweetAlert2 -->
+   <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.2/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Global Theme CSS -->
+    <link href="style.css" rel="stylesheet"/>
+    <!-- Page Specific CSS -->
+    <link href="farmer_dashboard.css" rel="stylesheet"/>
+   </link>
+  </link>
+ </head>
+ <body>
+  <!-- Offcanvas Sidebar (Mobile) -->
+  <div aria-labelledby="offcanvasFarmerLabel" class="offcanvas offcanvas-start" id="offcanvasFarmer" tabindex="-1">
+   <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasFarmerLabel">
+     <i class="fas fa-leaf me-2 text-primary">
+     </i>
+     BHT
+    </h5>
+    <button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body">
+    <div class="d-flex align-items-center mb-3">
+     <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/farmer/40/40'" src="https://via.placeholder.com/40"/>
+     <div>
+      <div class="fw-semibold">
+       Farmer Name
+      </div>
+      <small class="text-muted">
+       Herbal Farmer
+      </small>
+     </div>
+    </div>
+    <hr/>
+    <ul class="nav nav-pills flex-column mb-auto">
+     <li class="nav-item">
+      <a class="nav-link active" href="./farmer_dashboard.html">
+       <i class="fas fa-home me-2">
+       </i>
+       Dashboard
+      </a>
+     </li>
+     <li>
+      <a class="nav-link" href="./batch_registration.html">
+       <i class="fas fa-plus-circle me-2">
+       </i>
+       Register New Batch
+      </a>
+     </li>
+     <li>
+      <a aria-controls="farmerBatchesOC" aria-expanded="false" class="nav-link" data-bs-toggle="collapse" href="#farmerBatchesOC" role="button">
+       <i class="fas fa-folder-open me-2">
+       </i>
+       Batches
+      </a>
+      <div class="collapse show" id="farmerBatchesOC">
+       <ul class="nav flex-column ms-3 mt-1">
+        <li>
+         <a class="nav-link" href="./farmer_dashboard.html#active">
+          <span class="badge bg-success me-2">
+           Active
+          </span>
+          My Active
+         </a>
+        </li>
+        <li>
+         <a class="nav-link" href="./farmer_dashboard.html#processing">
+          <span class="badge bg-primary me-2">
+           Proc
+          </span>
+          In Processing
+         </a>
+        </li>
+       </ul>
+      </div>
+     </li>
+    </ul>
+    <div class="mt-auto pt-3 border-top">
+     <a class="nav-link" href="#">
+      <i class="fas fa-cog me-2">
+      </i>
+      Settings
+     </a>
+     <a class="nav-link text-danger" href="./login_page.html">
+      <i class="fas fa-sign-out-alt me-2">
+      </i>
+      Logout
+     </a>
+    </div>
+   </div>
+  </div>
+  <div class="d-flex min-vh-100">
+   <!-- Left Sidebar (Desktop) -->
+   <aside class="d-none d-lg-block">
+    <div class="d-flex flex-column flex-shrink-0 p-3" id="farmerSidebar" style="width:260px;min-height:100vh;">
+     <div class="d-flex align-items-center mb-3">
+      <span class="fs-5 fw-bold text-white">
+       <i class="fas fa-leaf me-2">
+       </i>
+       BHT
+      </span>
+     </div>
+     <div class="d-flex align-items-center mb-3">
+      <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/farmer/40/40'" src="https://via.placeholder.com/40"/>
+      <div>
+       <div class="fw-semibold">
+        Farmer Name
+       </div>
+       <small class="text-light opacity-75">
+        Herbal Farmer
+       </small>
+      </div>
+     </div>
+     <hr class="text-light opacity-25"/>
+     <ul class="nav nav-pills flex-column mb-auto">
+      <li class="nav-item">
+       <a class="nav-link active" href="./farmer_dashboard.html">
+        <i class="fas fa-home me-2">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li>
+       <a class="nav-link" href="./batch_registration.html">
+        <i class="fas fa-plus-circle me-2">
+        </i>
+        Register New Batch
+       </a>
+      </li>
+      <li>
+       <a aria-controls="farmerBatches" aria-expanded="true" class="nav-link" data-bs-toggle="collapse" href="#farmerBatches" role="button">
+        <i class="fas fa-folder-open me-2">
+        </i>
+        Batches
+       </a>
+       <div class="collapse show" id="farmerBatches">
+        <ul class="nav flex-column ms-3 mt-1">
+         <li>
+          <a class="nav-link" href="./farmer_dashboard.html#active">
+           <span class="badge bg-success me-2">
+            Active
+           </span>
+           My Active
+          </a>
+         </li>
+         <li>
+          <a class="nav-link" href="./farmer_dashboard.html#processing">
+           <span class="badge bg-primary me-2">
+            Proc
+           </span>
+           In Processing
+          </a>
+         </li>
+        </ul>
+       </div>
+      </li>
+     </ul>
+     <div class="mt-auto pt-3 border-top border-light opacity-25">
+      <a class="nav-link" href="#">
+       <i class="fas fa-cog me-2">
+       </i>
+       Settings
+      </a>
+      <a class="nav-link" href="./login_page.html">
+       <i class="fas fa-sign-out-alt me-2">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </aside>
+   <!-- Right Content Column -->
+   <div class="flex-grow-1 d-flex flex-column">
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top" id="farmerHeader">
+     <div class="container-fluid">
+      <button aria-controls="offcanvasFarmer" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#offcanvasFarmer" data-bs-toggle="offcanvas" type="button">
+       <i class="fas fa-bars">
+       </i>
+      </button>
+      <a class="navbar-brand fw-bold" href="./farmer_dashboard.html">
+       BHT
+      </a>
+      <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
+       <div class="input-group">
+        <span class="input-group-text bg-white">
+         <i class="fas fa-search">
+         </i>
+        </span>
+        <input aria-label="Search" class="form-control" id="globalSearch" placeholder="Search My Batches..." type="search"/>
+       </div>
+      </form>
+      <ul class="navbar-nav ms-auto align-items-center">
+       <li class="nav-item me-2">
+        <a class="btn btn-warning text-dark" href="./batch_registration.html">
+         <i class="fas fa-plus-circle me-1">
+         </i>
+         Register Batch
+        </a>
+       </li>
+       <li class="nav-item me-2">
+        <a class="nav-link position-relative" href="#" id="notifBell">
+         <i class="fas fa-bell">
+         </i>
+         <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+          1
+         </span>
+        </a>
+       </li>
+       <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#">
+         <img alt="" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/farmer/32/32'" src="https://via.placeholder.com/32"/>
+         <span id="navUser">
+          Farmer
+         </span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+         <li>
+          <a class="dropdown-item" href="#">
+           Settings
+          </a>
+         </li>
+         <li>
+          <hr class="dropdown-divider"/>
+         </li>
+         <li>
+          <a class="dropdown-item text-danger" href="#" id="logoutBtn">
+           Logout
+          </a>
+         </li>
+        </ul>
+       </li>
+      </ul>
+     </div>
+    </nav>
+    <!-- Main Content -->
+    <main class="flex-grow-1">
+     <div class="container-fluid py-3">
+      <!-- Page Header -->
+      <div class="page-header">
+       <div class="d-flex align-items-center gap-3">
+        <h1 class="page-title mb-0">
+         My Dashboard
+        </h1>
+        <span class="badge-soft success">
+         Welcome back
+        </span>
+       </div>
+       <div class="text-muted small">
+        <i class="fa-regular fa-clock me-1">
+        </i>
+        Last sync:
+        <span id="lastSync">
+         --
+        </span>
+       </div>
+      </div>
+      <!-- Summary Metrics -->
+      <div class="grid auto-fit-lg mb-4" id="summaryMetrics">
+       <div class="metric-card">
+        <div class="metric-title">
+         Total Batches
+        </div>
+        <div class="metric-value" id="metricTotal">
+         <span class="skeleton">
+         </span>
+        </div>
+       </div>
+       <div class="metric-card">
+        <div class="metric-title">
+         Active Batches
+        </div>
+        <div class="metric-value" id="metricActive">
+         <span class="skeleton">
+         </span>
+        </div>
+       </div>
+       <div class="metric-card">
+        <div class="metric-title">
+         In Processing
+        </div>
+        <div class="metric-value" id="metricProcessing">
+         <span class="skeleton">
+         </span>
+        </div>
+       </div>
+       <div class="card">
+        <div class="card-header">
+         <div class="widget-title">
+          Status Distribution
+         </div>
+         <div class="text-muted small">
+          Across your batches
+         </div>
+        </div>
+        <div class="card-body">
+         <canvas aria-label="Status distribution chart" height="120" id="statusChart" role="img">
+         </canvas>
+        </div>
+       </div>
+      </div>
+      <!-- System Feedback Area -->
+      <div class="alert alert-info d-none" id="systemFeedback" role="alert">
+       <i class="fa-solid fa-circle-info me-2">
+       </i>
+       <span id="feedbackText">
+        System message here.
+       </span>
+      </div>
+      <!-- Batch List Controls -->
+      <div class="card mb-3">
+       <div class="card-header">
+        <div class="d-flex flex-wrap gap-2 align-items-center w-100">
+         <div class="flex-grow-1">
+          <div class="input-group">
+           <span class="input-group-text">
+            <i class="fas fa-search">
+            </i>
+           </span>
+           <input class="form-control" id="filterSearch" placeholder="Search by batch ID or herb name" type="text"/>
+          </div>
+         </div>
+         <div>
+          <select class="form-select" id="filterStatus">
+           <option value="">
+            All Statuses
+           </option>
+           <option value="Active">
+            Active
+           </option>
+           <option value="Processing">
+            Processing
+           </option>
+           <option value="Sold">
+            Sold
+           </option>
+           <option value="Pending">
+            Pending
+           </option>
+          </select>
+         </div>
+         <div>
+          <select class="form-select" id="sortBy">
+           <option value="date_desc">
+            Newest first
+           </option>
+           <option value="date_asc">
+            Oldest first
+           </option>
+           <option value="herb_asc">
+            Herb A–Z
+           </option>
+           <option value="herb_desc">
+            Herb Z–A
+           </option>
+          </select>
+         </div>
+         <div>
+          <button class="btn btn-light" id="clearFilters">
+           <i class="fa-solid fa-broom me-1">
+           </i>
+           Clear
+          </button>
+         </div>
+        </div>
+       </div>
+       <div class="card-body p-0">
+        <!-- Active Filter Pills -->
+        <div class="p-3 pt-2" id="activeFilters">
+        </div>
+       </div>
+      </div>
+      <!-- Batch List -->
+      <div class="grid auto-fit-lg" id="batchList">
+       <!-- Cards injected by JS -->
+       <div class="app-card p-4 loading-state" id="loadingList">
+        <div class="skeleton mb-2" style="height:20px;width:60%">
+        </div>
+        <div class="skeleton mb-2" style="height:16px;width:40%">
+        </div>
+        <div class="skeleton" style="height:12px;width:80%">
+        </div>
+       </div>
+      </div>
+      <!-- Pagination -->
+      <div class="d-flex justify-content-between align-items-center mt-3">
+       <div class="text-muted small" id="pageInfo">
+        Showing 0–0 of 0
+       </div>
+       <nav aria-label="Batch pagination">
+        <ul class="pagination mb-0" id="pagination">
+         <li class="page-item disabled">
+          <a class="page-link" href="#" id="prevPage">
+           Previous
+          </a>
+         </li>
+         <li class="page-item disabled">
+          <span class="page-link" id="currentPage">
+           1
+          </span>
+         </li>
+         <li class="page-item">
+          <a class="page-link" href="#" id="nextPage">
+           Next
+          </a>
+         </li>
+        </ul>
+       </nav>
+      </div>
+     </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-light border-top py-2 mt-auto" id="farmerFooter">
+     <div class="container-fluid d-flex justify-content-between align-items-center small">
+      <div>
+       <span class="fw-bold" style="color:#0000FF;">
+        BHT
+       </span>
+       © 2026
+      </div>
+      <div class="d-flex align-items-center gap-3">
+       <a href="#">
+        Terms
+       </a>
+       <a href="#">
+        Privacy
+       </a>
+       <a class="btn btn-outline-primary btn-sm" href="./batch_registration.html">
+        <i class="fas fa-plus-circle me-1">
+        </i>
+        New Batch
+       </a>
+      </div>
+     </div>
+    </footer>
+   </div>
+  </div>
+  <!-- Floating Action Button -->
+  <a aria-label="Register new batch" class="btn btn-primary fab-add d-flex align-items-center justify-content-center" href="./batch_registration.html" id="fabRegister">
+   <i class="fa-solid fa-plus">
+   </i>
+  </a>
+  <!-- Toast Container -->
+  <div class="position-fixed top-0 end-0 p-3" style="z-index: 1060">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-primary border-0" id="mainToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      Dashboard loaded successfully.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Bootstrap Bundle JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.2/dist/sweetalert2.all.min.js">
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js">
+  </script>
+  <script>
+   // Mock API fetch for stats and batches
+function fetchDashboardData() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            const batches = [{
+                id: 'BHT-24001',
+                herbName: 'Ashwagandha',
+                status: 'Active',
+                createdAt: '2025-01-04'
+            }, {
+                id: 'BHT-24002',
+                herbName: 'Tulsi',
+                status: 'Processing',
+                createdAt: '2025-01-10'
+            }, {
+                id: 'BHT-24003',
+                herbName: 'Neem',
+                status: 'Sold',
+                createdAt: '2024-12-22'
+            }, {
+                id: 'BHT-24004',
+                herbName: 'Aloe Vera',
+                status: 'Active',
+                createdAt: '2025-01-14'
+            }, {
+                id: 'BHT-24005',
+                herbName: 'Turmeric',
+                status: 'Processing',
+                createdAt: '2025-01-08'
+            }, {
+                id: 'BHT-24006',
+                herbName: 'Ginger',
+                status: 'Pending',
+                createdAt: '2024-12-29'
+            }, {
+                id: 'BHT-24007',
+                herbName: 'Lemongrass',
+                status: 'Active',
+                createdAt: '2025-01-11'
+            }, {
+                id: 'BHT-24008',
+                herbName: 'Brahmi',
+                status: 'Processing',
+                createdAt: '2024-12-26'
+            }, {
+                id: 'BHT-24009',
+                herbName: 'Shatavari',
+                status: 'Sold',
+                createdAt: '2024-12-18'
+            }, {
+                id: 'BHT-24010',
+                herbName: 'Moringa',
+                status: 'Active',
+                createdAt: '2025-01-15'
+            }];
+            const stats = {
+                totalBatches: batches.length,
+                activeBatches: batches.filter(b => b.status === 'Active').length,
+                processingBatches: batches.filter(b => b.status === 'Processing').length
+            };
+            resolve({
+                stats,
+                batches
+            });
+        }, 900);
+    });
+}
+
+// State
+const state = {
+    allBatches: [],
+    filtered: [],
+    page: 1,
+    pageSize: 6,
+    search: '',
+    status: '',
+    sortBy: 'date_desc',
+    chart: null
+};
+
+// Elements
+const metricTotal = () => document.getElementById('metricTotal');
+const metricActive = () => document.getElementById('metricActive');
+const metricProcessing = () => document.getElementById('metricProcessing');
+const batchList = () => document.getElementById('batchList');
+const pageInfo = () => document.getElementById('pageInfo');
+const currentPage = () => document.getElementById('currentPage');
+const prevPageBtn = () => document.getElementById('prevPage');
+const nextPageBtn = () => document.getElementById('nextPage');
+const activeFilters = () => document.getElementById('activeFilters');
+
+function formatDateISO(dateStr) {
+    // ensure YYYY-MM-DD
+    return dateStr;
+}
+
+function mapStatusBadge(status) {
+    switch (status) {
+        case 'Active':
+            return {
+                cls: 'bg-success', label: 'Active'
+            };
+        case 'Processing':
+            return {
+                cls: 'bg-primary', label: 'Processing'
+            };
+        case 'Sold':
+            return {
+                cls: 'bg-secondary', label: 'Sold'
+            };
+        case 'Pending':
+            return {
+                cls: 'bg-warning text-dark', label: 'Pending'
+            };
+        default:
+            return {
+                cls: 'bg-light text-dark', label: status
+            };
+    }
+}
+
+function renderMetrics(stats) {
+    metricTotal().textContent = stats.totalBatches;
+    metricActive().textContent = stats.activeBatches;
+    metricProcessing().textContent = stats.processingBatches;
+}
+
+function renderChart(batches) {
+    const ctx = document.getElementById('statusChart');
+    const counts = {
+        Active: batches.filter(b => b.status === 'Active').length,
+        Processing: batches.filter(b => b.status === 'Processing').length,
+        Sold: batches.filter(b => b.status === 'Sold').length,
+        Pending: batches.filter(b => b.status === 'Pending').length
+    };
+    const data = {
+        labels: ['Active', 'Processing', 'Sold', 'Pending'],
+        datasets: [{
+            data: [counts.Active, counts.Processing, counts.Sold, counts.Pending],
+            backgroundColor: ['#00774E', '#0099D2', '#6C757D', '#FFA500'],
+            borderWidth: 0
+        }]
+    };
+    if (state.chart) {
+        state.chart.destroy();
+    }
+    state.chart = new Chart(ctx, {
+        type: 'doughnut',
+        data,
+        options: {
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            },
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+}
+
+function applyFilters() {
+    const term = state.search.trim().toLowerCase();
+    let result = state.allBatches.filter(b => {
+        const text = (b.id + ' ' + b.herbName).toLowerCase();
+        const statusOk = state.status ? b.status === state.status : true;
+        return text.includes(term) && statusOk;
+    });
+    switch (state.sortBy) {
+        case 'date_desc':
+            result.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+            break;
+        case 'date_asc':
+            result.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+            break;
+        case 'herb_asc':
+            result.sort((a, b) => a.herbName.localeCompare(b.herbName));
+            break;
+        case 'herb_desc':
+            result.sort((a, b) => b.herbName.localeCompare(a.herbName));
+            break;
+    }
+    state.filtered = result;
+    state.page = 1; // reset page on filter
+    renderList();
+    renderActiveFilterPills();
+}
+
+function renderActiveFilterPills() {
+    const pills = [];
+    if (state.search) {
+        pills.push(`<span class="tag">Search: ${state.search}<span class="remove" role="button" aria-label="Clear search" onclick="(function(){document.getElementById('filterSearch').value=''; state.search=''; applyFilters();})()">&times;</span></span>`);
+    }
+    if (state.status) {
+        pills.push(`<span class="tag">Status: ${state.status}<span class="remove" role="button" aria-label="Clear status" onclick="(function(){document.getElementById('filterStatus').value=''; state.status=''; applyFilters();})()">&times;</span></span>`);
+    }
+    if (state.sortBy && state.sortBy !== 'date_desc') {
+        const labelMap = {
+            date_desc: 'Newest',
+            date_asc: 'Oldest',
+            herb_asc: 'Herb A–Z',
+            herb_desc: 'Herb Z–A'
+        };
+        pills.push(`<span class="tag">Sort: ${labelMap[state.sortBy]}<span class="remove" role="button" aria-label="Reset sort" onclick="(function(){document.getElementById('sortBy').value='date_desc'; state.sortBy='date_desc'; applyFilters();})()">&times;</span></span>`);
+    }
+    activeFilters().innerHTML = pills.join(' ');
+}
+
+function renderList() {
+    const startIdx = (state.page - 1) * state.pageSize;
+    const endIdx = Math.min(startIdx + state.pageSize, state.filtered.length);
+    const visible = state.filtered.slice(startIdx, endIdx);
+
+    // Build cards
+    const cards = visible.map(b => {
+        const badge = mapStatusBadge(b.status);
+        return `
+          <div class="app-card p-3 reveal-on-hover" role="button" tabindex="0" onclick="onBatchClick('${b.id}')" onkeypress="if(event.key==='Enter'){onBatchClick('${b.id}')}" aria-label="Open ${b.id} ${b.herbName}">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <div class="fw-bold">${b.id}</div>
+                <div class="text-muted">${b.herbName}</div>
+              </div>
+              <span class="badge ${badge.cls}">${badge.label}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <small class="text-muted">Registered: ${formatDateISO(b.createdAt)}</small>
+              <a class="hover-control text-info small" href="./batch_details.html?batchId=${encodeURIComponent(b.id)}" onclick="event.stopPropagation()">Details <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>`;
+    });
+
+    const list = cards.join('');
+    batchList().innerHTML = list || `<div class="empty-state"><div class="fs-5">No batches found</div><div class="empty-state-text">Try adjusting filters or search terms.</div></div>`;
+
+    // Pagination controls
+    pageInfo().textContent = state.filtered.length ? `Showing ${state.filtered.length ? (startIdx+1) : 0}–${endIdx} of ${state.filtered.length}` : 'Showing 0–0 of 0';
+    currentPage().textContent = String(state.page);
+    const totalPages = Math.max(1, Math.ceil(state.filtered.length / state.pageSize));
+    prevPageBtn().parentElement.classList.toggle('disabled', state.page <= 1);
+    nextPageBtn().parentElement.classList.toggle('disabled', state.page >= totalPages);
+}
+
+// Global functions used inline
+window.onBatchClick = function(batchId) {
+    Swal.fire({
+        title: 'Opening batch',
+        text: batchId,
+        icon: 'info',
+        timer: 900,
+        showConfirmButton: false,
+        timerProgressBar: true
+    }).then(() => {
+        window.location.href = `./batch_details.html?batchId=${encodeURIComponent(batchId)}`;
+    });
+};
+
+function initEvents() {
+    document.getElementById('filterSearch').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        applyFilters();
+    });
+    document.getElementById('globalSearch').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        document.getElementById('filterSearch').value = e.target.value;
+        applyFilters();
+    });
+    document.getElementById('filterStatus').addEventListener('change', (e) => {
+        state.status = e.target.value;
+        applyFilters();
+    });
+    document.getElementById('sortBy').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        applyFilters();
+    });
+    document.getElementById('clearFilters').addEventListener('click', () => {
+        document.getElementById('filterSearch').value = '';
+        document.getElementById('globalSearch').value = '';
+        document.getElementById('filterStatus').value = '';
+        document.getElementById('sortBy').value = 'date_desc';
+        state.search = '';
+        state.status = '';
+        state.sortBy = 'date_desc';
+        applyFilters();
+    });
+    prevPageBtn().addEventListener('click', (e) => {
+        e.preventDefault();
+        if (state.page > 1) {
+            state.page--;
+            renderList();
+        }
+    });
+    nextPageBtn().addEventListener('click', (e) => {
+        e.preventDefault();
+        const totalPages = Math.max(1, Math.ceil(state.filtered.length / state.pageSize));
+        if (state.page < totalPages) {
+            state.page++;
+            renderList();
+        }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        Swal.fire({
+            title: 'Logout?',
+            text: 'Are you sure you want to log out?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Logout',
+            cancelButtonText: 'Cancel'
+        }).then((res) => {
+            if (res.isConfirmed) {
+                window.location.href = './login_page.html';
+            }
+        });
+    });
+
+    document.getElementById('notifBell').addEventListener('click', (e) => {
+        e.preventDefault();
+        Swal.fire({
+            title: '1 Notification',
+            html: '<div class="text-start"><div class="mb-2"><span class="badge bg-primary me-2">Update</span> Batch BHT-24005 moved to Processing.</div><div class="small text-muted">Just now</div></div>',
+            icon: 'info'
+        });
+    });
+
+    // Toast on load
+    const toastEl = document.getElementById('mainToast');
+    const toast = new bootstrap.Toast(toastEl, {
+        delay: 2200
+    });
+    toast.show();
+}
+
+function setLastSync() {
+    const d = new Date();
+    const pad = (n) => n.toString().padStart(2, '0');
+    document.getElementById('lastSync').textContent = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        setLastSync();
+        const {
+            stats,
+            batches
+        } = await fetchDashboardData();
+        state.allBatches = batches;
+        renderMetrics(stats);
+        renderChart(batches);
+        applyFilters();
+        // Feedback banner example
+        const fb = document.getElementById('systemFeedback');
+        document.getElementById('feedbackText').textContent = 'Tip: Use the search bar to quickly find a batch by ID or herb name.';
+        fb.classList.remove('d-none');
+    } catch (err) {
+        const fb = document.getElementById('systemFeedback');
+        fb.className = 'alert alert-danger';
+        fb.innerHTML = '<i class="fa-solid fa-triangle-exclamation me-2"></i>Failed to load dashboard data. Please retry.';
+    } finally {
+        initEvents();
+    }
+});
+  </script>
+ </body>
+</html>

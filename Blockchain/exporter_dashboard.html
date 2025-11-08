@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Exporter Dashboard - BHT
+  </title>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <!-- Font Awesome 6 -->
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+   <!-- SweetAlert2 -->
+   <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.min.css" rel="stylesheet"/>
+   <!-- Global Theme CSS -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page-specific CSS -->
+   <link href="exporter_dashboard.css" rel="stylesheet"/>
+  </link>
+ </head>
+ <body>
+  <!-- Header (Top Navbar) -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top" id="operatorHeader">
+   <div class="container-fluid">
+    <button aria-controls="offcanvasOperator" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#offcanvasOperator" data-bs-toggle="offcanvas" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand fw-bold" href="./exporter_dashboard.html">
+     BHT
+    </a>
+    <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
+     <div class="input-group">
+      <span class="input-group-text bg-white">
+       <i class="fas fa-search">
+       </i>
+      </span>
+      <input aria-label="Search" class="form-control" placeholder="Search Batches / Shipments..." type="search"/>
+     </div>
+    </form>
+    <ul class="navbar-nav ms-auto align-items-center">
+     <li class="nav-item me-2">
+      <a class="btn btn-warning text-dark" href="./scan_page.html">
+       <i class="fas fa-qrcode me-1">
+       </i>
+       Scan
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="btn btn-outline-light" href="./logistics_form.html">
+       <i class="fas fa-clipboard-list me-1">
+       </i>
+       Add Logistics
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative" data-bs-title="View Notifications" data-bs-toggle="tooltip" href="#" id="notifBell">
+       <i class="fas fa-bell">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+        4
+       </span>
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link" href="#">
+       <i class="fas fa-envelope">
+       </i>
+      </a>
+     </li>
+     <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#">
+       <img alt="User Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/avatar/32/32';" src="https://via.placeholder.com/32"/>
+       <span>
+        Operator
+       </span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="#">
+         Settings
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item text-danger" href="./login_page.html" id="logoutBtn">
+         Logout
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <!-- Offcanvas (Mobile Sidebar) -->
+  <div aria-labelledby="offcanvasOperatorLabel" class="offcanvas offcanvas-start" id="offcanvasOperator" tabindex="-1">
+   <div class="offcanvas-header" style="background:var(--color-primary); color:#fff;">
+    <h5 class="offcanvas-title d-flex align-items-center gap-2" id="offcanvasOperatorLabel">
+     <i class="fas fa-industry">
+     </i>
+     BHT
+    </h5>
+    <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body p-0" style="background:var(--color-primary); color:#fff;">
+    <div class="p-3 d-flex align-items-center">
+     <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/operator/40/40';" src="https://via.placeholder.com/40"/>
+     <div>
+      <div class="fw-semibold">
+       Operator Name
+      </div>
+      <small class="text-light opacity-75">
+       Processor / Exporter
+      </small>
+     </div>
+    </div>
+    <hr class="text-light opacity-25 m-0"/>
+    <div class="p-3">
+     <a class="btn btn-warning w-100 text-dark mb-2" href="./scan_page.html">
+      <i class="fas fa-qrcode me-2">
+      </i>
+      Scan Batch
+     </a>
+     <div class="accordion" id="operatorGroupsMobile">
+      <div class="accordion-item bg-transparent border-0">
+       <h2 class="accordion-header" id="procHeadM">
+        <button aria-controls="procCollapseM" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#procCollapseM" data-bs-toggle="collapse" style="background:var(--color-secondary); border-radius:.375rem;" type="button">
+         <i class="fas fa-tasks me-2">
+         </i>
+         Processing
+        </button>
+       </h2>
+       <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroupsMobile" id="procCollapseM">
+        <div class="accordion-body p-2">
+         <a class="nav-link text-white" href="./processor_dashboard.html">
+          <i class="fas fa-tasks me-2">
+          </i>
+          Processor Dashboard
+         </a>
+         <a class="nav-link text-white" href="./processing_log.html">
+          <i class="fas fa-clipboard-list me-2">
+          </i>
+          Processing Log
+         </a>
+        </div>
+       </div>
+      </div>
+      <div class="accordion-item bg-transparent border-0 mt-2">
+       <h2 class="accordion-header" id="expHeadM">
+        <button aria-controls="expCollapseM" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#expCollapseM" data-bs-toggle="collapse" style="background:var(--color-secondary); border-radius:.375rem;" type="button">
+         <i class="fas fa-truck me-2">
+         </i>
+         Export
+        </button>
+       </h2>
+       <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroupsMobile" id="expCollapseM">
+        <div class="accordion-body p-2">
+         <a class="nav-link text-white" href="./exporter_dashboard.html">
+          <i class="fas fa-truck me-2">
+          </i>
+          Exporter Dashboard
+         </a>
+         <a class="nav-link text-white" href="./logistics_form.html">
+          <i class="fas fa-clipboard-list me-2">
+          </i>
+          Logistics Form
+         </a>
+         <a class="nav-link text-white" href="./monitoring_page.html">
+          <i class="fas fa-thermometer-half me-2">
+          </i>
+          Monitoring
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="mt-3 pt-2 border-top border-light opacity-25">
+      <a class="nav-link text-white" href="#">
+       <i class="fas fa-cog me-2">
+       </i>
+       Settings
+      </a>
+      <a class="nav-link text-white" href="./login_page.html">
+       <i class="fas fa-sign-out-alt me-2">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="container-fluid">
+   <div class="row">
+    <!-- Left Sidebar (Desktop) -->
+    <div class="col-lg-3 col-xl-2 d-none d-lg-block p-0 border-end">
+     <style>
+      :root{--primary:#0000FF;--secondary:#FFFF00;}
+          #operatorSidebar{background:var(--primary);color:#fff;}
+          #operatorSidebar .nav-link{color:#fff;border-radius:.375rem;}
+          #operatorSidebar .nav-link:hover{background:rgba(255,255,255,0.15);}
+          #operatorSidebar .nav-link.active{background:var(--secondary);color:#000;font-weight:600;}
+          #operatorHeader.navbar{background:var(--primary)!important;}
+          #operatorFooter a{color:#6c757d;text-decoration:none;}
+          #operatorFooter a:hover{color:#000;}
+     </style>
+     <div class="d-flex flex-column flex-shrink-0 p-3" id="operatorSidebar" style="width:260px;min-height:100vh;">
+      <div class="d-flex align-items-center mb-3">
+       <span class="fs-5 fw-bold text-white">
+        <i class="fas fa-industry me-2">
+        </i>
+        BHT
+       </span>
+      </div>
+      <div class="d-flex align-items-center mb-3">
+       <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/operator/40/40';" src="https://via.placeholder.com/40"/>
+       <div>
+        <div class="fw-semibold">
+         Operator Name
+        </div>
+        <small class="text-light opacity-75">
+         Processor / Exporter
+        </small>
+       </div>
+      </div>
+      <hr class="text-light opacity-25"/>
+      <div class="mb-2">
+       <a class="btn btn-warning w-100 text-dark" href="./scan_page.html">
+        <i class="fas fa-qrcode me-2">
+        </i>
+        Scan Batch
+       </a>
+      </div>
+      <div class="accordion" id="operatorGroups">
+       <div class="accordion-item bg-transparent border-0">
+        <h2 class="accordion-header" id="procHead">
+         <button aria-controls="procCollapse" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#procCollapse" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+          <i class="fas fa-tasks me-2">
+          </i>
+          Processing
+         </button>
+        </h2>
+        <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroups" id="procCollapse">
+         <div class="accordion-body p-2">
+          <a class="nav-link" href="./processor_dashboard.html">
+           <i class="fas fa-tasks me-2">
+           </i>
+           Processor Dashboard
+          </a>
+          <a class="nav-link" href="./processing_log.html">
+           <i class="fas fa-clipboard-list me-2">
+           </i>
+           Processing Log
+          </a>
+         </div>
+        </div>
+       </div>
+       <div class="accordion-item bg-transparent border-0 mt-2">
+        <h2 class="accordion-header" id="expHead">
+         <button aria-controls="expCollapse" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#expCollapse" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+          <i class="fas fa-truck me-2">
+          </i>
+          Export
+         </button>
+        </h2>
+        <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroups" id="expCollapse">
+         <div class="accordion-body p-2">
+          <a class="nav-link active" href="./exporter_dashboard.html">
+           <i class="fas fa-truck me-2">
+           </i>
+           Exporter Dashboard
+          </a>
+          <a class="nav-link" href="./logistics_form.html">
+           <i class="fas fa-clipboard-list me-2">
+           </i>
+           Logistics Form
+          </a>
+          <a class="nav-link" href="./monitoring_page.html">
+           <i class="fas fa-thermometer-half me-2">
+           </i>
+           Monitoring
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="mt-auto pt-3 border-top border-light opacity-25">
+       <a class="nav-link" href="#">
+        <i class="fas fa-cog me-2">
+        </i>
+        Settings
+       </a>
+       <a class="nav-link" href="./login_page.html">
+        <i class="fas fa-sign-out-alt me-2">
+        </i>
+        Logout
+       </a>
+      </div>
+     </div>
+    </div>
+    <!-- Main Content Area -->
+    <main class="col-12 col-lg-9 col-xl-10 p-3 p-lg-4">
+     <!-- Breadcrumb -->
+     <nav aria-label="breadcrumb" class="breadcrumb mb-3">
+      <ol class="breadcrumb m-0">
+       <li class="breadcrumb-item">
+        <a href="./exporter_dashboard.html">
+         Home
+        </a>
+       </li>
+       <li aria-current="page" class="breadcrumb-item active">
+        Exporter Dashboard
+       </li>
+      </ol>
+     </nav>
+     <!-- Page Header -->
+     <div class="page-header">
+      <div class="d-flex align-items-center gap-2">
+       <h1 class="page-title m-0">
+        Exporter Dashboard
+       </h1>
+       <span class="badge-soft info">
+        <i class="fa-solid fa-truck-fast">
+        </i>
+        Live
+       </span>
+      </div>
+      <div aria-label="View switch" class="view-switcher" role="group">
+       <div class="option active" id="viewTable">
+        <i class="fa-solid fa-table">
+        </i>
+        Table
+       </div>
+       <div class="option" id="viewTiles">
+        <i class="fa-solid fa-grip">
+        </i>
+        Tiles
+       </div>
+      </div>
+     </div>
+     <!-- KPI Summary -->
+     <div class="row g-3 mb-4" id="kpiRow">
+      <div class="col-6 col-md-3">
+       <div class="metric-card kpi-card" data-status="All" role="button" tabindex="0">
+        <div class="metric-title">
+         All Shipments
+        </div>
+        <div class="metric-value" id="kpiAll">
+         24
+        </div>
+       </div>
+      </div>
+      <div class="col-6 col-md-3">
+       <div class="metric-card kpi-card" data-status="Pending" role="button" tabindex="0">
+        <div class="metric-title">
+         Pending
+        </div>
+        <div class="metric-value text-warning" id="kpiPending">
+         6
+        </div>
+       </div>
+      </div>
+      <div class="col-6 col-md-3">
+       <div class="metric-card kpi-card" data-status="In Transit" role="button" tabindex="0">
+        <div class="metric-title">
+         In Transit
+        </div>
+        <div class="metric-value text-info" id="kpiTransit">
+         10
+        </div>
+       </div>
+      </div>
+      <div class="col-6 col-md-3">
+       <div class="metric-card kpi-card" data-status="Delivered" role="button" tabindex="0">
+        <div class="metric-title">
+         Delivered
+        </div>
+        <div class="metric-value text-success" id="kpiDelivered">
+         8
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Trends / Chart -->
+     <div class="app-card mb-4">
+      <div class="card-header">
+       <div class="title d-flex align-items-center gap-2">
+        <i class="fa-solid fa-chart-line text-info">
+        </i>
+        <span class="widget-title">
+         Shipment Trends (Last 7 Days)
+        </span>
+       </div>
+       <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-light btn-sm" id="resetZoomBtn">
+         <i class="fa-solid fa-magnifying-glass-minus me-1">
+         </i>
+         Reset Zoom
+        </button>
+       </div>
+      </div>
+      <div class="card-body">
+       <canvas height="100" id="shipmentChart">
+       </canvas>
+      </div>
+     </div>
+     <!-- Shipment List: Action Bar -->
+     <div class="app-card mb-3">
+      <div class="card-header">
+       <div class="title d-flex align-items-center gap-2">
+        <i class="fa-solid fa-boxes-stacked text-primary">
+        </i>
+        <span class="widget-title">
+         Shipment List
+        </span>
+       </div>
+       <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-primary btn-sm" id="addShipmentBtn">
+         <i class="fa-solid fa-plus me-1">
+         </i>
+         Add New Shipment
+        </button>
+       </div>
+      </div>
+      <div class="card-body">
+       <div class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-6 col-lg-5">
+         <div class="input-group">
+          <span class="input-group-text">
+           <i class="fa-solid fa-search">
+           </i>
+          </span>
+          <input class="form-control" id="searchInput" placeholder="Search by Batch ID, Herb, or Destination" type="text"/>
+         </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+         <select class="form-select" id="statusFilter">
+          <option value="All">
+           All Statuses
+          </option>
+          <option value="Pending">
+           Pending
+          </option>
+          <option value="In Transit">
+           In Transit
+          </option>
+          <option value="Delivered">
+           Delivered
+          </option>
+          <option value="Action Required">
+           Action Required
+          </option>
+         </select>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+         <select class="form-select" id="sortSelect">
+          <option value="updated_desc">
+           Last Updated (newest)
+          </option>
+          <option value="updated_asc">
+           Last Updated (oldest)
+          </option>
+          <option value="batch_asc">
+           Batch ID (A-Z)
+          </option>
+          <option value="batch_desc">
+           Batch ID (Z-A)
+          </option>
+         </select>
+        </div>
+        <div class="col-12 col-lg-3 text-lg-end small text-muted" id="paginationInfo">
+         Showing 6 of 6
+        </div>
+       </div>
+       <div class="table-responsive">
+        <table class="table table-theme align-middle" id="shipmentTable">
+         <thead>
+          <tr>
+           <th class="sortable" data-sort="batch" scope="col">
+            <i class="fa-solid fa-sort me-1 text-muted">
+            </i>
+            Batch ID
+           </th>
+           <th scope="col">
+            Destination
+           </th>
+           <th scope="col">
+            Status
+           </th>
+           <th class="sortable" data-sort="updated" scope="col">
+            <i class="fa-solid fa-sort me-1 text-muted">
+            </i>
+            Last Updated
+           </th>
+           <th class="text-end" scope="col">
+            Actions
+           </th>
+          </tr>
+         </thead>
+         <tbody id="shipmentTbody">
+          <!-- Sample rows -->
+          <tr data-batch="HBX-2026-0041" data-destination="Rotterdam, NL" data-status="In Transit" data-updated="2026-03-21 15:24">
+           <td data-label="Batch ID">
+            <a class="text-decoration-none" href="./batch_details.html">
+             HBX-2026-0041
+            </a>
+           </td>
+           <td data-label="Destination">
+            Rotterdam, NL
+           </td>
+           <td data-label="Status">
+            <span class="badge-soft info">
+             <i class="fa-solid fa-truck-fast">
+             </i>
+             In Transit
+            </span>
+           </td>
+           <td data-label="Last Updated">
+            2026-03-21 15:24
+           </td>
+           <td class="text-end" data-label="Actions">
+            <div class="dropdown">
+             <button class="btn btn-light btn-sm" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-ellipsis-vertical">
+              </i>
+             </button>
+             <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+               <a class="dropdown-item" href="./monitoring_page.html">
+                <i class="fa-solid fa-heartbeat me-2">
+                </i>
+                Monitor Transit
+               </a>
+              </li>
+              <li>
+               <a class="dropdown-item" href="./batch_details.html">
+                <i class="fa-solid fa-eye me-2">
+                </i>
+                View Details
+               </a>
+              </li>
+             </ul>
+            </div>
+           </td>
+          </tr>
+          <tr data-batch="HBX-2026-0032" data-destination="Dubai, AE" data-status="Pending" data-updated="2026-03-20 11:02">
+           <td data-label="Batch ID">
+            <a class="text-decoration-none" href="./batch_details.html">
+             HBX-2026-0032
+            </a>
+           </td>
+           <td data-label="Destination">
+            Dubai, AE
+           </td>
+           <td data-label="Status">
+            <span class="badge-soft warning">
+             <i class="fa-solid fa-hourglass-half">
+             </i>
+             Pending
+            </span>
+           </td>
+           <td data-label="Last Updated">
+            2026-03-20 11:02
+           </td>
+           <td class="text-end" data-label="Actions">
+            <div class="dropdown">
+             <button class="btn btn-light btn-sm" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-ellipsis-vertical">
+              </i>
+             </button>
+             <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+               <a class="dropdown-item" href="./logistics_form.html">
+                <i class="fa-solid fa-clipboard-list me-2">
+                </i>
+                Add Logistics Info
+               </a>
+              </li>
+              <li>
+               <a class="dropdown-item" href="./batch_details.html">
+                <i class="fa-solid fa-eye me-2">
+                </i>
+                View Details
+               </a>
+              </li>
+             </ul>
+            </div>
+           </td>
+          </tr>
+          <tr data-batch="HBX-2026-0027" data-destination="New York, US" data-status="Delivered" data-updated="2026-03-19 18:40">
+           <td data-label="Batch ID">
+            <a class="text-decoration-none" href="./batch_details.html">
+             HBX-2026-0027
+            </a>
+           </td>
+           <td data-label="Destination">
+            New York, US
+           </td>
+           <td data-label="Status">
+            <span class="badge-soft success">
+             <i class="fa-solid fa-circle-check">
+             </i>
+             Delivered
+            </span>
+           </td>
+           <td data-label="Last Updated">
+            2026-03-19 18:40
+           </td>
+           <td class="text-end" data-label="Actions">
+            <div class="dropdown">
+             <button class="btn btn-light btn-sm" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-ellipsis-vertical">
+              </i>
+             </button>
+             <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+               <a class="dropdown-item" href="./batch_details.html">
+                <i class="fa-solid fa-eye me-2">
+                </i>
+                View Details
+               </a>
+              </li>
+             </ul>
+            </div>
+           </td>
+          </tr>
+          <tr data-batch="HBX-2026-0045" data-destination="Osaka, JP" data-status="Action Required" data-updated="2026-03-18 09:15">
+           <td data-label="Batch ID">
+            <a class="text-decoration-none" href="./batch_details.html">
+             HBX-2026-0045
+            </a>
+           </td>
+           <td data-label="Destination">
+            Osaka, JP
+           </td>
+           <td data-label="Status">
+            <span class="badge-soft error">
+             <i class="fa-solid fa-triangle-exclamation">
+             </i>
+             Action Required
+            </span>
+           </td>
+           <td data-label="Last Updated">
+            2026-03-18 09:15
+           </td>
+           <td class="text-end" data-label="Actions">
+            <div class="dropdown">
+             <button class="btn btn-light btn-sm" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-ellipsis-vertical">
+              </i>
+             </button>
+             <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+               <a class="dropdown-item" href="./logistics_form.html">
+                <i class="fa-solid fa-clipboard-list me-2">
+                </i>
+                Add Logistics Info
+               </a>
+              </li>
+              <li>
+               <a class="dropdown-item" href="./batch_details.html">
+                <i class="fa-solid fa-eye me-2">
+                </i>
+                View Details
+               </a>
+              </li>
+             </ul>
+            </div>
+           </td>
+          </tr>
+          <tr data-batch="HBX-2026-0019" data-destination="Hamburg, DE" data-status="In Transit" data-updated="2026-03-17 21:30">
+           <td data-label="Batch ID">
+            <a class="text-decoration-none" href="./batch_details.html">
+             HBX-2026-0019
+            </a>
+           </td>
+           <td data-label="Destination">
+            Hamburg, DE
+           </td>
+           <td data-label="Status">
+            <span class="badge-soft info">
+             <i class="fa-solid fa-truck-fast">
+             </i>
+             In Transit
+            </span>
+           </td>
+           <td data-label="Last Updated">
+            2026-03-17 21:30
+           </td>
+           <td class="text-end" data-label="Actions">
+            <div class="dropdown">
+             <button class="btn btn-light btn-sm" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-ellipsis-vertical">
+              </i>
+             </button>
+             <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+               <a class="dropdown-item" href="./monitoring_page.html">
+                <i class="fa-solid fa-heartbeat me-2">
+                </i>
+                Monitor Transit
+               </a>
+              </li>
+              <li>
+               <a class="dropdown-item" href="./batch_details.html">
+                <i class="fa-solid fa-eye me-2">
+                </i>
+                View Details
+               </a>
+              </li>
+             </ul>
+            </div>
+           </td>
+          </tr>
+          <tr data-batch="HBX-2026-0022" data-destination="Doha, QA" data-status="Pending" data-updated="2026-03-16 10:08">
+           <td data-label="Batch ID">
+            <a class="text-decoration-none" href="./batch_details.html">
+             HBX-2026-0022
+            </a>
+           </td>
+           <td data-label="Destination">
+            Doha, QA
+           </td>
+           <td data-label="Status">
+            <span class="badge-soft warning">
+             <i class="fa-solid fa-hourglass-half">
+             </i>
+             Pending
+            </span>
+           </td>
+           <td data-label="Last Updated">
+            2026-03-16 10:08
+           </td>
+           <td class="text-end" data-label="Actions">
+            <div class="dropdown">
+             <button class="btn btn-light btn-sm" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-ellipsis-vertical">
+              </i>
+             </button>
+             <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+               <a class="dropdown-item" href="./logistics_form.html">
+                <i class="fa-solid fa-clipboard-list me-2">
+                </i>
+                Add Logistics Info
+               </a>
+              </li>
+              <li>
+               <a class="dropdown-item" href="./batch_details.html">
+                <i class="fa-solid fa-eye me-2">
+                </i>
+                View Details
+               </a>
+              </li>
+             </ul>
+            </div>
+           </td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+       <!-- Pagination (info only for demo) -->
+       <div class="d-flex justify-content-between align-items-center mt-3">
+        <div class="small text-muted" id="pageSummary">
+         Page 1 of 1
+        </div>
+        <nav aria-label="Shipment pagination">
+         <ul class="pagination pagination-sm mb-0">
+          <li class="page-item disabled">
+           <a class="page-link" href="#" tabindex="-1">
+            Prev
+           </a>
+          </li>
+          <li class="page-item active">
+           <a class="page-link" href="#">
+            1
+           </a>
+          </li>
+          <li class="page-item disabled">
+           <a class="page-link" href="#">
+            Next
+           </a>
+          </li>
+         </ul>
+        </nav>
+       </div>
+      </div>
+     </div>
+    </main>
+   </div>
+  </div>
+  <!-- Footer -->
+  <footer class="bg-light border-top py-2" id="operatorFooter">
+   <div class="container-fluid d-flex justify-content-between align-items-center small">
+    <div>
+     <span class="fw-bold" style="color:#0000FF;">
+      BHT
+     </span>
+     © 2026
+    </div>
+    <div class="d-flex align-items-center gap-3">
+     <a href="#">
+      Terms
+     </a>
+     <a href="#">
+      Privacy
+     </a>
+     <a class="btn btn-outline-primary btn-sm" href="./monitoring_page.html">
+      <i class="fas fa-thermometer-half me-1">
+      </i>
+      Monitor
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Toast Container -->
+  <div class="position-fixed top-0 end-0 p-3" style="z-index: 1080">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-primary border-0" id="updateToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      <i class="fa-solid fa-bell me-2">
+      </i>
+      3 shipments updated in the last hour.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- SweetAlert2 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.all.min.js">
+  </script>
+  <!-- Chart.js & Zoom Plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.umd.min.js">
+  </script>
+  <script>
+   // Utilities
+const debounce = (fn, delay = 300) => {
+    let t;
+    return (...args) => {
+        clearTimeout(t);
+        t = setTimeout(() => fn.apply(this, args), delay);
+    };
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Enable tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(el => new bootstrap.Tooltip(el));
+
+    // Show a toast after a short delay
+    const toastEl = document.getElementById('updateToast');
+    const toast = new bootstrap.Toast(toastEl, {
+        delay: 3500
+    });
+    setTimeout(() => toast.show(), 1000);
+
+    // KPI card filtering
+    const kpiCards = document.querySelectorAll('.kpi-card');
+    kpiCards.forEach(card => {
+        card.addEventListener('click', () => {
+            kpiCards.forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            document.getElementById('statusFilter').value = card.dataset.status || 'All';
+            filterAndSort();
+        });
+        card.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') card.click();
+        });
+    });
+
+    // Search, filter, sort handlers
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    const sortSelect = document.getElementById('sortSelect');
+
+    searchInput.addEventListener('input', debounce(() => filterAndSort()));
+    statusFilter.addEventListener('change', filterAndSort);
+    sortSelect.addEventListener('change', filterAndSort);
+
+    // Sortable headers click support (sync with sortSelect)
+    document.querySelectorAll('th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+            const key = th.dataset.sort;
+            const current = sortSelect.value;
+            if (key === 'batch') {
+                sortSelect.value = current === 'batch_asc' ? 'batch_desc' : 'batch_asc';
+            } else if (key === 'updated') {
+                sortSelect.value = current === 'updated_desc' ? 'updated_asc' : 'updated_desc';
+            }
+            filterAndSort();
+        });
+    });
+
+    function filterAndSort() {
+        const term = searchInput.value.trim().toLowerCase();
+        const status = statusFilter.value;
+        const sort = sortSelect.value;
+        const tbody = document.getElementById('shipmentTbody');
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+
+        // Filter
+        let visibleCount = 0;
+        rows.forEach(row => {
+            const batch = row.dataset.batch.toLowerCase();
+            const dest = row.dataset.destination.toLowerCase();
+            const st = row.dataset.status;
+            const matchTerm = !term || batch.includes(term) || dest.includes(term);
+            const matchStatus = status === 'All' || st === status;
+            const show = matchTerm && matchStatus;
+            row.style.display = show ? '' : 'none';
+            if (show) visibleCount++;
+        });
+
+        // Sort visible rows
+        const compare = (a, b) => {
+            const getVal = (r, key) => {
+                if (key === 'updated') return r.dataset.updated;
+                if (key === 'batch') return r.dataset.batch;
+                return '';
+            };
+            let dir = 1;
+            let key = 'updated';
+            if (sort.startsWith('updated')) key = 'updated';
+            if (sort.startsWith('batch')) key = 'batch';
+            if (sort.endsWith('desc')) dir = -1;
+            const av = getVal(a, key);
+            const bv = getVal(b, key);
+            if (key === 'updated') {
+                // Compare datetime strings (YYYY-MM-DD HH:mm)
+                return (av < bv ? -1 : av > bv ? 1 : 0) * dir;
+            } else {
+                return av.localeCompare(bv) * dir;
+            }
+        };
+
+        const visibleRows = rows.filter(r => r.style.display !== 'none');
+        visibleRows.sort(compare).forEach(r => tbody.appendChild(r));
+
+        // Update counts
+        const total = rows.length;
+        document.getElementById('paginationInfo').textContent = `Showing ${visibleCount} of ${total}`;
+        document.getElementById('pageSummary').textContent = `Page 1 of 1`;
+    }
+
+    filterAndSort();
+
+    // Add New Shipment button
+    document.getElementById('addShipmentBtn').addEventListener('click', () => {
+        // Simulate permission check
+        const canAdd = true;
+        if (!canAdd) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Permission Denied',
+                text: "You don't have permissions to add new shipments."
+            });
+            return;
+        }
+        Swal.fire({
+            title: 'Start New Shipment?',
+            text: 'Proceed to logistics form to add shipment details.',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Go to Form',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: getComputedStyle(document.documentElement).getPropertyValue('--color-primary') || '#0000FF'
+        }).then(res => {
+            if (res.isConfirmed) {
+                window.location.href = './logistics_form.html';
+            }
+        });
+    });
+
+    // Chart.js Shipment Trends
+    const ctx = document.getElementById('shipmentChart');
+    const data = {
+        labels: ['-6d', '-5d', '-4d', '-3d', '-2d', '-1d', 'Today'],
+        datasets: [{
+            label: 'Pending',
+            data: [4, 6, 5, 7, 6, 5, 6],
+            borderColor: '#FFA500',
+            backgroundColor: 'rgba(255,165,0,0.15)',
+            tension: 0.3,
+            fill: true
+        }, {
+            label: 'In Transit',
+            data: [7, 8, 9, 9, 10, 9, 10],
+            borderColor: '#0099D2',
+            backgroundColor: 'rgba(0,153,210,0.15)',
+            tension: 0.3,
+            fill: true
+        }, {
+            label: 'Delivered',
+            data: [5, 5, 6, 6, 7, 8, 8],
+            borderColor: '#00774E',
+            backgroundColor: 'rgba(0,119,78,0.15)',
+            tension: 0.3,
+            fill: true
+        }]
+    };
+    const shipmentChart = new Chart(ctx, {
+        type: 'line',
+        data,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top'
+                },
+                tooltip: {
+                    enabled: true
+                },
+                zoom: {
+                    pan: {
+                        enabled: true,
+                        mode: 'x'
+                    },
+                    zoom: {
+                        wheel: {
+                            enabled: true
+                        },
+                        pinch: {
+                            enabled: true
+                        },
+                        mode: 'x'
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    }
+                },
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    document.getElementById('resetZoomBtn').addEventListener('click', () => {
+        shipmentChart.resetZoom();
+    });
+
+    // View switcher (table vs tiles)
+    const viewTable = document.getElementById('viewTable');
+    const viewTiles = document.getElementById('viewTiles');
+    viewTable.addEventListener('click', () => setTileView(false));
+    viewTiles.addEventListener('click', () => setTileView(true));
+
+    function setTileView(isTiles) {
+        viewTable.classList.toggle('active', !isTiles);
+        viewTiles.classList.toggle('active', isTiles);
+        document.getElementById('shipmentTable').classList.toggle('as-tiles', isTiles);
+    }
+});
+  </script>
+ </body>
+</html>

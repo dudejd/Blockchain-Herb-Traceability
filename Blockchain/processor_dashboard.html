@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Processor Dashboard | BHT
+  </title>
+  <!-- Google Font: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" referrerpolicy="no-referrer" rel="stylesheet">
+   <!-- Site Theme -->
+   <link href="style.css" rel="stylesheet">
+    <!-- Page specific CSS (loader by instruction) -->
+    <style href="processor_dashboard.css" rel="stylesheet">
+    </style>
+   </link>
+  </link>
+ </head>
+ <body>
+  <!-- Offcanvas Sidebar for mobile -->
+  <div aria-labelledby="offcanvasOperatorLabel" class="offcanvas offcanvas-start" id="offcanvasOperator" tabindex="-1">
+   <div class="offcanvas-header text-white">
+    <h5 class="offcanvas-title" id="offcanvasOperatorLabel">
+     <i class="fas fa-industry me-2">
+     </i>
+     BHT
+    </h5>
+    <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body p-0">
+    <div class="d-flex flex-column flex-shrink-0 p-3" id="operatorSidebarOffcanvas" style="width:260px;min-height:100%;">
+     <div class="d-flex align-items-center mb-3">
+      <span class="fs-5 fw-bold text-white">
+       <i class="fas fa-industry me-2">
+       </i>
+       BHT
+      </span>
+     </div>
+     <div class="d-flex align-items-center mb-3">
+      <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/operator/40/40'" src="https://via.placeholder.com/40"/>
+      <div>
+       <div class="fw-semibold">
+        Operator Name
+       </div>
+       <small class="text-light opacity-75">
+        Processor / Exporter
+       </small>
+      </div>
+     </div>
+     <hr class="text-light opacity-25"/>
+     <div class="mb-2">
+      <a class="btn btn-warning w-100 text-dark" href="./scan_page.html">
+       <i class="fas fa-qrcode me-2">
+       </i>
+       Scan Batch
+      </a>
+     </div>
+     <div class="accordion" id="operatorGroupsMobile">
+      <div class="accordion-item bg-transparent border-0">
+       <h2 class="accordion-header" id="procHeadMobile">
+        <button aria-controls="procCollapseMobile" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#procCollapseMobile" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+         <i class="fas fa-tasks me-2">
+         </i>
+         Processing
+        </button>
+       </h2>
+       <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroupsMobile" id="procCollapseMobile">
+        <div class="accordion-body p-2">
+         <a class="nav-link" href="./processor_dashboard.html">
+          <i class="fas fa-tasks me-2">
+          </i>
+          Processor Dashboard
+         </a>
+         <a class="nav-link" href="./processing_log.html">
+          <i class="fas fa-clipboard-list me-2">
+          </i>
+          Processing Log
+         </a>
+        </div>
+       </div>
+      </div>
+      <div class="accordion-item bg-transparent border-0 mt-2">
+       <h2 class="accordion-header" id="expHeadMobile">
+        <button aria-controls="expCollapseMobile" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#expCollapseMobile" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+         <i class="fas fa-truck me-2">
+         </i>
+         Export
+        </button>
+       </h2>
+       <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroupsMobile" id="expCollapseMobile">
+        <div class="accordion-body p-2">
+         <a class="nav-link" href="./exporter_dashboard.html">
+          <i class="fas fa-truck me-2">
+          </i>
+          Exporter Dashboard
+         </a>
+         <a class="nav-link" href="./logistics_form.html">
+          <i class="fas fa-clipboard-list me-2">
+          </i>
+          Logistics Form
+         </a>
+         <a class="nav-link" href="./monitoring_page.html">
+          <i class="fas fa-thermometer-half me-2">
+          </i>
+          Monitoring
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="mt-auto pt-3 border-top border-light opacity-25">
+      <a class="nav-link" href="#">
+       <i class="fas fa-cog me-2">
+       </i>
+       Settings
+      </a>
+      <a class="nav-link" href="./login_page.html">
+       <i class="fas fa-sign-out-alt me-2">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="app-shell">
+   <!-- Desktop Sidebar -->
+   <div class="d-none d-lg-flex flex-column flex-shrink-0 p-3" id="operatorSidebar">
+    <div class="d-flex align-items-center mb-3">
+     <span class="fs-5 fw-bold text-white">
+      <i class="fas fa-industry me-2">
+      </i>
+      BHT
+     </span>
+    </div>
+    <div class="d-flex align-items-center mb-3">
+     <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/operator/40/40'" src="https://via.placeholder.com/40"/>
+     <div>
+      <div class="fw-semibold">
+       Operator Name
+      </div>
+      <small class="text-light opacity-75">
+       Processor / Exporter
+      </small>
+     </div>
+    </div>
+    <hr class="text-light opacity-25"/>
+    <div class="mb-2">
+     <a class="btn btn-warning w-100 text-dark" href="./scan_page.html">
+      <i class="fas fa-qrcode me-2">
+      </i>
+      Scan Batch
+     </a>
+    </div>
+    <div class="accordion" id="operatorGroups">
+     <div class="accordion-item bg-transparent border-0">
+      <h2 class="accordion-header" id="procHead">
+       <button aria-controls="procCollapse" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#procCollapse" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+        <i class="fas fa-tasks me-2">
+        </i>
+        Processing
+       </button>
+      </h2>
+      <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroups" id="procCollapse">
+       <div class="accordion-body p-2">
+        <a class="nav-link active" href="./processor_dashboard.html">
+         <i class="fas fa-tasks me-2">
+         </i>
+         Processor Dashboard
+        </a>
+        <a class="nav-link" href="./processing_log.html">
+         <i class="fas fa-clipboard-list me-2">
+         </i>
+         Processing Log
+        </a>
+       </div>
+      </div>
+     </div>
+     <div class="accordion-item bg-transparent border-0 mt-2">
+      <h2 class="accordion-header" id="expHead">
+       <button aria-controls="expCollapse" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#expCollapse" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+        <i class="fas fa-truck me-2">
+        </i>
+        Export
+       </button>
+      </h2>
+      <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroups" id="expCollapse">
+       <div class="accordion-body p-2">
+        <a class="nav-link" href="./exporter_dashboard.html">
+         <i class="fas fa-truck me-2">
+         </i>
+         Exporter Dashboard
+        </a>
+        <a class="nav-link" href="./logistics_form.html">
+         <i class="fas fa-clipboard-list me-2">
+         </i>
+         Logistics Form
+        </a>
+        <a class="nav-link" href="./monitoring_page.html">
+         <i class="fas fa-thermometer-half me-2">
+         </i>
+         Monitoring
+        </a>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="mt-auto pt-3 border-top border-light opacity-25">
+     <a class="nav-link" href="#">
+      <i class="fas fa-cog me-2">
+      </i>
+      Settings
+     </a>
+     <a class="nav-link" href="./login_page.html">
+      <i class="fas fa-sign-out-alt me-2">
+      </i>
+      Logout
+     </a>
+    </div>
+   </div>
+   <div class="main-area">
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" id="operatorHeader">
+     <div class="container-fluid">
+      <button aria-controls="offcanvasOperator" aria-label="Open Menu" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#offcanvasOperator" data-bs-toggle="offcanvas" type="button">
+       <i class="fas fa-bars">
+       </i>
+      </button>
+      <a class="navbar-brand fw-bold" href="./processor_dashboard.html">
+       BHT
+      </a>
+      <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
+       <div class="input-group">
+        <span class="input-group-text bg-white">
+         <i class="fas fa-search">
+         </i>
+        </span>
+        <input aria-label="Search" class="form-control" id="globalSearch" placeholder="Search Batches / Shipments..." type="search"/>
+       </div>
+      </form>
+      <ul class="navbar-nav ms-auto align-items-center">
+       <li class="nav-item me-2">
+        <a class="btn btn-warning text-dark" href="#" id="scanTopBtn">
+         <i class="fas fa-qrcode me-1">
+         </i>
+         Scan
+        </a>
+       </li>
+       <li class="nav-item me-2">
+        <a class="btn btn-outline-light" href="./logistics_form.html">
+         <i class="fas fa-clipboard-list me-1">
+         </i>
+         Add Logistics
+        </a>
+       </li>
+       <li class="nav-item me-2">
+        <a class="nav-link position-relative" data-bs-toggle="tooltip" href="#" title="Notifications">
+         <i class="fas fa-bell">
+         </i>
+         <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+          4
+         </span>
+        </a>
+       </li>
+       <li class="nav-item me-2">
+        <a class="nav-link" data-bs-toggle="tooltip" href="#" title="Messages">
+         <i class="fas fa-envelope">
+         </i>
+        </a>
+       </li>
+       <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#">
+         <img alt="" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/op/32/32'" src="https://via.placeholder.com/32"/>
+         <span>
+          Operator
+         </span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+         <li>
+          <a class="dropdown-item" href="#">
+           Settings
+          </a>
+         </li>
+         <li>
+          <hr class="dropdown-divider"/>
+         </li>
+         <li>
+          <a class="dropdown-item text-danger" href="./login_page.html">
+           Logout
+          </a>
+         </li>
+        </ul>
+       </li>
+      </ul>
+     </div>
+    </nav>
+    <!-- Main Content -->
+    <main class="main-panel container-fluid">
+     <!-- Dashboard Header -->
+     <div class="page-header dashboard-header">
+      <div>
+       <div class="page-title d-flex align-items-center gap-2">
+        <i class="fa-solid fa-tasks text-primary">
+        </i>
+        <span>
+         Processor Dashboard
+        </span>
+       </div>
+       <div class="subtitle">
+        Welcome back,
+        <span class="fw-semibold" id="processorName">
+         Operator
+        </span>
+        👋
+       </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+       <a class="btn btn-warning text-dark" href="./scan_page.html" id="scanCTA">
+        <i class="fa-solid fa-qrcode me-2">
+        </i>
+        Scan New Batch
+       </a>
+       <div aria-label="View Switcher" class="view-switcher d-none d-md-inline-flex">
+        <div class="option active" id="viewGrid">
+         <i class="fa-solid fa-grid-2">
+         </i>
+         Grid
+        </div>
+        <div class="option" id="viewTable">
+         <i class="fa-solid fa-table">
+         </i>
+         Table
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Summary Metrics -->
+     <div class="row g-3 mb-4" id="metricsRow">
+      <div class="col-12 col-md-4">
+       <div class="metric-card h-100" data-bs-toggle="tooltip" data-status="Incoming" role="button" tabindex="0" title="Show Incoming/Received batches">
+        <div class="d-flex align-items-center justify-content-between p-3">
+         <div>
+          <div class="metric-title text-uppercase">
+           Incoming
+          </div>
+          <div class="metric-value" id="incomingCount">
+           --
+          </div>
+         </div>
+         <div class="text-info">
+          <i class="fa-solid fa-inbox fa-2x">
+          </i>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="col-12 col-md-4">
+       <div class="metric-card h-100" data-bs-toggle="tooltip" data-status="In Processing" role="button" tabindex="0" title="Show batches in processing">
+        <div class="d-flex align-items-center justify-content-between p-3">
+         <div>
+          <div class="metric-title text-uppercase">
+           In Processing
+          </div>
+          <div class="metric-value" id="processingCount">
+           --
+          </div>
+         </div>
+         <div class="text-warning">
+          <i class="fa-solid fa-gears fa-2x">
+          </i>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="col-12 col-md-4">
+       <div class="metric-card h-100" data-bs-toggle="tooltip" data-status="Completed" role="button" tabindex="0" title="Show completed/processed batches">
+        <div class="d-flex align-items-center justify-content-between p-3">
+         <div>
+          <div class="metric-title text-uppercase">
+           Completed
+          </div>
+          <div class="metric-value" id="completedCount">
+           --
+          </div>
+         </div>
+         <div class="text-success">
+          <i class="fa-solid fa-circle-check fa-2x">
+          </i>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Mini Chart Card -->
+     <div class="row g-3 mb-4">
+      <div class="col-12">
+       <div class="card chart-card">
+        <div class="card-header">
+         <div class="title">
+          Batches Processed (Last 7 Days)
+         </div>
+         <div class="small text-muted">
+          Interactive • Hover for details
+         </div>
+        </div>
+        <div class="card-body">
+         <canvas height="120" id="processedChart">
+         </canvas>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Batch List -->
+     <div class="card">
+      <div class="card-header">
+       <div class="d-flex align-items-center w-100 gap-2 flex-wrap">
+        <div class="input-group" style="max-width:380px;">
+         <span class="input-group-text bg-white">
+          <i class="fa-solid fa-magnifying-glass">
+          </i>
+         </span>
+         <input aria-label="Search by Batch ID" class="form-control" id="searchInput" placeholder="Search by Batch ID" type="search"/>
+        </div>
+        <div class="ms-auto d-flex align-items-center gap-2">
+         <select class="form-select" id="statusFilter" style="min-width: 200px;">
+          <option selected="" value="All">
+           All Statuses
+          </option>
+          <option value="Incoming">
+           Incoming
+          </option>
+          <option value="In Processing">
+           In Processing
+          </option>
+          <option value="Completed">
+           Completed
+          </option>
+         </select>
+         <select class="form-select" id="itemsPerPage" style="width:140px;">
+          <option selected="" value="5">
+           5 / page
+          </option>
+          <option value="10">
+           10 / page
+          </option>
+          <option value="20">
+           20 / page
+          </option>
+         </select>
+        </div>
+       </div>
+      </div>
+      <div class="card-body p-0">
+       <!-- Loading state -->
+       <div class="p-3" id="tableLoading">
+        <div class="skeleton skeleton-row mb-2">
+        </div>
+        <div class="skeleton skeleton-row mb-2">
+        </div>
+        <div class="skeleton skeleton-row mb-2">
+        </div>
+        <div class="skeleton skeleton-row mb-2">
+        </div>
+        <div class="skeleton skeleton-row">
+        </div>
+       </div>
+       <!-- Error state -->
+       <div class="alert alert-danger m-3 d-none" id="tableError" role="alert">
+        <i class="fa-solid fa-triangle-exclamation me-2">
+        </i>
+        Failed to load batches.
+        <button class="btn btn-sm btn-danger ms-2" id="retryBtn">
+         Retry
+        </button>
+       </div>
+       <div class="table-responsive" id="tableWrapper" style="display:none;">
+        <table class="table table-theme align-middle mb-0" id="batchTable">
+         <thead>
+          <tr>
+           <th class="sortable" data-key="id">
+            Batch ID
+            <i class="fa-solid fa-sort sort-indicator">
+            </i>
+           </th>
+           <th class="sortable" data-key="herbType">
+            Herb Type
+            <i class="fa-solid fa-sort sort-indicator">
+            </i>
+           </th>
+           <th class="sortable" data-key="originFarm">
+            Origin Farm
+            <i class="fa-solid fa-sort sort-indicator">
+            </i>
+           </th>
+           <th class="sortable" data-key="receivedDate">
+            Received Date
+            <i class="fa-solid fa-sort sort-indicator">
+            </i>
+           </th>
+           <th class="sortable" data-key="status">
+            Status
+            <i class="fa-solid fa-sort sort-indicator">
+            </i>
+           </th>
+           <th>
+            Actions
+           </th>
+          </tr>
+         </thead>
+         <tbody id="batchTableBody">
+          <!-- Rows injected by JS -->
+         </tbody>
+        </table>
+       </div>
+      </div>
+      <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-2">
+       <div class="text-muted small" id="pageInfo">
+        Showing 0-0 of 0
+       </div>
+       <nav>
+        <ul class="pagination mb-0" id="pagination">
+         <!-- Pagination injected by JS -->
+        </ul>
+       </nav>
+      </div>
+     </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-light border-top py-2 mt-auto" id="operatorFooter">
+     <div class="container-fluid d-flex justify-content-between align-items-center small">
+      <div>
+       <span class="fw-bold" style="color:#0000FF;">
+        BHT
+       </span>
+       © 2026
+      </div>
+      <div class="d-flex align-items-center gap-3">
+       <a href="#">
+        Terms
+       </a>
+       <a href="#">
+        Privacy
+       </a>
+       <a class="btn btn-outline-primary btn-sm" href="./monitoring_page.html">
+        <i class="fas fa-thermometer-half me-1">
+        </i>
+        Monitor
+       </a>
+      </div>
+     </div>
+    </footer>
+   </div>
+  </div>
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer">
+  </div>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js">
+  </script>
+  <!-- Bootstrap Bundle JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   // Data and State
+const state = {
+    isLoading: true,
+    searchQuery: '',
+    activeFilter: 'All',
+    sort: {
+        key: 'receivedDate',
+        dir: 'desc'
+    },
+    currentPage: 1,
+    perPage: 5,
+    data: [],
+};
+
+const SAMPLE_BATCHES = [{
+    id: 'BHT-240125-001',
+    herbType: 'Basil',
+    originFarm: 'Green Valley Co-op',
+    receivedDate: '2026-01-25',
+    status: 'Incoming'
+}, {
+    id: 'BHT-240123-004',
+    herbType: 'Mint',
+    originFarm: 'Riverbend Farms',
+    receivedDate: '2026-01-23',
+    status: 'In Processing'
+}, {
+    id: 'BHT-240121-007',
+    herbType: 'Rosemary',
+    originFarm: 'Highland Growers',
+    receivedDate: '2026-01-21',
+    status: 'Completed'
+}, {
+    id: 'BHT-240120-002',
+    herbType: 'Thyme',
+    originFarm: 'Suncrest Fields',
+    receivedDate: '2026-01-20',
+    status: 'Completed'
+}, {
+    id: 'BHT-240119-010',
+    herbType: 'Oregano',
+    originFarm: 'Blue Ridge Farm',
+    receivedDate: '2026-01-19',
+    status: 'In Processing'
+}, {
+    id: 'BHT-240118-003',
+    herbType: 'Lavender',
+    originFarm: 'Golden Leaf Estates',
+    receivedDate: '2026-01-18',
+    status: 'Incoming'
+}, {
+    id: 'BHT-240117-006',
+    herbType: 'Sage',
+    originFarm: 'Willow Creek',
+    receivedDate: '2026-01-17',
+    status: 'Completed'
+}, {
+    id: 'BHT-240116-008',
+    herbType: 'Chamomile',
+    originFarm: 'Northstar Organics',
+    receivedDate: '2026-01-16',
+    status: 'In Processing'
+}, {
+    id: 'BHT-240115-011',
+    herbType: 'Lemongrass',
+    originFarm: 'Harvest Hills',
+    receivedDate: '2026-01-15',
+    status: 'Incoming'
+}, {
+    id: 'BHT-240114-012',
+    herbType: 'Dill',
+    originFarm: 'Prairie Home',
+    receivedDate: '2026-01-14',
+    status: 'Completed'
+}, {
+    id: 'BHT-240113-015',
+    herbType: 'Coriander',
+    originFarm: 'Silver Meadow',
+    receivedDate: '2026-01-13',
+    status: 'In Processing'
+}, {
+    id: 'BHT-240112-016',
+    herbType: 'Parsley',
+    originFarm: 'Evergreen Farms',
+    receivedDate: '2026-01-12',
+    status: 'Incoming'
+}, ];
+
+// Utilities
+function showToast(message, type = 'info') {
+    const color = type === 'success' ? 'bg-success text-white' : type === 'warning' ? 'bg-warning text-dark' : type === 'danger' ? 'bg-danger text-white' : 'bg-info text-white';
+    const id = 't' + Date.now();
+    const el = document.createElement('div');
+    el.className = `toast align-items-center ${color}`;
+    el.id = id;
+    el.setAttribute('role', 'alert');
+    el.setAttribute('aria-live', 'assertive');
+    el.setAttribute('aria-atomic', 'true');
+    el.innerHTML = `<div class="d-flex"><div class="toast-body">${message}</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>`;
+    document.getElementById('toastContainer').appendChild(el);
+    const bsToast = new bootstrap.Toast(el, {
+        delay: 2500
+    });
+    bsToast.show();
+}
+
+function computeCounts(list) {
+    const counts = {
+        incoming: 0,
+        in_processing: 0,
+        completed: 0
+    };
+    list.forEach(b => {
+        if (b.status === 'Incoming') counts.incoming++;
+        else if (b.status === 'In Processing') counts.in_processing++;
+        else if (b.status === 'Completed') counts.completed++;
+    });
+    return counts;
+}
+
+function formatDate(d) {
+    const dt = new Date(d + 'T00:00:00Z');
+    return dt.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
+}
+
+function statusClass(status) {
+    if (status === 'Incoming') return 'status-incoming';
+    if (status === 'In Processing') return 'status-processing';
+    return 'status-completed';
+}
+
+function compare(a, b, key, dir) {
+    let va = a[key];
+    let vb = b[key];
+    if (key === 'receivedDate') {
+        va = new Date(va);
+        vb = new Date(vb);
+    }
+    if (va < vb) return dir === 'asc' ? -1 : 1;
+    if (va > vb) return dir === 'asc' ? 1 : -1;
+    return 0;
+}
+
+function applyFilters() {
+    const q = state.searchQuery.trim().toLowerCase();
+    let list = [...state.data];
+    if (q) list = list.filter(b => b.id.toLowerCase().includes(q));
+    if (state.activeFilter !== 'All') list = list.filter(b => b.status === state.activeFilter);
+    list.sort((a, b) => compare(a, b, state.sort.key, state.sort.dir));
+    return list;
+}
+
+function renderTable() {
+    const rows = applyFilters();
+    const total = rows.length;
+    const start = (state.currentPage - 1) * state.perPage;
+    const end = Math.min(start + state.perPage, total);
+    const pageItems = rows.slice(start, end);
+
+    const body = document.getElementById('batchTableBody');
+    body.innerHTML = pageItems.map(b => `
+        <tr class="table-hover-reveal" data-id="${b.id}">
+          <td><a href="./batch_details.html?batchId=${encodeURIComponent(b.id)}" class="text-info">${b.id}</a></td>
+          <td>${b.herbType}</td>
+          <td>${b.originFarm}</td>
+          <td>${formatDate(b.receivedDate)}</td>
+          <td><span class="status-chip ${statusClass(b.status)}">${b.status}</span></td>
+          <td class="table-actions">
+            <a class="btn btn-sm btn-light" href="./batch_details.html?batchId=${encodeURIComponent(b.id)}"><i class="fa-solid fa-eye me-1"></i>View</a>
+          </td>
+        </tr>
+      `).join('');
+
+    // Page info
+    const pageInfo = document.getElementById('pageInfo');
+    pageInfo.textContent = total ? `Showing ${start + 1}-${end} of ${total}` : 'No results';
+
+    // Pagination
+    const totalPages = Math.max(1, Math.ceil(total / state.perPage));
+    const ul = document.getElementById('pagination');
+    ul.innerHTML = '';
+    const createItem = (label, page, disabled = false, active = false) => {
+        const li = document.createElement('li');
+        li.className = `page-item ${disabled ? 'disabled' : ''} ${active ? 'active' : ''}`;
+        li.innerHTML = `<a class="page-link" href="#">${label}</a>`;
+        if (!disabled) li.addEventListener('click', (e) => {
+            e.preventDefault();
+            state.currentPage = page;
+            renderTable();
+        });
+        return li;
+    };
+    ul.appendChild(createItem('«', Math.max(1, state.currentPage - 1), state.currentPage === 1));
+    for (let p = 1; p <= totalPages; p++) {
+        ul.appendChild(createItem(p, p, false, p === state.currentPage));
+    }
+    ul.appendChild(createItem('»', Math.min(totalPages, state.currentPage + 1), state.currentPage === totalPages));
+}
+
+function renderCounts() {
+    const counts = computeCounts(state.data);
+    document.getElementById('incomingCount').textContent = counts.incoming;
+    document.getElementById('processingCount').textContent = counts.in_processing;
+    document.getElementById('completedCount').textContent = counts.completed;
+}
+
+function setActiveMetric(status) {
+    document.querySelectorAll('.metric-card').forEach(c => c.classList.remove('active'));
+    if (status && status !== 'All') {
+        const el = document.querySelector(`.metric-card[data-status="${status}"]`);
+        if (el) el.classList.add('active');
+    }
+}
+
+function initChart() {
+    const ctx = document.getElementById('processedChart');
+    if (!ctx) return;
+    // Mock last 7 days completed counts
+    const labels = Array.from({
+        length: 7
+    }).map((_, i) => {
+        const d = new Date();
+        d.setDate(d.getDate() - (6 - i));
+        return d.toLocaleDateString(undefined, {
+            month: 'short',
+            day: 'numeric'
+        });
+    });
+    const data = labels.map(() => Math.floor(Math.random() * 10) + 2);
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Completed',
+                data,
+                fill: false,
+                borderColor: getComputedStyle(document.documentElement).getPropertyValue('--color-success') || '#00774E',
+                backgroundColor: 'rgba(0,119,78,0.15)',
+                tension: 0.3,
+                pointRadius: 3,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    enabled: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(0,0,0,0.06)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+}
+
+function bindEvents() {
+    // Tooltips
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        state.currentPage = 1;
+        renderTable();
+    });
+
+    document.getElementById('globalSearch').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        state.currentPage = 1;
+        renderTable();
+    });
+
+    document.getElementById('statusFilter').addEventListener('change', (e) => {
+        state.activeFilter = e.target.value;
+        setActiveMetric(state.activeFilter);
+        state.currentPage = 1;
+        renderTable();
+        showToast(`Filter set to ${state.activeFilter}`, 'info');
+    });
+
+    document.getElementById('itemsPerPage').addEventListener('change', (e) => {
+        state.perPage = parseInt(e.target.value, 10);
+        state.currentPage = 1;
+        renderTable();
+    });
+
+    document.querySelectorAll('#batchTable thead th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+            const key = th.getAttribute('data-key');
+            if (state.sort.key === key) {
+                state.sort.dir = state.sort.dir === 'asc' ? 'desc' : 'asc';
+            } else {
+                state.sort.key = key;
+                state.sort.dir = key === 'receivedDate' ? 'desc' : 'asc';
+            }
+            renderTable();
+        });
+    });
+
+    document.querySelectorAll('.metric-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const status = card.getAttribute('data-status');
+            state.activeFilter = status;
+            document.getElementById('statusFilter').value = status;
+            setActiveMetric(status);
+            state.currentPage = 1;
+            renderTable();
+        });
+    });
+
+    document.getElementById('retryBtn').addEventListener('click', () => loadData());
+
+    // Scan buttons to SweetAlert confirm
+    const scanNav = (url) => {
+        Swal.fire({
+            title: 'Scan New Batch',
+            text: 'Proceed to scanning page?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, go to Scan',
+            cancelButtonText: 'Cancel'
+        }).then(r => {
+            if (r.isConfirmed) window.location.href = url;
+        });
+    };
+    document.getElementById('scanCTA').addEventListener('click', (e) => {
+        e.preventDefault();
+        scanNav('./scan_page.html');
+    });
+    document.getElementById('scanTopBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        scanNav('./scan_page.html');
+    });
+}
+
+async function loadData() {
+    // Simulate API delay and possible error
+    state.isLoading = true;
+    document.getElementById('tableLoading').style.display = '';
+    document.getElementById('tableWrapper').style.display = 'none';
+    document.getElementById('tableError').classList.add('d-none');
+
+    try {
+        await new Promise(res => setTimeout(res, 700));
+        // Simulate success
+        state.data = SAMPLE_BATCHES;
+        state.isLoading = false;
+        document.getElementById('tableLoading').style.display = 'none';
+        document.getElementById('tableWrapper').style.display = '';
+        renderCounts();
+        renderTable();
+        initChart();
+    } catch (err) {
+        state.isLoading = false;
+        document.getElementById('tableLoading').style.display = 'none';
+        document.getElementById('tableError').classList.remove('d-none');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Set processor name (mock)
+    document.getElementById('processorName').textContent = 'Alex';
+    bindEvents();
+    loadData();
+    // Set page font to Poppins for brand consistency
+    document.body.style.fontFamily = "Poppins, var(--font-sans)";
+});
+  </script>
+ </body>
+</html>

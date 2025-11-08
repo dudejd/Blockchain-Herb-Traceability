@@ -1,0 +1,47 @@
+/* user_dashboard.css - Page-specific styles (avoid duplicating theme rules) */
+/* Layout spacing to accommodate fixed sidebar on large screens */
+@media (min-width: 992px) {
+    .main-content {
+        margin-left: 280px;
+        /* equal to .app-sidebar width */
+        }
+    }
+/* Improve card spacing and subtle hover */
+.card:hover {
+    transform: translatey(-1px)
+    }
+/* Chart card height */
+#throughputChart {
+    min-height: 240px
+    }
+/* Table header cursor */
+#batchesTable thead th[role="button"] {
+    cursor: pointer
+    }
+#batchesTable thead th[role="button"]:hover {
+    color: var(--color-info)
+    }
+/* Role switcher alignment on small screens */
+@media (max-width: 575.98px) {
+    #roleSwitcher {
+        width: 100%
+        }
+    }
+/* Toast styling alignment with theme */
+.toast .toast-header {
+    background: var(--surface-muted)
+    }
+/* Ensure list-group items inside cards are flush */
+.card .list-group-item {
+    border-left: 0;
+    border-right: 0
+    }
+/* Quick Actions alignment */
+#quickSearchForm .input-group > .form-control {
+    min-width: 260px
+    }
+/* Page header avatar alignment */
+.page-header .avatar {
+    border: 2px solid #fff;
+    box-shadow: var(--shadow-1)
+    }

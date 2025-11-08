@@ -1,0 +1,87 @@
+/* Logistics Form Page CSS (logistics_form.css) */
+/* Keep common component styling consistent with provided spec */
+:root {
+    --primary: #00F;
+    --secondary: #FF0
+    }
+/* Apply brand font for this page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/***** Common Components (Sidebar/Header/Footer) styling from context *****/
+#operatorSidebar {
+    background: var(--primary);
+    color: #fff
+    }
+#operatorSidebar .nav-link {
+    color: #fff;
+    border-radius: 0.375rem
+    }
+#operatorSidebar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.15)
+    }
+#operatorSidebar .nav-link.active {
+    background: var(--secondary);
+    color: #000;
+    font-weight: 600
+    }
+#operatorHeader.navbar {
+    background: var(--primary) !important
+    }
+#operatorFooter a {
+    color: #6c757d;
+    text-decoration: none
+    }
+#operatorFooter a:hover {
+    color: #000
+    }
+/* Main content spacing relative to fixed-width sidebar on lg+ */
+@media (min-width: 992px) {
+    #mainContent {
+        min-height: calc(100vh - 56px - 44px)
+        }
+    /* header and footer approx */
+    }
+/* Dropzone styling */
+.dropzone {
+    background: var(--surface-0);
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease
+    }
+.dropzone.dragover {
+    background: var(--info-soft);
+    box-shadow: var(--shadow-1)
+    }
+/* Legend aesthetics */
+fieldset legend {
+    color: var(--text-muted)
+    }
+/* Card headers alignment tweaks */
+.card-header .title {
+    font-weight: 600
+    }
+/* Files table hash cells */
+#filesTable code {
+    user-select: all
+    }
+/* IoT chart card height for canvas */
+#iotChart {
+    width: 100%;
+    height: 240px
+    }
+/* Validation styles harmonize with theme */
+.is-invalid {
+    border-color: var(--color-error) !important
+    }
+/* Submit button loading state */
+#submitBtn[disabled] {
+    cursor: not-allowed;
+    opacity: 0.85
+    }
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem
+        }
+    }

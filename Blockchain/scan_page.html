@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   BHT - Scan Batch
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+   <!-- SweetAlert2 -->
+   <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.1/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Global Theme CSS -->
+    <link href="style.css" rel="stylesheet"/>
+    <!-- Page CSS -->
+    <link href="scan_page.css" rel="stylesheet"/>
+   </link>
+  </link>
+ </head>
+ <body class="view-tiles">
+  <!-- Header (included for app shell consistency on Scan Page) -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" id="sharedHeader">
+   <div class="container-fluid">
+    <button aria-controls="offcanvasShared" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#offcanvasShared" data-bs-toggle="offcanvas" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand fw-bold" href="./farmer_dashboard.html">
+     BHT
+    </a>
+    <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
+     <div class="input-group">
+      <span class="input-group-text bg-white">
+       <i class="fas fa-search">
+       </i>
+      </span>
+      <input aria-label="Search" class="form-control" placeholder="Search Batch ID..." type="search"/>
+     </div>
+    </form>
+    <ul class="navbar-nav ms-auto align-items-center">
+     <li class="nav-item me-2">
+      <a class="btn btn-warning text-dark" href="./scan_page.html">
+       <i class="fas fa-qrcode me-1">
+       </i>
+       Scan
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative" href="#">
+       <i class="fas fa-bell">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+        2
+       </span>
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link" href="#">
+       <i class="fas fa-envelope">
+       </i>
+      </a>
+     </li>
+     <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#">
+       <img alt="" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/user/32/32';" src="https://via.placeholder.com/32"/>
+       <span>
+        User
+       </span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="#">
+         Settings
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item text-danger" href="./login_page.html">
+         Logout
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <!-- Layout: Sidebar + Main Content -->
+  <div class="d-flex" style="min-height: calc(100vh - 96px);">
+   <!-- 96px approx for header+footer combined -->
+   <!-- Left Sidebar (present for Scan Page as per context) -->
+   <style>
+    :root{--primary:#0000FF;--secondary:#FFFF00;}
+      #sharedSidebar{background:var(--primary);color:#fff;}
+      #sharedSidebar .nav-link{color:#fff;border-radius:.375rem;}
+      #sharedSidebar .nav-link:hover{background:rgba(255,255,255,0.15);}
+      #sharedSidebar .nav-link.active{background:var(--secondary);color:#000;font-weight:600;}
+      #sharedHeader.navbar{background:var(--primary)!important;}
+      #sharedFooter a{color:#6c757d;text-decoration:none;}
+      #sharedFooter a:hover{color:#000;}
+   </style>
+   <aside class="d-none d-lg-flex flex-column">
+    <div class="d-flex flex-column flex-shrink-0 p-3" id="sharedSidebar" style="width:260px;min-height:calc(100vh - 56px);">
+     <div class="d-flex align-items-center mb-3">
+      <span class="fs-5 fw-bold text-white">
+       <i class="fas fa-stream me-2">
+       </i>
+       BHT
+      </span>
+     </div>
+     <div class="d-flex align-items-center mb-3">
+      <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sidebar/40/40';" src="https://via.placeholder.com/40"/>
+      <div>
+       <div class="fw-semibold">
+        User
+       </div>
+       <small class="text-light opacity-75">
+        All Roles
+       </small>
+      </div>
+     </div>
+     <hr class="text-light opacity-25"/>
+     <ul class="nav nav-pills flex-column mb-3">
+      <li class="nav-item">
+       <a class="nav-link text-white" href="#" onclick="history.back();return false;">
+        <i class="fas fa-home me-2">
+        </i>
+        Back to Dashboard
+       </a>
+      </li>
+      <li>
+       <a class="nav-link active" href="./scan_page.html">
+        <i class="fas fa-qrcode me-2">
+        </i>
+        Scan Batch
+       </a>
+      </li>
+      <li>
+       <a class="nav-link text-white" href="./batch_details.html">
+        <i class="fas fa-stream me-2">
+        </i>
+        Batch Details
+       </a>
+      </li>
+     </ul>
+     <div class="accordion" id="sharedQuickActions">
+      <div class="accordion-item bg-transparent border-0">
+       <h2 class="accordion-header" id="qaHead">
+        <button aria-controls="qaCollapse" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#qaCollapse" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+         <i class="fas fa-bolt me-2">
+         </i>
+         Quick Actions
+        </button>
+       </h2>
+       <div class="accordion-collapse collapse" data-bs-parent="#sharedQuickActions" id="qaCollapse">
+        <div class="accordion-body p-2">
+         <a class="nav-link text-white" href="./scan_page.html">
+          <i class="fas fa-qrcode me-2">
+          </i>
+          Start Scanning
+         </a>
+         <a class="nav-link text-white" href="#">
+          <i class="fas fa-file-download me-2">
+          </i>
+          Generate Report
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="mt-auto pt-3 border-top border-light opacity-25">
+      <a class="nav-link text-white" href="#">
+       <i class="fas fa-question-circle me-2">
+       </i>
+       Help
+      </a>
+      <a class="nav-link text-white" href="./login_page.html">
+       <i class="fas fa-sign-out-alt me-2">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </aside>
+   <!-- Offcanvas Sidebar for small screens -->
+   <div aria-labelledby="offcanvasSharedLabel" class="offcanvas offcanvas-start" id="offcanvasShared" tabindex="-1">
+    <div class="offcanvas-header" style="background:#0000FF;">
+     <h5 class="offcanvas-title text-white" id="offcanvasSharedLabel">
+      <i class="fas fa-stream me-2">
+      </i>
+      BHT
+     </h5>
+     <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" type="button">
+     </button>
+    </div>
+    <div class="offcanvas-body p-0">
+     <div class="d-flex flex-column flex-shrink-0 p-3" id="sharedSidebar" style="width:100%;min-height:100%">
+      <div class="d-flex align-items-center mb-3">
+       <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/sidebar-oc/40/40';" src="https://via.placeholder.com/40"/>
+       <div>
+        <div class="fw-semibold">
+         User
+        </div>
+        <small class="text-light opacity-75">
+         All Roles
+        </small>
+       </div>
+      </div>
+      <hr class="text-light opacity-25"/>
+      <ul class="nav nav-pills flex-column mb-3">
+       <li class="nav-item">
+        <a class="nav-link text-white" href="#" onclick="history.back();return false;">
+         <i class="fas fa-home me-2">
+         </i>
+         Back to Dashboard
+        </a>
+       </li>
+       <li>
+        <a class="nav-link active" href="./scan_page.html">
+         <i class="fas fa-qrcode me-2">
+         </i>
+         Scan Batch
+        </a>
+       </li>
+       <li>
+        <a class="nav-link text-white" href="./batch_details.html">
+         <i class="fas fa-stream me-2">
+         </i>
+         Batch Details
+        </a>
+       </li>
+      </ul>
+      <div class="accordion" id="sharedQuickActionsOc">
+       <div class="accordion-item bg-transparent border-0">
+        <h2 class="accordion-header" id="qaHeadOc">
+         <button aria-controls="qaCollapseOc" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#qaCollapseOc" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+          <i class="fas fa-bolt me-2">
+          </i>
+          Quick Actions
+         </button>
+        </h2>
+        <div class="accordion-collapse collapse" data-bs-parent="#sharedQuickActionsOc" id="qaCollapseOc">
+         <div class="accordion-body p-2">
+          <a class="nav-link text-white" href="./scan_page.html">
+           <i class="fas fa-qrcode me-2">
+           </i>
+           Start Scanning
+          </a>
+          <a class="nav-link text-white" href="#">
+           <i class="fas fa-file-download me-2">
+           </i>
+           Generate Report
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="mt-auto pt-3 border-top border-light opacity-25">
+       <a class="nav-link text-white" href="#">
+        <i class="fas fa-question-circle me-2">
+        </i>
+        Help
+       </a>
+       <a class="nav-link text-white" href="./login_page.html">
+        <i class="fas fa-sign-out-alt me-2">
+        </i>
+        Logout
+       </a>
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- Main Panel: Full-screen Scanner Component -->
+   <main class="flex-grow-1 position-relative bg-surface">
+    <!-- Page Header / Breadcrumbs could go here if needed -->
+    <section class="scanner-section position-relative">
+     <!-- Camera View Container -->
+     <div class="camera-view" id="qr-reader">
+     </div>
+     <!-- Overlay & Viewfinder -->
+     <div class="scanner-overlay">
+      <div aria-hidden="true" class="viewfinder">
+       <div class="corner tl">
+       </div>
+       <div class="corner tr">
+       </div>
+       <div class="corner bl">
+       </div>
+       <div class="corner br">
+       </div>
+       <div aria-hidden="true" class="scanline">
+       </div>
+      </div>
+     </div>
+     <!-- Status Feedback -->
+     <div class="scanner-status text-center">
+      <span class="badge-soft info" id="statusBadge">
+       <i class="fa-solid fa-wand-magic-sparkles me-1">
+       </i>
+       Align QR within the frame
+      </span>
+     </div>
+     <!-- Bottom Controls -->
+     <div class="scanner-controls">
+      <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+       <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-light" data-bs-title="Toggle Flash" data-bs-toggle="tooltip" id="btnFlash" type="button">
+         <i class="fa-solid fa-bolt">
+         </i>
+        </button>
+        <button class="btn btn-light" data-bs-title="Switch Camera" data-bs-toggle="tooltip" id="btnSwitchCam" type="button">
+         <i class="fa-solid fa-camera-rotate">
+         </i>
+        </button>
+        <label class="btn btn-light mb-0" for="fileScan">
+         <i class="fa-solid fa-image me-2">
+         </i>
+         Scan from Image
+        </label>
+        <input accept="image/*" class="d-none" id="fileScan" type="file"/>
+       </div>
+       <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-outline-secondary" id="btnPause" type="button">
+         <i class="fa-solid fa-pause me-2">
+         </i>
+         Pause
+        </button>
+        <button class="btn btn-success d-none" id="btnResume" type="button">
+         <i class="fa-solid fa-play me-2">
+         </i>
+         Resume
+        </button>
+        <button class="btn btn-primary" id="btnManual" type="button">
+         <i class="fa-solid fa-keyboard me-2">
+         </i>
+         Enter Batch ID Manually
+        </button>
+       </div>
+      </div>
+      <div class="small text-muted mt-2" id="permissionHint">
+       <i class="fa-solid fa-circle-info me-1">
+       </i>
+       If camera permission is blocked, enable it in your browser settings and refresh.
+      </div>
+     </div>
+     <!-- Recent Scans Panel (collapsible) -->
+     <div class="recent-panel card shadow position-absolute">
+      <div class="card-header d-flex justify-content-between align-items-center">
+       <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-clock-rotate-left text-primary">
+        </i>
+        <strong>
+         Recent Scans
+        </strong>
+       </div>
+       <button aria-controls="recentCollapse" aria-expanded="true" class="btn btn-sm btn-light" data-bs-target="#recentCollapse" data-bs-toggle="collapse" type="button">
+        <i class="fa-solid fa-chevron-up">
+        </i>
+       </button>
+      </div>
+      <div class="collapse show" id="recentCollapse">
+       <div class="card-body">
+        <div class="row g-2 align-items-end mb-2">
+         <div class="col-12 col-md-4">
+          <label class="form-label small mb-1">
+           Search
+          </label>
+          <input class="form-control form-control-sm" id="recentSearch" placeholder="Search Batch ID or Product" type="text"/>
+         </div>
+         <div class="col-6 col-md-3">
+          <label class="form-label small mb-1">
+           Status
+          </label>
+          <select class="form-select form-select-sm" id="recentFilter">
+           <option value="">
+            All
+           </option>
+           <option value="Valid">
+            Valid
+           </option>
+           <option value="Pending">
+            Pending
+           </option>
+           <option value="Error">
+            Error
+           </option>
+          </select>
+         </div>
+         <div class="col-6 col-md-3">
+          <label class="form-label small mb-1">
+           Sort
+          </label>
+          <select class="form-select form-select-sm" id="recentSort">
+           <option value="date_desc">
+            Newest
+           </option>
+           <option value="date_asc">
+            Oldest
+           </option>
+           <option value="id_asc">
+            Batch ID A-Z
+           </option>
+           <option value="id_desc">
+            Batch ID Z-A
+           </option>
+          </select>
+         </div>
+        </div>
+        <div class="table-responsive">
+         <table class="table table-sm align-middle table-theme mb-2" id="recentTable">
+          <thead>
+           <tr>
+            <th>
+             Date/Time
+            </th>
+            <th>
+             Batch ID
+            </th>
+            <th>
+             Product
+            </th>
+            <th>
+             Status
+            </th>
+            <th>
+             Actions
+            </th>
+           </tr>
+          </thead>
+          <tbody id="recentTbody">
+           <!-- Filled by JS; fallback rows below -->
+          </tbody>
+         </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center small">
+         <div class="text-muted" id="recentInfo">
+          Showing 1–5 of 12
+         </div>
+         <div aria-label="Pagination" class="btn-group btn-group-sm" role="group">
+          <button class="btn btn-light" disabled="" id="prevPage">
+           <i class="fa-solid fa-chevron-left">
+           </i>
+          </button>
+          <button class="btn btn-light" id="nextPage">
+           <i class="fa-solid fa-chevron-right">
+           </i>
+          </button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main>
+  </div>
+  <!-- Footer -->
+  <footer class="bg-light border-top py-2" id="sharedFooter">
+   <div class="container-fluid d-flex justify-content-between align-items-center small">
+    <div>
+     <span class="fw-bold" style="color:#0000FF;">
+      BHT
+     </span>
+     © 2026
+    </div>
+    <div class="d-flex align-items-center gap-3">
+     <a href="#">
+      Terms
+     </a>
+     <a href="#">
+      Privacy
+     </a>
+     <a class="btn btn-outline-primary btn-sm" href="./scan_page.html">
+      <i class="fas fa-qrcode me-1">
+      </i>
+      Scan
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Scripts -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.1/dist/sweetalert2.all.min.js">
+  </script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.10/html5-qrcode.min.js">
+  </script>
+  <script>
+   // Bootstrap tooltips
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
+
+// Scanner State
+let html5QrCode = null;
+let currentCameraId = null;
+let isPaused = false;
+let isFlashOn = false;
+let availableCameras = [];
+
+const statusBadge = document.getElementById('statusBadge');
+const btnFlash = document.getElementById('btnFlash');
+const btnSwitchCam = document.getElementById('btnSwitchCam');
+const btnPause = document.getElementById('btnPause');
+const btnResume = document.getElementById('btnResume');
+const btnManual = document.getElementById('btnManual');
+const fileScan = document.getElementById('fileScan');
+
+// Utility: Status messages
+function setStatus(type, msg) {
+    // types: info, success, error, warning
+    statusBadge.className = 'badge-soft ' + (type === 'success' ? 'success' : type === 'error' ? 'error' : type === 'warning' ? 'warning' : 'info');
+    statusBadge.innerHTML = (type === 'success' ? '<i class="fa-solid fa-check me-1"></i>' : type === 'error' ? '<i class="fa-solid fa-triangle-exclamation me-1"></i>' : '<i class="fa-solid fa-circle-info me-1"></i>') + msg;
+}
+
+// Validate Batch ID (simple example)
+function isValidBatchId(text) {
+    // Accept BATCH-XXXXXX or HB-XXXXXX where X alnum
+    return /^(BATCH|HB)-[A-Z0-9]{6,}$/i.test(text.trim());
+}
+
+// Navigate to Batch Details
+function goToBatchDetails(batchId) {
+    // Save to recent scans
+    pushRecentScan({
+        datetime: new Date().toISOString(),
+        batchId: batchId,
+        product: mockProductFromId(batchId),
+        status: 'Valid'
+    });
+    setTimeout(() => {
+        window.location.href = `./batch_details.html?batch_id=${encodeURIComponent(batchId)}`;
+    }, 800);
+}
+
+function mockProductFromId(id) {
+    const products = ['Dried Basil', 'Turmeric Root', 'Peppermint', 'Chamomile', 'Ginger Roots', 'Cinnamon Bark'];
+    let sum = 0;
+    for (let i = 0; i < id.length; i++) sum += id.charCodeAt(i);
+    return products[sum % products.length];
+}
+
+// Initialize Scanner
+async function initScanner() {
+    try {
+        html5QrCode = new Html5Qrcode('qr-reader');
+        const devices = await Html5Qrcode.getCameras();
+        availableCameras = devices || [];
+        if (!availableCameras.length) {
+            setStatus('error', 'No camera found. Try scanning from image.');
+            return;
+        }
+        // Prefer back camera
+        const backCam = availableCameras.find(d => /back|rear|environment/i.test(d.label)) || availableCameras[0];
+        currentCameraId = backCam.id;
+        await startScanner(currentCameraId);
+    } catch (err) {
+        console.error('initScanner error', err);
+        setStatus('error', 'Camera permission denied or unavailable.');
+        Swal.fire({
+            icon: 'error',
+            title: 'Camera Access Required',
+            text: 'Please allow camera permission in your browser settings and reload.'
+        });
+    }
+}
+
+function qrboxFn(viewportWidth, viewportHeight) {
+    // dynamic square box ~ 60% of the shortest side, capped
+    const size = Math.min(Math.floor(Math.min(viewportWidth, viewportHeight) * 0.6), 380);
+    return {
+        width: size,
+        height: size
+    };
+}
+
+async function startScanner(cameraId) {
+    setStatus('info', 'Starting camera...');
+    const config = {
+        fps: 12,
+        qrbox: qrboxFn,
+        aspectRatio: 1.7778,
+        rememberLastUsedCamera: true
+    }; // 16:9
+    await html5QrCode.start({
+            deviceId: {
+                exact: cameraId
+            }
+        },
+        config,
+        onScanSuccess,
+        onScanError
+    );
+    setStatus('info', 'Align the QR within the frame to scan.');
+}
+
+function onScanSuccess(decodedText, decodedResult) {
+    if (isPaused) return;
+    if (isValidBatchId(decodedText)) {
+        setStatus('success', `Batch detected: ${decodedText}`);
+        // brief pause to prevent multiple reads
+        isPaused = true;
+        html5QrCode.pause(true);
+        Swal.fire({
+            icon: 'success',
+            title: 'Scan Successful',
+            text: `Batch ID: ${decodedText}`,
+            timer: 1200,
+            showConfirmButton: false
+        });
+        goToBatchDetails(decodedText.trim());
+    } else {
+        setStatus('error', 'Invalid QR code format. Try again or enter manually.');
+    }
+}
+
+function onScanError(errMessage) {
+    // Throttle noisy errors; show info only when needed
+}
+
+// Flash (Torch) toggle if supported
+async function toggleFlash() {
+    if (!html5QrCode) return;
+    try {
+        const capabilities = html5QrCode.getRunningTrackCapabilities ? html5QrCode.getRunningTrackCapabilities() : null;
+        if (!capabilities || !capabilities.torch) {
+            Swal.fire({
+                icon: 'info',
+                title: 'Torch Not Supported',
+                text: 'Your camera does not support flashlight control.'
+            });
+            return;
+        }
+        isFlashOn = !isFlashOn;
+        await html5QrCode.applyVideoConstraints({
+            advanced: [{
+                torch: isFlashOn
+            }]
+        });
+        btnFlash.classList.toggle('btn-warning', isFlashOn);
+        btnFlash.innerHTML = isFlashOn ? '<i class="fa-solid fa-bolt"></i>' : '<i class="fa-solid fa-bolt"></i>';
+    } catch (e) {
+        console.warn('Torch toggle failed', e);
+        Swal.fire({
+            icon: 'error',
+            title: 'Could not toggle flash'
+        });
+    }
+}
+
+async function switchCamera() {
+    if (!availableCameras.length) return;
+    const idx = availableCameras.findIndex(c => c.id === currentCameraId);
+    const next = availableCameras[(idx + 1) % availableCameras.length];
+    try {
+        await html5QrCode.stop();
+        currentCameraId = next.id;
+        await startScanner(currentCameraId);
+        setStatus('info', `Switched camera: ${next.label || 'Camera'}`);
+    } catch (e) {
+        console.error('switchCamera', e);
+    }
+}
+
+// Pause/Resume
+btnPause.addEventListener('click', () => {
+    if (!html5QrCode) return;
+    html5QrCode.pause(true);
+    isPaused = true;
+    btnPause.classList.add('d-none');
+    btnResume.classList.remove('d-none');
+    setStatus('warning', 'Scanning paused');
+});
+btnResume.addEventListener('click', () => {
+    if (!html5QrCode) return;
+    html5QrCode.resume();
+    isPaused = false;
+    btnResume.classList.add('d-none');
+    btnPause.classList.remove('d-none');
+    setStatus('info', 'Align the QR within the frame to scan.');
+});
+
+btnFlash.addEventListener('click', toggleFlash);
+btnSwitchCam.addEventListener('click', switchCamera);
+
+// File scan
+fileScan.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+        const result = await html5QrCode.scanFile(file, true);
+        if (isValidBatchId(result)) {
+            setStatus('success', `Batch detected: ${result}`);
+            Swal.fire({
+                icon: 'success',
+                title: 'Scan Successful',
+                text: `Batch ID: ${result}`,
+                timer: 1200,
+                showConfirmButton: false
+            });
+            goToBatchDetails(result.trim());
+        } else {
+            setStatus('error', 'Invalid QR in image.');
+            Swal.fire({
+                icon: 'error',
+                title: 'Invalid QR',
+                text: 'The selected image does not contain a valid batch QR.'
+            });
+        }
+    } catch (err) {
+        console.warn('scanFile error', err);
+        setStatus('error', 'Could not read QR from image.');
+    } finally {
+        e.target.value = '';
+    }
+});
+
+// Manual Entry via SweetAlert2
+btnManual.addEventListener('click', () => {
+    Swal.fire({
+        title: 'Enter Batch ID',
+        input: 'text',
+        inputLabel: 'Example: BATCH-2F9A7C',
+        inputPlaceholder: 'BATCH-XXXXXX',
+        showCancelButton: true,
+        confirmButtonText: 'Continue',
+        inputValidator: (value) => {
+            if (!value || !isValidBatchId(value)) return 'Please enter a valid Batch ID (e.g., BATCH-2F9A7C)';
+        }
+    }).then(res => {
+        if (res.isConfirmed) {
+            setStatus('success', `Batch detected: ${res.value}`);
+            goToBatchDetails(res.value.trim());
+        }
+    });
+});
+
+// Recent Scans Store (localStorage)
+const LS_KEY = 'bht_recent_scans';
+
+function getRecentScans() {
+    try {
+        return JSON.parse(localStorage.getItem(LS_KEY)) || [];
+    } catch {
+        return [];
+    }
+}
+
+function pushRecentScan(item) {
+    const list = getRecentScans();
+    list.unshift(item);
+    localStorage.setItem(LS_KEY, JSON.stringify(list.slice(0, 50)));
+    renderRecent();
+}
+
+// Mock seed data on first visit
+(function seedRecent() {
+    const seeded = localStorage.getItem(LS_KEY);
+    if (!seeded) {
+        const now = Date.now();
+        const samples = [{
+            datetime: new Date(now - 5 * 60000).toISOString(),
+            batchId: 'BATCH-2F9A7C',
+            product: 'Dried Basil',
+            status: 'Valid'
+        }, {
+            datetime: new Date(now - 15 * 60000).toISOString(),
+            batchId: 'HB-88KQZ1',
+            product: 'Turmeric Root',
+            status: 'Pending'
+        }, {
+            datetime: new Date(now - 45 * 60000).toISOString(),
+            batchId: 'BATCH-7LMN33',
+            product: 'Peppermint',
+            status: 'Valid'
+        }, {
+            datetime: new Date(now - 2 * 3600000).toISOString(),
+            batchId: 'HB-0022ZX',
+            product: 'Chamomile',
+            status: 'Error'
+        }, {
+            datetime: new Date(now - 5 * 3600000).toISOString(),
+            batchId: 'BATCH-1ABCD9',
+            product: 'Ginger Roots',
+            status: 'Valid'
+        }, {
+            datetime: new Date(now - 26 * 3600000).toISOString(),
+            batchId: 'HB-AA771B',
+            product: 'Cinnamon Bark',
+            status: 'Pending'
+        }];
+        localStorage.setItem(LS_KEY, JSON.stringify(samples));
+    }
+})();
+
+// Render Recent Table with filtering and simple pagination
+const tbody = document.getElementById('recentTbody');
+const info = document.getElementById('recentInfo');
+const search = document.getElementById('recentSearch');
+const filter = document.getElementById('recentFilter');
+const sortSel = document.getElementById('recentSort');
+const prevBtn = document.getElementById('prevPage');
+const nextBtn = document.getElementById('nextPage');
+let page = 1;
+const pageSize = 5;
+
+function formatDate(iso) {
+    const d = new Date(iso);
+    return d.toLocaleString();
+}
+
+function applyFilterSort(list) {
+    let arr = [...list];
+    const q = search.value.trim().toLowerCase();
+    const st = filter.value;
+    if (q) arr = arr.filter(r => (r.batchId + ' ' + r.product).toLowerCase().includes(q));
+    if (st) arr = arr.filter(r => r.status === st);
+    const s = sortSel.value;
+    arr.sort((a, b) => {
+        if (s === 'date_desc') return new Date(b.datetime) - new Date(a.datetime);
+        if (s === 'date_asc') return new Date(a.datetime) - new Date(b.datetime);
+        if (s === 'id_asc') return a.batchId.localeCompare(b.batchId);
+        if (s === 'id_desc') return b.batchId.localeCompare(a.batchId);
+        return 0;
+    });
+    return arr;
+}
+
+function renderRecent() {
+    const all = getRecentScans();
+    const data = applyFilterSort(all);
+    const total = data.length;
+    const maxPage = Math.max(1, Math.ceil(total / pageSize));
+    if (page > maxPage) page = maxPage;
+    const start = (page - 1) * pageSize;
+    const slice = data.slice(start, start + pageSize);
+    tbody.innerHTML = slice.map(r => `
+        <tr>
+          <td>${formatDate(r.datetime)}</td>
+          <td class="fw-semibold">${r.batchId}</td>
+          <td>${r.product}</td>
+          <td>
+            <span class="badge-soft ${r.status==='Valid'?'success':r.status==='Pending'?'warning':r.status==='Error'?'error':'info'}">${r.status}</span>
+          </td>
+          <td>
+            <div class="btn-group btn-group-sm">
+              <a href="./batch_details.html?batch_id=${encodeURIComponent(r.batchId)}" class="btn btn-light"><i class="fa-solid fa-up-right-from-square"></i></a>
+              <button class="btn btn-light" onclick="navigator.clipboard.writeText('${r.batchId}')" data-bs-toggle="tooltip" data-bs-title="Copy ID"><i class="fa-solid fa-copy"></i></button>
+            </div>
+          </td>
+        </tr>`).join('');
+    info.textContent = total ? `Showing ${start+1}–${Math.min(start+pageSize,total)} of ${total}` : 'No results';
+    prevBtn.disabled = page <= 1;
+    nextBtn.disabled = page >= maxPage;
+}
+
+[search, filter, sortSel].forEach(el => el.addEventListener('input', () => {
+    page = 1;
+    renderRecent();
+}));
+prevBtn.addEventListener('click', () => {
+    if (page > 1) {
+        page--;
+        renderRecent();
+    }
+});
+nextBtn.addEventListener('click', () => {
+    page++;
+    renderRecent();
+});
+
+// Init
+window.addEventListener('load', () => {
+    renderRecent();
+    initScanner();
+});
+
+// Resize observer to nudge html5-qrcode redraw if needed
+window.addEventListener('resize', () => {
+    // html5-qrcode adjusts qrbox automatically using function provided
+});
+  </script>
+ </body>
+</html>

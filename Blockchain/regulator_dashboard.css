@@ -1,0 +1,65 @@
+/* Regulator Dashboard - Page Specific Styles */
+/* Brand typography override for this page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Layout */
+#layout {
+    min-height: calc(100vh - 56px - 42px);
+    /* header ~56px, footer ~42px */
+    }
+/* KPI cards interaction */
+.kpi-card {
+    cursor: pointer
+    }
+.kpi-card:hover {
+    box-shadow: var(--shadow-2);
+    transform: translatey(-1px)
+    }
+/* Table clickable rows */
+.table-clickable tbody tr {
+    cursor: pointer
+    }
+/* Status chips */
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    font-size: var(--font-size-sm)
+    }
+.status-chip.success {
+    background: var(--success-soft);
+    color: #0d5c3d
+    }
+.status-chip.warning {
+    background: var(--warning-soft);
+    color: #5a3f00
+    }
+.status-chip.danger {
+    background: var(--error-soft);
+    color: #7a0f12
+    }
+.status-chip.secondary {
+    background: var(--neutral-soft);
+    color: var(--text)
+    }
+/* Sortable headers cue */
+#batchTable thead th.sortable {
+    white-space: nowrap
+    }
+#batchTable thead th.sortable:hover {
+    color: var(--color-primary)
+    }
+/* Chart canvas sizing adjustments */
+#alertsChart {
+    max-height: 280px
+    }
+/* Responsive tweaks */
+@media (max-width: 991.98px) {
+    #layout {
+        min-height: auto
+        }
+    }

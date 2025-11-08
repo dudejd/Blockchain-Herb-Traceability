@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Shipment Monitoring | Herb Traceability
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <!-- Font Awesome 6 -->
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+   <!-- Leaflet (Map) -->
+   <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" rel="stylesheet"/>
+   <!-- SweetAlert2 -->
+   <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.min.css" rel="stylesheet"/>
+   <!-- Site Theme -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page Specific CSS -->
+   <link href="shipment_monitoring.css" rel="stylesheet"/>
+  </link>
+ </head>
+ <body>
+  <!-- Header (top) -->
+  <header class="exporter-header">
+   <nav class="navbar navbar-expand-lg navbar-dark px-3">
+    <button aria-controls="exporterSidebar" aria-label="Toggle sidebar" class="btn btn-link text-white d-lg-none me-2 btn-toggle" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand" href="./user_dashboard.html">
+     <i class="fas fa-leaf me-2">
+     </i>
+     Herb Traceability
+    </a>
+    <div class="ms-auto d-flex align-items-center gap-2">
+     <a class="btn btn-outline-light action-btn" href="./add_logistics.html">
+      <i class="fas fa-file-import me-1">
+      </i>
+      Add Logistics
+     </a>
+     <a class="btn btn-outline-light action-btn" href="./shipment_monitoring.html">
+      <i class="fas fa-chart-line me-1">
+      </i>
+      Monitor
+     </a>
+     <div class="dropdown">
+      <button class="btn btn-outline-light dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+       <i class="far fa-user-circle">
+       </i>
+       <span id="navUserName">
+        Jane Exporter
+       </span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="#profile">
+         <i class="fas fa-user me-2">
+         </i>
+         Profile
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#settings">
+         <i class="fas fa-cog me-2">
+         </i>
+         Settings
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item text-danger" href="./login_page.html">
+         <i class="fas fa-sign-out-alt me-2">
+         </i>
+         Logout
+        </a>
+       </li>
+      </ul>
+     </div>
+    </div>
+   </nav>
+  </header>
+  <!-- Sidebar (left) -->
+  <aside class="exporter-sidebar d-lg-block" id="exporterSidebar">
+   <div class="sidebar-brand">
+    <i class="fas fa-shipping-fast">
+    </i>
+    <span>
+     Exporter Desk
+    </span>
+   </div>
+   <div class="profile d-flex align-items-center gap-2">
+    <div class="avatar">
+     <i class="far fa-user">
+     </i>
+    </div>
+    <div>
+     <div class="fw-semibold" id="sidebarUserName">
+      Jane Exporter
+     </div>
+     <div class="text-muted small">
+      Exporter
+     </div>
+    </div>
+   </div>
+   <nav class="nav flex-column p-3">
+    <a class="nav-link" href="./user_dashboard.html">
+     <i class="fas fa-home me-2">
+     </i>
+     Dashboard
+    </a>
+    <a class="nav-link" href="./add_logistics.html">
+     <i class="fas fa-file-import me-2">
+     </i>
+     Add Logistics
+    </a>
+    <a class="nav-link active" href="./shipment_monitoring.html">
+     <i class="fas fa-thermometer-half me-2">
+     </i>
+     Shipment Monitoring
+    </a>
+    <a class="nav-link" href="#docs">
+     <i class="fas fa-file-upload me-2">
+     </i>
+     Customs Documents
+    </a>
+    <a class="nav-link" data-bs-target="#iotMenu" data-bs-toggle="collapse" href="#">
+     <i class="fas fa-microchip me-2">
+     </i>
+     IoT Sensors
+     <i class="fas fa-chevron-down float-end small mt-1">
+     </i>
+    </a>
+    <div class="collapse submenu" id="iotMenu">
+     <a class="nav-link" href="#linkSensors">
+      <i class="fas fa-plus-circle me-2">
+      </i>
+      Link Sensors
+     </a>
+     <a class="nav-link" href="#thresholds">
+      <i class="fas fa-sliders-h me-2">
+      </i>
+      Set Thresholds
+     </a>
+    </div>
+   </nav>
+  </aside>
+  <!-- Main Content -->
+  <main class="content-wrapper">
+   <div class="container-fluid py-3 py-lg-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb">
+     <ol class="breadcrumb mb-2">
+      <li class="breadcrumb-item">
+       <a href="./user_dashboard.html">
+        Dashboard
+       </a>
+      </li>
+      <li class="breadcrumb-item">
+       <a href="./add_logistics.html">
+        Logistics
+       </a>
+      </li>
+      <li aria-current="page" class="breadcrumb-item active">
+       Shipment Monitoring
+      </li>
+     </ol>
+    </nav>
+    <!-- Shipment Header -->
+    <section class="app-card mb-3">
+     <div class="card-header">
+      <div class="d-flex align-items-center gap-3">
+       <div>
+        <div class="small text-muted">
+         Batch
+        </div>
+        <a class="fw-bold text-decoration-underline" href="./batch_details.html" id="batchIdLink">
+         HB-2025-00048
+        </a>
+       </div>
+       <div class="vr">
+       </div>
+       <div>
+        <div class="small text-muted">
+         Herb
+        </div>
+        <div class="fw-semibold" id="herbType">
+         Chamomile
+        </div>
+       </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+       <span class="small text-muted">
+        Status
+       </span>
+       <span class="badge rounded-pill text-bg-primary" id="statusBadge">
+        In Transit
+       </span>
+      </div>
+     </div>
+     <div class="card-body">
+      <div class="row g-3 align-items-center">
+       <div class="col-6 col-md-3">
+        <div class="small text-muted">
+         Origin
+        </div>
+        <div class="fw-semibold" id="origin">
+         Ahmedabad, IN
+        </div>
+       </div>
+       <div class="col-6 col-md-3">
+        <div class="small text-muted">
+         Destination
+        </div>
+        <div class="fw-semibold" id="destination">
+         Hamburg, DE
+        </div>
+       </div>
+       <div class="col-6 col-md-3">
+        <div class="small text-muted">
+         Carrier
+        </div>
+        <div class="fw-semibold" id="carrierName">
+         HerbTrans Logistics
+        </div>
+       </div>
+       <div class="col-6 col-md-3">
+        <div class="small text-muted">
+         ETA
+        </div>
+        <div class="fw-semibold" id="eta">
+         18 Sep 2025, 16:00 UTC
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="card-footer d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+       <i class="fa-solid fa-clock text-muted">
+       </i>
+       <small class="text-muted">
+        Last updated:
+        <span id="lastUpdated">
+         --
+        </span>
+       </small>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+       <button class="btn btn-sm btn-primary" id="btnRefresh">
+        <i class="fa-solid fa-rotate me-1">
+        </i>
+        Refresh Now
+       </button>
+       <button class="btn btn-sm btn-warning d-none" id="btnAcknowledge">
+        <i class="fa-solid fa-bell-slash me-1">
+        </i>
+        Acknowledge Alert
+       </button>
+      </div>
+     </div>
+    </section>
+    <!-- Realtime Tracking Dashboard -->
+    <section class="mb-4">
+     <div class="row g-3">
+      <div class="col-lg-7">
+       <div class="app-card h-100">
+        <div class="card-header">
+         <div class="widget-title">
+          Live Location
+         </div>
+         <div class="text-muted small">
+          Pan and zoom to explore
+         </div>
+        </div>
+        <div class="card-body p-0">
+         <div aria-label="Shipment Live Map" id="liveMap" role="img">
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="col-lg-5">
+       <div class="grid auto-fit-md">
+        <!-- Temperature Widget -->
+        <div class="metric-card" id="tempCard">
+         <div class="d-flex align-items-center justify-content-between">
+          <div class="metric-title text-uppercase">
+           Temperature
+          </div>
+          <span class="badge-soft info" id="tempStatus">
+           Normal
+          </span>
+         </div>
+         <div class="d-flex align-items-end justify-content-between">
+          <div class="metric-value" id="tempValue">
+           -- °C
+          </div>
+          <div class="text-muted small">
+           Range:
+           <span id="tempRange">
+            2 - 8 °C
+           </span>
+          </div>
+         </div>
+         <div aria-label="Temperature" aria-valuemax="20" aria-valuemin="0" class="progress" role="progressbar">
+          <div class="progress-bar" id="tempBar" style="width:0%">
+          </div>
+         </div>
+        </div>
+        <!-- Humidity Widget -->
+        <div class="metric-card" id="humCard">
+         <div class="d-flex align-items-center justify-content-between">
+          <div class="metric-title text-uppercase">
+           Humidity
+          </div>
+          <span class="badge-soft info" id="humStatus">
+           Normal
+          </span>
+         </div>
+         <div class="d-flex align-items-end justify-content-between">
+          <div class="metric-value" id="humValue">
+           -- %
+          </div>
+          <div class="text-muted small">
+           Range:
+           <span id="humRange">
+            40 - 60 %
+           </span>
+          </div>
+         </div>
+         <div aria-label="Humidity" aria-valuemax="100" aria-valuemin="0" class="progress" role="progressbar">
+          <div class="progress-bar bg-info" id="humBar" style="width:0%">
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- Historical Data and Logs -->
+    <section class="app-card">
+     <div class="card-header">
+      <div class="d-flex align-items-center gap-2">
+       <i class="fa-solid fa-chart-line text-primary">
+       </i>
+       <div class="widget-title">
+        Historical Data &amp; Logs
+       </div>
+      </div>
+      <ul class="nav nav-tabs card-header-tabs" id="historyTabs" role="tablist">
+       <li class="nav-item" role="presentation">
+        <button aria-controls="chartsTab" aria-selected="true" class="nav-link active" data-bs-target="#chartsTab" data-bs-toggle="tab" id="charts-tab" role="tab" type="button">
+         Charts
+        </button>
+       </li>
+       <li class="nav-item" role="presentation">
+        <button aria-controls="logsTab" aria-selected="false" class="nav-link" data-bs-target="#logsTab" data-bs-toggle="tab" id="logs-tab" role="tab" type="button">
+         Event Log
+        </button>
+       </li>
+      </ul>
+     </div>
+     <div class="card-body">
+      <div class="tab-content">
+       <!-- Charts Tab -->
+       <div aria-labelledby="charts-tab" class="tab-pane fade show active" id="chartsTab" role="tabpanel">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+         <div aria-label="Select Time Range" class="btn-group" role="group">
+          <button class="btn btn-light active" data-range="24h" type="button">
+           24h
+          </button>
+          <button class="btn btn-light" data-range="7d" type="button">
+           7d
+          </button>
+          <button class="btn btn-light" data-range="all" type="button">
+           All
+          </button>
+         </div>
+         <div class="text-muted small">
+          Hover over the chart to see exact values
+         </div>
+        </div>
+        <div class="app-card">
+         <div class="card-body">
+          <canvas aria-label="Temperature and Humidity over Time" height="120" id="conditionChart">
+          </canvas>
+         </div>
+        </div>
+       </div>
+       <!-- Logs Tab -->
+       <div aria-labelledby="logs-tab" class="tab-pane fade" id="logsTab" role="tabpanel">
+        <div class="row g-3 align-items-end mb-3">
+         <div class="col-md-4">
+          <label class="form-label" for="logFilter">
+           Filter by type
+          </label>
+          <select class="form-select" id="logFilter">
+           <option selected="" value="all">
+            All
+           </option>
+           <option value="Alert">
+            Alert
+           </option>
+           <option value="Info">
+            Info
+           </option>
+           <option value="Status">
+            Status
+           </option>
+          </select>
+         </div>
+         <div class="col-md-4">
+          <label class="form-label" for="logSearch">
+           Search
+          </label>
+          <input class="form-control" id="logSearch" placeholder="Search description..." type="text"/>
+         </div>
+         <div class="col-md-4 text-md-end">
+          <button class="btn btn-outline-primary" id="exportCSV">
+           <i class="fa-solid fa-file-export me-1">
+           </i>
+           Export CSV
+          </button>
+         </div>
+        </div>
+        <div class="table-responsive">
+         <table class="table table-theme align-middle" id="logTable">
+          <thead>
+           <tr>
+            <th data-sort="timestamp" role="button">
+             Timestamp
+             <i class="fa-solid fa-sort ms-1">
+             </i>
+            </th>
+            <th data-sort="type" role="button">
+             Event Type
+             <i class="fa-solid fa-sort ms-1">
+             </i>
+            </th>
+            <th>
+             Description
+            </th>
+           </tr>
+          </thead>
+          <tbody>
+          </tbody>
+         </table>
+        </div>
+        <div class="d-flex align-items-center justify-content-between mt-3">
+         <div class="text-muted small" id="paginationInfo">
+          Showing 1-6 of 0
+         </div>
+         <nav>
+          <ul class="pagination pagination-sm mb-0">
+           <li class="page-item">
+            <a aria-label="Previous" class="page-link" href="#" id="prevPage">
+             <span aria-hidden="true">
+              «
+             </span>
+            </a>
+           </li>
+           <li class="page-item">
+            <a aria-label="Next" class="page-link" href="#" id="nextPage">
+             <span aria-hidden="true">
+              »
+             </span>
+            </a>
+           </li>
+          </ul>
+         </nav>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div>
+  </main>
+  <!-- Footer (bottom) -->
+  <footer class="exporter-footer py-3 px-3 mt-auto">
+   <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center gap-2">
+     <i class="fas fa-shipping-fast text-primary">
+     </i>
+     <span class="fw-semibold">
+      Exporter
+     </span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <a href="#terms">
+      Terms
+     </a>
+     <a href="#privacy">
+      Privacy
+     </a>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <a class="btn btn-sm btn-outline-primary" href="./add_logistics.html">
+      <i class="fas fa-file-import me-1">
+      </i>
+      Logistics
+     </a>
+     <a class="btn btn-sm btn-outline-primary" href="./shipment_monitoring.html">
+      <i class="fas fa-thermometer-half me-1">
+      </i>
+      Monitor
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Toast Container (system feedback) -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-dark border-0" id="refreshToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      Data refreshed successfully.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- JS Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script crossorigin="" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.all.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <script>
+   // Sidebar toggle on small screens
+document.querySelector('.btn-toggle')?.addEventListener('click', () => {
+    document.getElementById('exporterSidebar').classList.toggle('show');
+});
+
+// Shipment data (mock)
+const shipment = {
+    batchId: 'HB-2025-00048',
+    herbType: 'Chamomile',
+    origin: 'Ahmedabad, IN',
+    destination: 'Hamburg, DE',
+    carrier: 'HerbTrans Logistics',
+    etaISO: '2025-09-18T16:00:00Z',
+    status: 'In Transit', // In Transit | Delivered | Delayed | Alert
+    alertActive: false
+};
+
+// Populate header values
+function formatETA(iso) {
+    const dt = new Date(iso);
+    return dt.toUTCString().replace('GMT', 'UTC');
+}
+document.getElementById('batchIdLink').textContent = shipment.batchId;
+document.getElementById('batchIdLink').href = `./batch_details.html?batch=${encodeURIComponent(shipment.batchId)}`;
+document.getElementById('herbType').textContent = shipment.herbType;
+document.getElementById('origin').textContent = shipment.origin;
+document.getElementById('destination').textContent = shipment.destination;
+document.getElementById('carrierName').textContent = shipment.carrier;
+document.getElementById('eta').textContent = formatETA(shipment.etaISO);
+
+// Status badge handling
+const statusBadge = document.getElementById('statusBadge');
+
+function setStatus(status) {
+    shipment.status = status;
+    statusBadge.textContent = status;
+    statusBadge.classList.remove('text-bg-primary', 'text-bg-success', 'text-bg-danger', 'text-bg-warning');
+    if (status === 'In Transit') statusBadge.classList.add('text-bg-primary');
+    else if (status === 'Delivered') statusBadge.classList.add('text-bg-success');
+    else if (status === 'Alert') statusBadge.classList.add('text-bg-danger');
+    else if (status === 'Delayed') statusBadge.classList.add('text-bg-warning');
+}
+setStatus(shipment.status);
+
+// Last updated
+const lastUpdatedEl = document.getElementById('lastUpdated');
+
+function setLastUpdated(date = new Date()) {
+    lastUpdatedEl.textContent = date.toLocaleString();
+}
+setLastUpdated();
+
+// Map Initialization (Leaflet)
+const map = L.map('liveMap');
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19
+}).addTo(map);
+
+// Route coordinates (mock path from Ahmedabad to Hamburg)
+const routeCoords = [
+    [23.0225, 72.5714], // Ahmedabad
+    [25.2048, 55.2708], // Dubai
+    [30.0444, 31.2357], // Cairo
+    [36.8065, 10.1815], // Tunis
+    [41.9028, 12.4964], // Rome
+    [48.8566, 2.3522], // Paris
+    [53.5511, 9.9937] // Hamburg
+];
+const route = L.polyline(routeCoords, {
+    color: '#0d6efd',
+    weight: 4,
+    opacity: 0.7
+}).addTo(map);
+map.fitBounds(route.getBounds(), {
+    padding: [30, 30]
+});
+
+// Current marker starting near second half of route
+let currentIndex = 2;
+let t = 0.4; // between route points
+function interpolate(a, b, t) {
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+let currentLatLng = interpolate(routeCoords[currentIndex], routeCoords[currentIndex + 1], t);
+
+const marker = L.marker(currentLatLng).addTo(map);
+
+function updateMarkerTooltip() {
+    const ts = new Date().toLocaleString();
+    marker.bindTooltip(`Last fix: ${ts}<br>Lat: ${currentLatLng[0].toFixed(4)}, Lng: ${currentLatLng[1].toFixed(4)}`, {
+        sticky: true
+    });
+}
+updateMarkerTooltip();
+
+// Sensor thresholds and values (mock)
+const temp = {
+    value: 6.0,
+    min: 2.0,
+    max: 8.0
+};
+const hum = {
+    value: 55,
+    min: 40,
+    max: 60
+};
+
+const tempValue = document.getElementById('tempValue');
+const humValue = document.getElementById('humValue');
+const tempBar = document.getElementById('tempBar');
+const humBar = document.getElementById('humBar');
+const tempStatus = document.getElementById('tempStatus');
+const humStatus = document.getElementById('humStatus');
+const tempCard = document.getElementById('tempCard');
+const humCard = document.getElementById('humCard');
+const btnAck = document.getElementById('btnAcknowledge');
+
+function clamp(n, min, max) {
+    return Math.max(min, Math.min(n, max));
+}
+
+function updateSensorUI() {
+    // Temperature
+    tempValue.textContent = `${temp.value.toFixed(1)} °C`;
+    const tempPerc = clamp(((temp.value - 0) / 20) * 100, 0, 100);
+    tempBar.style.width = `${tempPerc}%`;
+    let tState = 'Normal';
+    tempBar.classList.remove('bg-warning', 'bg-danger');
+    tempCard.classList.remove('alarm', 'alarm-strong');
+    if (temp.value < temp.min || temp.value > temp.max) {
+        tState = 'Alert';
+        tempBar.classList.add('bg-danger');
+        tempCard.classList.add('alarm');
+    } else if (Math.abs(temp.value - temp.min) <= 0.5 || Math.abs(temp.max - temp.value) <= 0.5) {
+        tState = 'Warning';
+        tempBar.classList.add('bg-warning');
+    }
+    tempStatus.textContent = tState;
+    tempStatus.className = 'badge-soft ' + (tState === 'Alert' ? 'error' : tState === 'Warning' ? 'warning' : 'success');
+
+    // Humidity
+    humValue.textContent = `${hum.value.toFixed(0)} %`;
+    const humPerc = clamp(hum.value, 0, 100);
+    humBar.style.width = `${humPerc}%`;
+    let hState = 'Normal';
+    humBar.classList.remove('bg-warning', 'bg-danger');
+    humCard.classList.remove('alarm', 'alarm-strong');
+    if (hum.value < hum.min || hum.value > hum.max) {
+        hState = 'Alert';
+        humBar.classList.add('bg-danger');
+        humCard.classList.add('alarm');
+    } else if (Math.abs(hum.value - hum.min) <= 2 || Math.abs(hum.max - hum.value) <= 2) {
+        hState = 'Warning';
+        humBar.classList.add('bg-warning');
+    }
+    humStatus.textContent = hState;
+    humStatus.className = 'badge-soft ' + (hState === 'Alert' ? 'error' : hState === 'Warning' ? 'warning' : 'success');
+
+    // Shipment alert state aggregation
+    const anyAlert = (tState === 'Alert' || hState === 'Alert');
+    if (anyAlert) {
+        setStatus('Alert');
+        btnAck.classList.remove('d-none');
+        shipment.alertActive = true;
+    } else if (shipment.status === 'Alert' && !anyAlert) {
+        setStatus('In Transit');
+        btnAck.classList.add('d-none');
+        shipment.alertActive = false;
+    }
+}
+
+function randomDrift(val, maxStep) {
+    return val + (Math.random() * maxStep * 2 - maxStep);
+}
+
+function simulateDataTick() {
+    // Move along the route
+    t += 0.05;
+    if (t >= 1) {
+        t = 0;
+        currentIndex = Math.min(currentIndex + 1, routeCoords.length - 2);
+    }
+    currentLatLng = interpolate(routeCoords[currentIndex], routeCoords[currentIndex + 1], t);
+    marker.setLatLng(currentLatLng);
+    updateMarkerTooltip();
+
+    // Drift sensors
+    temp.value = clamp(randomDrift(temp.value, 0.35), -5, 20);
+    hum.value = clamp(randomDrift(hum.value, 2.5), 0, 100);
+    updateSensorUI();
+
+    setLastUpdated(new Date());
+}
+
+// Manual Refresh
+const refreshToast = new bootstrap.Toast(document.getElementById('refreshToast'));
+document.getElementById('btnRefresh').addEventListener('click', () => {
+    simulateDataTick();
+    refreshToast.show();
+});
+
+// Acknowledge Alerts
+document.getElementById('btnAcknowledge').addEventListener('click', () => {
+    Swal.fire({
+        icon: 'question',
+        title: 'Acknowledge Alert?',
+        text: 'Confirm you have reviewed and acknowledged the alert.',
+        showCancelButton: true,
+        confirmButtonText: 'Acknowledge',
+        cancelButtonText: 'Cancel'
+    }).then((res) => {
+        if (res.isConfirmed) {
+            shipment.alertActive = false;
+            setStatus('In Transit');
+            document.getElementById('btnAcknowledge').classList.add('d-none');
+            Swal.fire({
+                icon: 'success',
+                title: 'Alert Acknowledged',
+                timer: 1500,
+                showConfirmButton: false
+            });
+        }
+    });
+});
+
+// Initialize UI once
+updateSensorUI();
+
+// Auto refresh every 15s
+const intervalId = setInterval(simulateDataTick, 15000);
+
+// Chart.js - Historical Data
+const ctx = document.getElementById('conditionChart');
+const ranges = {
+    '24h': {
+        points: 24,
+        stepHours: 1
+    },
+    '7d': {
+        points: 28,
+        stepHours: 6
+    },
+    'all': {
+        points: 60,
+        stepHours: 6
+    }
+};
+
+function generateSeries(rangeKey) {
+    const cfg = ranges[rangeKey];
+    const now = Date.now();
+    const labels = [];
+    const temps = [];
+    const hums = [];
+    for (let i = cfg.points - 1; i >= 0; i--) {
+        const tms = now - i * cfg.stepHours * 3600 * 1000;
+        labels.push(new Date(tms));
+        // Create realistic variations around thresholds
+        temps.push(5 + Math.sin(i / 5) * 1.5 + (Math.random() - 0.5));
+        hums.push(52 + Math.cos(i / 6) * 6 + (Math.random() - 0.5) * 2);
+    }
+    return {
+        labels,
+        temps,
+        hums
+    };
+}
+
+let chartData = generateSeries('24h');
+const chart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: chartData.labels,
+        datasets: [{
+                label: 'Temperature (°C)',
+                data: chartData.temps,
+                borderColor: '#dc3545',
+                backgroundColor: 'rgba(220,53,69,0.1)',
+                tension: 0.25,
+                yAxisID: 'y1'
+            }, {
+                label: 'Humidity (%)',
+                data: chartData.hums,
+                borderColor: '#0d6efd',
+                backgroundColor: 'rgba(13,110,253,0.08)',
+                tension: 0.25,
+                yAxisID: 'y2'
+            },
+            // Threshold lines (constant)
+            {
+                label: 'Temp Min (2°C)',
+                data: Array(chartData.labels.length).fill(2),
+                borderColor: '#ffc107',
+                borderDash: [6, 6],
+                pointRadius: 0,
+                fill: false,
+                tension: 0,
+                yAxisID: 'y1'
+            }, {
+                label: 'Temp Max (8°C)',
+                data: Array(chartData.labels.length).fill(8),
+                borderColor: '#ffc107',
+                borderDash: [6, 6],
+                pointRadius: 0,
+                fill: false,
+                tension: 0,
+                yAxisID: 'y1'
+            }, {
+                label: 'Hum Min (40%)',
+                data: Array(chartData.labels.length).fill(40),
+                borderColor: '#20c997',
+                borderDash: [6, 6],
+                pointRadius: 0,
+                fill: false,
+                tension: 0,
+                yAxisID: 'y2'
+            }, {
+                label: 'Hum Max (60%)',
+                data: Array(chartData.labels.length).fill(60),
+                borderColor: '#20c997',
+                borderDash: [6, 6],
+                pointRadius: 0,
+                fill: false,
+                tension: 0,
+                yAxisID: 'y2'
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            x: {
+                type: 'time',
+                time: {
+                    unit: 'hour',
+                    tooltipFormat: 'MMM d, yyyy HH:mm'
+                },
+                ticks: {
+                    color: '#596273'
+                }
+            },
+            y1: {
+                type: 'linear',
+                position: 'left',
+                title: {
+                    display: true,
+                    text: '°C'
+                },
+                min: -2,
+                max: 14
+            },
+            y2: {
+                type: 'linear',
+                position: 'right',
+                title: {
+                    display: true,
+                    text: '%'
+                },
+                min: 20,
+                max: 100,
+                grid: {
+                    drawOnChartArea: false
+                }
+            }
+        },
+        interaction: {
+            mode: 'index',
+            intersect: false
+        },
+        plugins: {
+            legend: {
+                position: 'bottom'
+            },
+            tooltip: {
+                enabled: true
+            }
+        }
+    }
+});
+
+// Time range switcher
+document.querySelectorAll('[data-range]').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const key = btn.getAttribute('data-range');
+        chartData = generateSeries(key);
+        chart.data.labels = chartData.labels;
+        chart.data.datasets[0].data = chartData.temps;
+        chart.data.datasets[1].data = chartData.hums;
+        // threshold datasets to match new length
+        chart.data.datasets[2].data = Array(chartData.labels.length).fill(2);
+        chart.data.datasets[3].data = Array(chartData.labels.length).fill(8);
+        chart.data.datasets[4].data = Array(chartData.labels.length).fill(40);
+        chart.data.datasets[5].data = Array(chartData.labels.length).fill(60);
+        chart.update();
+    });
+});
+
+// Event Log - mock data
+const logEntries = [{
+    timestamp: '2025-09-14T08:02:00Z',
+    type: 'Status',
+    description: 'Shipment Departed: Ahmedabad facility'
+}, {
+    timestamp: '2025-09-14T12:20:00Z',
+    type: 'Info',
+    description: 'Customs clearance initiated (IN)'
+}, {
+    timestamp: '2025-09-14T14:10:00Z',
+    type: 'Info',
+    description: 'In-transit handover to airline ground ops'
+}, {
+    timestamp: '2025-09-14T16:45:00Z',
+    type: 'Alert',
+    description: 'Temperature spike detected (9.3°C)'
+}, {
+    timestamp: '2025-09-14T17:00:00Z',
+    type: 'Info',
+    description: 'Cooling unit auto-adjusted'
+}, {
+    timestamp: '2025-09-14T19:30:00Z',
+    type: 'Status',
+    description: 'Flight departure confirmed'
+}, {
+    timestamp: '2025-09-15T05:05:00Z',
+    type: 'Info',
+    description: 'Arrived at Dubai transit hub'
+}, {
+    timestamp: '2025-09-15T06:22:00Z',
+    type: 'Alert',
+    description: 'Humidity high (66%)'
+}, {
+    timestamp: '2025-09-15T06:50:00Z',
+    type: 'Info',
+    description: 'Dehumidifier cycle initiated'
+}, {
+    timestamp: '2025-09-15T12:40:00Z',
+    type: 'Status',
+    description: 'Departed Dubai hub'
+}, {
+    timestamp: '2025-09-16T09:10:00Z',
+    type: 'Info',
+    description: 'Transit: Rome handling'
+}, {
+    timestamp: '2025-09-17T20:45:00Z',
+    type: 'Status',
+    description: 'Arrived Hamburg distribution center'
+}];
+
+const state = {
+    page: 1,
+    pageSize: 6,
+    sortKey: 'timestamp',
+    sortDir: 'desc',
+    filterType: 'all',
+    search: ''
+};
+
+const tbody = document.querySelector('#logTable tbody');
+const infoEl = document.getElementById('paginationInfo');
+const prevBtn = document.getElementById('prevPage');
+const nextBtn = document.getElementById('nextPage');
+
+function applyFilterSort(entries) {
+    // filter
+    let rows = entries.filter(e => state.filterType === 'all' || e.type === state.filterType);
+    // search
+    if (state.search) {
+        const q = state.search.toLowerCase();
+        rows = rows.filter(e => e.description.toLowerCase().includes(q));
+    }
+    // sort
+    rows.sort((a, b) => {
+        let va = a[state.sortKey];
+        let vb = b[state.sortKey];
+        if (state.sortKey === 'timestamp') {
+            va = new Date(va).getTime();
+            vb = new Date(vb).getTime();
+        } else {
+            va = String(va).toLowerCase();
+            vb = String(vb).toLowerCase();
+        }
+        const cmp = va < vb ? -1 : va > vb ? 1 : 0;
+        return state.sortDir === 'asc' ? cmp : -cmp;
+    });
+    return rows;
+}
+
+function renderTable() {
+    const rows = applyFilterSort(logEntries);
+    const total = rows.length;
+    const start = (state.page - 1) * state.pageSize;
+    const end = Math.min(start + state.pageSize, total);
+    const pageRows = rows.slice(start, end);
+
+    tbody.innerHTML = pageRows.map(r => `
+        <tr>
+          <td>${new Date(r.timestamp).toLocaleString()}</td>
+          <td>
+            <span class="badge ${r.type==='Alert' ? 'text-bg-danger' : r.type==='Info' ? 'text-bg-info' : 'text-bg-secondary'}">${r.type}</span>
+          </td>
+          <td>${r.description}</td>
+        </tr>
+      `).join('');
+
+    infoEl.textContent = `Showing ${total ? start + 1 : 0}-${end} of ${total}`;
+    prevBtn.parentElement.classList.toggle('disabled', state.page === 1);
+    nextBtn.parentElement.classList.toggle('disabled', end >= total);
+}
+
+// Event handlers
+document.getElementById('logFilter').addEventListener('change', (e) => {
+    state.filterType = e.target.value;
+    state.page = 1;
+    renderTable();
+});
+document.getElementById('logSearch').addEventListener('input', (e) => {
+    state.search = e.target.value;
+    state.page = 1;
+    renderTable();
+});
+prevBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (state.page > 1) {
+        state.page--;
+        renderTable();
+    }
+});
+nextBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const rows = applyFilterSort(logEntries);
+    const total = rows.length;
+    if (state.page * state.pageSize < total) {
+        state.page++;
+        renderTable();
+    }
+});
+
+// Sorting
+document.querySelectorAll('#logTable thead th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+        const key = th.getAttribute('data-sort');
+        if (state.sortKey === key) {
+            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+            state.sortKey = key;
+            state.sortDir = key === 'timestamp' ? 'desc' : 'asc';
+        }
+        renderTable();
+    });
+});
+
+// Export CSV
+document.getElementById('exportCSV').addEventListener('click', () => {
+    const rows = applyFilterSort(logEntries);
+    const csv = [
+            ['Timestamp', 'Event Type', 'Description'].join(',')
+        ]
+        .concat(rows.map(r => [new Date(r.timestamp).toISOString(), r.type, '"' + r.description.replace(/"/g, '""') + '"'].join(',')))
+        .join('\n');
+    const blob = new Blob([csv], {
+        type: 'text/csv;charset=utf-8;'
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${shipment.batchId}_events.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+});
+
+// Initial render
+renderTable();
+  </script>
+ </body>
+</html>

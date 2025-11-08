@@ -1,0 +1,84 @@
+/* farmer_dashboard.css - Page-specific styles for Herbal Farmer Dashboard */
+/* Brand font override for this page */
+body {
+    font-family: "Poppins", var(--font-sans), sans-serif
+    }
+/* Sidebar, Header, Footer styles (from common components) */
+:root {
+    --primary: #00F;
+    --secondary: #FF0
+    }
+#farmerSidebar {
+    background: var(--primary);
+    color: #fff
+    }
+#farmerSidebar .nav-link {
+    color: #fff;
+    border-radius: 0.375rem
+    }
+#farmerSidebar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.15)
+    }
+#farmerSidebar .nav-link.active {
+    background: var(--secondary);
+    color: #000;
+    font-weight: 600
+    }
+#farmerHeader.navbar {
+    background: var(--primary) !important
+    }
+#farmerFooter a {
+    color: #6c757d;
+    text-decoration: none
+    }
+#farmerFooter a:hover {
+    color: #000
+    }
+/* Ensure content area accounts for sidebar on large screens */
+@media (min-width: 992px) {
+    #farmerSidebar {
+        width: 260px
+        }
+    }
+/* Page header adjustments */
+.page-header {
+    margin-bottom: var(--space-4)
+    }
+.page-title {
+    display: inline-block
+    }
+/* Chart container: let the canvas stretch height within the card */
+#statusChart {
+    width: 100% !important;
+    min-height: 180px
+    }
+/* Floating Action Button */
+.fab-add {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    box-shadow: var(--shadow-2);
+    z-index: 1055
+    }
+.fab-add i {
+    font-size: 1.25rem
+    }
+/* Batch cards hover affordance */
+.app-card:hover {
+    transform: translatey(-2px)
+    }
+/* Active filter tags spacing */
+#activeFilters .tag {
+    margin-right: 6px
+    }
+/* Make offcanvas sidebar a bit wider for comfortable tapping */
+.offcanvas.offcanvas-start {
+    width: 280px
+    }
+/* Improve skeleton block rounding inside metric value */
+#summaryMetrics .skeleton {
+    border-radius: 8px
+    }

@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   BHT • Shipment Monitoring
+  </title>
+  <!-- Brand typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <!-- Font Awesome 6 -->
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+   <!-- Site theme -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page specific CSS -->
+   <link href="monitoring_page.css" rel="stylesheet"/>
+  </link>
+ </head>
+ <body>
+  <!-- Header (Common Component) -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" id="operatorHeader">
+   <div class="container-fluid">
+    <button aria-controls="offcanvasOperator" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#offcanvasOperator" data-bs-toggle="offcanvas" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand fw-bold" href="#">
+     BHT
+    </a>
+    <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
+     <div class="input-group">
+      <span class="input-group-text bg-white">
+       <i class="fas fa-search">
+       </i>
+      </span>
+      <input aria-label="Search" class="form-control" placeholder="Search Batches / Shipments..." type="search"/>
+     </div>
+    </form>
+    <ul class="navbar-nav ms-auto align-items-center">
+     <li class="nav-item me-2">
+      <a class="btn btn-warning text-dark" href="./scan_page.html">
+       <i class="fas fa-qrcode me-1">
+       </i>
+       Scan
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="btn btn-outline-light" href="./logistics_form.html">
+       <i class="fas fa-clipboard-list me-1">
+       </i>
+       Add Logistics
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative" href="#">
+       <i class="fas fa-bell">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+        4
+       </span>
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link" href="#">
+       <i class="fas fa-envelope">
+       </i>
+      </a>
+     </li>
+     <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#">
+       <img alt="" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/user/32/32';" src="https://via.placeholder.com/32"/>
+       <span>
+        Operator
+       </span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="#">
+         Settings
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item text-danger" href="./login_page.html">
+         Logout
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <!-- Offcanvas for small screens (Sidebar nav) -->
+  <div aria-labelledby="offcanvasOperatorLabel" class="offcanvas offcanvas-start" id="offcanvasOperator" tabindex="-1">
+   <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasOperatorLabel">
+     <i class="fas fa-industry me-2 text-primary">
+     </i>
+     BHT
+    </h5>
+    <button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body d-flex flex-column">
+    <div class="d-flex align-items-center mb-3">
+     <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/user/40/40';" src="https://via.placeholder.com/40"/>
+     <div>
+      <div class="fw-semibold">
+       Operator Name
+      </div>
+      <small class="text-muted">
+       Processor / Exporter
+      </small>
+     </div>
+    </div>
+    <div class="mb-2">
+     <a class="btn btn-warning w-100 text-dark" href="./scan_page.html">
+      <i class="fas fa-qrcode me-2">
+      </i>
+      Scan Batch
+     </a>
+    </div>
+    <div class="accordion" id="operatorGroupsSm">
+     <div class="accordion-item">
+      <h2 class="accordion-header" id="procHeadSm">
+       <button aria-controls="procCollapseSm" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#procCollapseSm" data-bs-toggle="collapse" type="button">
+        <i class="fas fa-tasks me-2">
+        </i>
+        Processing
+       </button>
+      </h2>
+      <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroupsSm" id="procCollapseSm">
+       <div class="accordion-body p-2">
+        <a class="nav-link" href="./processor_dashboard.html">
+         <i class="fas fa-tasks me-2">
+         </i>
+         Processor Dashboard
+        </a>
+        <a class="nav-link" href="./processing_log.html">
+         <i class="fas fa-clipboard-list me-2">
+         </i>
+         Processing Log
+        </a>
+       </div>
+      </div>
+     </div>
+     <div class="accordion-item mt-2">
+      <h2 class="accordion-header" id="expHeadSm">
+       <button aria-controls="expCollapseSm" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#expCollapseSm" data-bs-toggle="collapse" type="button">
+        <i class="fas fa-truck me-2">
+        </i>
+        Export
+       </button>
+      </h2>
+      <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroupsSm" id="expCollapseSm">
+       <div class="accordion-body p-2">
+        <a class="nav-link" href="./exporter_dashboard.html">
+         <i class="fas fa-truck me-2">
+         </i>
+         Exporter Dashboard
+        </a>
+        <a class="nav-link" href="./logistics_form.html">
+         <i class="fas fa-clipboard-list me-2">
+         </i>
+         Logistics Form
+        </a>
+        <a class="nav-link active" href="./monitoring_page.html">
+         <i class="fas fa-thermometer-half me-2">
+         </i>
+         Monitoring
+        </a>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="mt-auto pt-3 border-top">
+     <a class="nav-link" href="#">
+      <i class="fas fa-cog me-2">
+      </i>
+      Settings
+     </a>
+     <a class="nav-link" href="./login_page.html">
+      <i class="fas fa-sign-out-alt me-2">
+      </i>
+      Logout
+     </a>
+    </div>
+   </div>
+  </div>
+  <!-- Layout wrapper: Sidebar + Main -->
+  <div class="d-flex" style="min-height: calc(100vh - 56px);">
+   <!-- Sidebar (Common Component) -->
+   <div class="d-none d-lg-flex flex-column flex-shrink-0 p-3" id="operatorSidebar" style="width:260px;min-height:100%;">
+    <div class="d-flex align-items-center mb-3">
+     <span class="fs-5 fw-bold text-white">
+      <i class="fas fa-industry me-2">
+      </i>
+      BHT
+     </span>
+    </div>
+    <div class="d-flex align-items-center mb-3">
+     <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/user/40/40';" src="https://via.placeholder.com/40"/>
+     <div>
+      <div class="fw-semibold">
+       Operator Name
+      </div>
+      <small class="text-light opacity-75">
+       Processor / Exporter
+      </small>
+     </div>
+    </div>
+    <hr class="text-light opacity-25"/>
+    <div class="mb-2">
+     <a class="btn btn-warning w-100 text-dark" href="./scan_page.html">
+      <i class="fas fa-qrcode me-2">
+      </i>
+      Scan Batch
+     </a>
+    </div>
+    <div class="accordion" id="operatorGroups">
+     <div class="accordion-item bg-transparent border-0">
+      <h2 class="accordion-header" id="procHead">
+       <button aria-controls="procCollapse" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#procCollapse" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+        <i class="fas fa-tasks me-2">
+        </i>
+        Processing
+       </button>
+      </h2>
+      <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroups" id="procCollapse">
+       <div class="accordion-body p-2">
+        <a class="nav-link" href="./processor_dashboard.html">
+         <i class="fas fa-tasks me-2">
+         </i>
+         Processor Dashboard
+        </a>
+        <a class="nav-link" href="./processing_log.html">
+         <i class="fas fa-clipboard-list me-2">
+         </i>
+         Processing Log
+        </a>
+       </div>
+      </div>
+     </div>
+     <div class="accordion-item bg-transparent border-0 mt-2">
+      <h2 class="accordion-header" id="expHead">
+       <button aria-controls="expCollapse" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#expCollapse" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+        <i class="fas fa-truck me-2">
+        </i>
+        Export
+       </button>
+      </h2>
+      <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroups" id="expCollapse">
+       <div class="accordion-body p-2">
+        <a class="nav-link" href="./exporter_dashboard.html">
+         <i class="fas fa-truck me-2">
+         </i>
+         Exporter Dashboard
+        </a>
+        <a class="nav-link" href="./logistics_form.html">
+         <i class="fas fa-clipboard-list me-2">
+         </i>
+         Logistics Form
+        </a>
+        <a class="nav-link active" href="./monitoring_page.html">
+         <i class="fas fa-thermometer-half me-2">
+         </i>
+         Monitoring
+        </a>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="mt-auto pt-3 border-top border-light opacity-25">
+     <a class="nav-link" href="#">
+      <i class="fas fa-cog me-2">
+      </i>
+      Settings
+     </a>
+     <a class="nav-link" href="./login_page.html">
+      <i class="fas fa-sign-out-alt me-2">
+      </i>
+      Logout
+     </a>
+    </div>
+   </div>
+   <!-- Main content -->
+   <main class="flex-grow-1">
+    <div class="container-fluid py-3 py-lg-4">
+     <!-- Breadcrumb / context -->
+     <nav class="breadcrumb mb-2">
+      <span class="breadcrumb-item">
+       <a href="./exporter_dashboard.html">
+        Exporter Dashboard
+       </a>
+      </span>
+      <span class="breadcrumb-item active">
+       Shipment Monitoring
+      </span>
+     </nav>
+     <!-- System feedback area (connected/toast placeholder) -->
+     <div class="alert alert-info d-flex align-items-center gap-2" id="systemFeedback" role="alert">
+      <i class="fa-solid fa-satellite-dish">
+      </i>
+      <div>
+       Connected to IoT stream • Data updates every 5s
+      </div>
+     </div>
+     <!-- Shipment Summary Header -->
+     <section class="app-card mb-4">
+      <div class="card-header">
+       <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-light" href="./exporter_dashboard.html">
+         <i class="fa-solid fa-arrow-left">
+         </i>
+        </a>
+        <h2 class="title-text mb-0">
+         Shipment Monitoring
+        </h2>
+       </div>
+       <div class="d-flex align-items-center gap-2">
+        <span class="badge-soft info">
+         <i class="fa-solid fa-truck-fast me-1">
+         </i>
+         <span id="statusText">
+          In Transit
+         </span>
+        </span>
+        <span class="text-muted small">
+         ETA:
+         <span id="etaText">
+          2026-03-12 14:00 UTC
+         </span>
+        </span>
+       </div>
+      </div>
+      <div class="card-body">
+       <div class="row g-3">
+        <div class="col-12 col-md-3">
+         <div class="text-muted small">
+          Batch ID
+         </div>
+         <div class="h5 mb-0" id="batchIdText">
+          BHT-2026-EXP-00987
+         </div>
+        </div>
+        <div class="col-12 col-md-3">
+         <div class="text-muted small">
+          Destination
+         </div>
+         <div class="h5 mb-0" id="destinationText">
+          Rotterdam, NL
+         </div>
+        </div>
+        <div class="col-12 col-md-3">
+         <div class="text-muted small">
+          Carrier
+         </div>
+         <div class="h5 mb-0" id="carrierText">
+          Maersk Line
+         </div>
+        </div>
+        <div class="col-12 col-md-3 d-flex align-items-center gap-2">
+         <span class="status-dot success" id="connDot">
+         </span>
+         <span class="text-muted">
+          Connection
+         </span>
+         <strong id="connStatus">
+          Live
+         </strong>
+         <span class="text-muted small ms-auto">
+          Last update:
+          <span id="lastUpdate">
+           —
+          </span>
+         </span>
+        </div>
+       </div>
+      </div>
+     </section>
+     <!-- Real-time Monitor -->
+     <section class="row g-4 mb-4">
+      <div class="col-12 col-lg-6">
+       <div class="app-card h-100">
+        <div class="card-header">
+         <div class="d-flex align-items-center gap-2">
+          <i class="fa-solid fa-temperature-three-quarters text-danger">
+          </i>
+          <span class="widget-title">
+           Temperature
+          </span>
+         </div>
+         <div class="text-muted small">
+          Acceptable: 2°C - 8°C
+         </div>
+        </div>
+        <div class="card-body">
+         <div aria-label="Temperature gauge" class="gauge-box" id="tempGauge">
+         </div>
+         <div class="d-flex align-items-center justify-content-between mt-3">
+          <div>
+           <span class="badge-soft success" id="tempStatusBadge">
+            <i class="fa-solid fa-circle-check me-1">
+            </i>
+            Normal
+           </span>
+          </div>
+          <div class="text-muted small">
+           Current:
+           <strong id="tempValue">
+            6.3
+           </strong>
+           °C
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="col-12 col-lg-6">
+       <div class="app-card h-100">
+        <div class="card-header">
+         <div class="d-flex align-items-center gap-2">
+          <i class="fa-solid fa-droplet text-info">
+          </i>
+          <span class="widget-title">
+           Humidity
+          </span>
+         </div>
+         <div class="text-muted small">
+          Acceptable: 45% - 60%
+         </div>
+        </div>
+        <div class="card-body">
+         <div aria-label="Humidity gauge" class="gauge-box" id="humGauge">
+         </div>
+         <div class="d-flex align-items-center justify-content-between mt-3">
+          <div>
+           <span class="badge-soft success" id="humStatusBadge">
+            <i class="fa-solid fa-circle-check me-1">
+            </i>
+            Normal
+           </span>
+          </div>
+          <div class="text-muted small">
+           Current:
+           <strong id="humValue">
+            52
+           </strong>
+           %
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section>
+     <!-- Historical Data Chart -->
+     <section class="app-card mb-4">
+      <div class="card-header">
+       <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-chart-line text-primary">
+        </i>
+        <span class="widget-title">
+         Historical Sensor Data
+        </span>
+       </div>
+       <div class="d-flex align-items-center gap-2">
+        <div aria-label="Time range selector" class="btn-group" role="group">
+         <input autocomplete="off" checked="" class="btn-check" id="range24h" name="timeRange" type="radio"/>
+         <label class="btn btn-light" for="range24h">
+          24 Hours
+         </label>
+         <input autocomplete="off" class="btn-check" id="range7d" name="timeRange" type="radio"/>
+         <label class="btn btn-light" for="range7d">
+          7 Days
+         </label>
+         <input autocomplete="off" class="btn-check" id="rangeFull" name="timeRange" type="radio"/>
+         <label class="btn btn-light" for="rangeFull">
+          Full Trip
+         </label>
+        </div>
+        <button class="btn btn-outline-primary" data-bs-title="Download CSV" data-bs-toggle="tooltip" id="btnDownloadCsv">
+         <i class="fa-solid fa-file-arrow-down">
+         </i>
+        </button>
+       </div>
+      </div>
+      <div class="card-body">
+       <div class="history-chart" id="historyChart">
+       </div>
+       <div class="text-muted small mt-2">
+        Tip: Drag on the chart to zoom. Double-click to reset.
+       </div>
+      </div>
+     </section>
+     <!-- Alert Log -->
+     <section class="app-card mb-4">
+      <div class="card-header">
+       <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation text-warning">
+        </i>
+        <span class="widget-title">
+         Alert Log
+        </span>
+       </div>
+       <div class="d-flex flex-wrap align-items-center gap-2">
+        <input class="form-control form-control-sm" id="alertSearch" placeholder="Search alerts" style="min-width:200px;">
+         <select class="form-select form-select-sm" id="filterType" style="min-width:180px;">
+          <option value="">
+           All Types
+          </option>
+          <option value="High Temperature">
+           High Temperature
+          </option>
+          <option value="Low Temperature">
+           Low Temperature
+          </option>
+          <option value="High Humidity">
+           High Humidity
+          </option>
+          <option value="Low Humidity">
+           Low Humidity
+          </option>
+         </select>
+         <select class="form-select form-select-sm" id="filterSeverity" style="min-width:150px;">
+          <option value="">
+           All Severities
+          </option>
+          <option value="High">
+           High
+          </option>
+          <option value="Medium">
+           Medium
+          </option>
+          <option value="Low">
+           Low
+          </option>
+         </select>
+        </input>
+       </div>
+      </div>
+      <div class="card-body p-0">
+       <div class="table-responsive">
+        <table class="table table-theme mb-0" id="alertTable">
+         <thead>
+          <tr>
+           <th data-sort="timestamp" role="button">
+            Timestamp
+            <i class="fa-solid fa-sort ms-1">
+            </i>
+           </th>
+           <th data-sort="type" role="button">
+            Alert Type
+            <i class="fa-solid fa-sort ms-1">
+            </i>
+           </th>
+           <th data-sort="value" role="button">
+            Recorded Value
+            <i class="fa-solid fa-sort ms-1">
+            </i>
+           </th>
+           <th>
+            Threshold
+           </th>
+           <th>
+            Severity
+           </th>
+           <th>
+            Actions
+           </th>
+          </tr>
+         </thead>
+         <tbody id="alertTbody">
+          <!-- Rows injected by JS -->
+         </tbody>
+        </table>
+       </div>
+       <div class="d-flex align-items-center justify-content-between p-3 border-top">
+        <div class="text-muted small" id="paginationInfo">
+         Showing 1–6 of 24
+        </div>
+        <nav>
+         <ul class="pagination pagination-sm mb-0" id="alertPagination">
+          <li class="page-item disabled">
+           <a class="page-link" href="#">
+            Prev
+           </a>
+          </li>
+          <li class="page-item active">
+           <a class="page-link" href="#">
+            1
+           </a>
+          </li>
+          <li class="page-item">
+           <a class="page-link" href="#">
+            2
+           </a>
+          </li>
+          <li class="page-item">
+           <a class="page-link" href="#">
+            3
+           </a>
+          </li>
+          <li class="page-item">
+           <a class="page-link" href="#">
+            Next
+           </a>
+          </li>
+         </ul>
+        </nav>
+       </div>
+      </div>
+     </section>
+     <!-- Shipment Actions -->
+     <section class="app-card mb-4">
+      <div class="card-body d-flex flex-wrap gap-2 align-items-center justify-content-between">
+       <div class="text-muted">
+        Actions for this shipment
+       </div>
+       <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-info" id="btnGenerateReport">
+         <i class="fa-solid fa-file-shield me-2">
+         </i>
+         Generate Report
+        </button>
+        <button class="btn btn-success" id="btnConfirmDelivery">
+         <i class="fa-solid fa-square-check me-2">
+         </i>
+         Confirm Delivery
+        </button>
+       </div>
+      </div>
+     </section>
+    </div>
+   </main>
+  </div>
+  <!-- Footer (Common Component) -->
+  <footer class="bg-light border-top py-2" id="operatorFooter">
+   <div class="container-fluid d-flex justify-content-between align-items-center small">
+    <div>
+     <span class="fw-bold" style="color:#0000FF;">
+      BHT
+     </span>
+     © 2026
+    </div>
+    <div class="d-flex align-items-center gap-3">
+     <a href="#">
+      Terms
+     </a>
+     <a href="#">
+      Privacy
+     </a>
+     <a class="btn btn-outline-primary btn-sm" href="./monitoring_page.html">
+      <i class="fas fa-thermometer-half me-1">
+      </i>
+      Monitor
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Toast container -->
+  <div class="position-fixed top-0 end-0 p-3" style="z-index: 1080">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-primary border-0" id="liveToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      Shipment data synchronized.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <script>
+   // Typography override to ensure Poppins is used
+document.documentElement.style.setProperty('--font-sans', "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'");
+
+// Tooltips
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
+
+// Toast example (after load)
+window.addEventListener('load', () => {
+    const toastEl = document.getElementById('liveToast');
+    if (toastEl) new bootstrap.Toast(toastEl, {
+        delay: 2500
+    }).show();
+});
+
+// Thresholds
+const thresholds = {
+    temp: {
+        min: 2,
+        max: 8
+    },
+    hum: {
+        min: 45,
+        max: 60
+    }
+};
+
+// State
+let currentTemp = 6.3;
+let currentHum = 52;
+
+const tempEl = document.getElementById('tempValue');
+const humEl = document.getElementById('humValue');
+const tempStatusBadge = document.getElementById('tempStatusBadge');
+const humStatusBadge = document.getElementById('humStatusBadge');
+const lastUpdateEl = document.getElementById('lastUpdate');
+
+function formatTimestamp(d = new Date()) {
+    return d.toISOString().replace('T', ' ').replace('Z', ' UTC');
+}
+
+// Gauge helpers
+function statusForValue(val, min, max) {
+    if (val < min || val > max) return 'error';
+    const range = max - min;
+    if (val < min + 0.5 * range && val > min && val < max) return 'success';
+    if (val > max - 0.5 * range && val < max) return 'warning';
+    return 'success';
+}
+
+function applyBadge(el, status) {
+    el.classList.remove('error', 'warning', 'success');
+    el.classList.remove('badge-soft');
+    el.classList.add('badge-soft');
+    if (status === 'error') {
+        el.classList.add('error');
+        el.innerHTML = '<i class="fa-solid fa-circle-exclamation me-1"></i>Alert';
+    } else if (status === 'warning') {
+        el.classList.add('warning');
+        el.innerHTML = '<i class="fa-solid fa-triangle-exclamation me-1"></i>Watch';
+    } else {
+        el.classList.add('success');
+        el.innerHTML = '<i class="fa-solid fa-circle-check me-1"></i>Normal';
+    }
+}
+
+// ApexCharts - Gauges (radialBar)
+const tempGaugeOptions = {
+    chart: {
+        type: 'radialBar',
+        height: 260,
+        sparkline: {
+            enabled: true
+        }
+    },
+    series: [currentTemp],
+    labels: ['°C'],
+    plotOptions: {
+        radialBar: {
+            hollow: {
+                size: '60%'
+            },
+            startAngle: -120,
+            endAngle: 120,
+            track: {
+                background: '#f0f1f2'
+            },
+            dataLabels: {
+                name: {
+                    show: true,
+                    offsetY: 18
+                },
+                value: {
+                    fontSize: '28px',
+                    show: true,
+                    formatter: (val) => val.toFixed(1)
+                }
+            }
+        }
+    },
+    yaxis: {
+        min: 0,
+        max: 15
+    },
+    colors: ['#0d6efd']
+};
+const humGaugeOptions = {
+    chart: {
+        type: 'radialBar',
+        height: 260,
+        sparkline: {
+            enabled: true
+        }
+    },
+    series: [currentHum],
+    labels: ['%'],
+    plotOptions: {
+        radialBar: {
+            hollow: {
+                size: '60%'
+            },
+            startAngle: -120,
+            endAngle: 120,
+            track: {
+                background: '#f0f1f2'
+            },
+            dataLabels: {
+                name: {
+                    show: true,
+                    offsetY: 18
+                },
+                value: {
+                    fontSize: '28px',
+                    show: true,
+                    formatter: (val) => val.toFixed(0)
+                }
+            }
+        }
+    },
+    yaxis: {
+        min: 0,
+        max: 100
+    },
+    colors: ['#20c997']
+};
+
+const tempChart = new ApexCharts(document.querySelector('#tempGauge'), tempGaugeOptions);
+const humChart = new ApexCharts(document.querySelector('#humGauge'), humGaugeOptions);
+
+tempChart.render();
+humChart.render();
+
+function recolorGauges() {
+    // Temperature color by threshold
+    const tStatus = statusForValue(currentTemp, thresholds.temp.min, thresholds.temp.max);
+    let tColor = '#198754';
+    if (tStatus === 'warning') tColor = '#ffc107';
+    if (tStatus === 'error') tColor = '#dc3545';
+    tempChart.updateOptions({
+        colors: [tColor]
+    });
+    applyBadge(tempStatusBadge, tStatus);
+
+    const hStatus = statusForValue(currentHum, thresholds.hum.min, thresholds.hum.max);
+    let hColor = '#198754';
+    if (hStatus === 'warning') hColor = '#ffc107';
+    if (hStatus === 'error') hColor = '#dc3545';
+    humChart.updateOptions({
+        colors: [hColor]
+    });
+    applyBadge(humStatusBadge, hStatus);
+}
+
+function updateRealtime() {
+    // simulate drift
+    currentTemp = Math.max(0, Math.min(15, currentTemp + (Math.random() * 0.4 - 0.2)));
+    currentHum = Math.max(20, Math.min(90, currentHum + (Math.random() * 1.6 - 0.8)));
+
+    tempChart.updateSeries([currentTemp]);
+    humChart.updateSeries([currentHum]);
+
+    tempEl.textContent = currentTemp.toFixed(1);
+    humEl.textContent = currentHum.toFixed(0);
+    lastUpdateEl.textContent = formatTimestamp(new Date());
+
+    recolorGauges();
+
+    // If out of range, log alert
+    const alerts = [];
+    if (currentTemp < thresholds.temp.min) alerts.push({
+        type: 'Low Temperature',
+        value: currentTemp.toFixed(1) + '°C',
+        threshold: thresholds.temp.min + '°C',
+        severity: 'High'
+    });
+    if (currentTemp > thresholds.temp.max) alerts.push({
+        type: 'High Temperature',
+        value: currentTemp.toFixed(1) + '°C',
+        threshold: thresholds.temp.max + '°C',
+        severity: 'High'
+    });
+    if (currentHum < thresholds.hum.min) alerts.push({
+        type: 'Low Humidity',
+        value: currentHum.toFixed(0) + '%',
+        threshold: thresholds.hum.min + '%',
+        severity: 'Medium'
+    });
+    if (currentHum > thresholds.hum.max) alerts.push({
+        type: 'High Humidity',
+        value: currentHum.toFixed(0) + '%',
+        threshold: thresholds.hum.max + '%',
+        severity: 'Medium'
+    });
+
+    if (alerts.length) {
+        // Show one in sweetalert (non-blocking)
+        const a = alerts[0];
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'warning',
+            title: a.type + ' detected',
+            text: 'Value: ' + a.value + ' • Threshold: ' + a.threshold,
+            showConfirmButton: false,
+            timer: 2500
+        });
+        // Append to table
+        pushAlertToLog(a.type, a.value, a.threshold, a.severity, new Date());
+    }
+}
+
+// Historical chart data
+function generateSeries(hours = 24, pointsPerHour = 1, startDate = new Date()) {
+    const dataTemp = [];
+    const dataHum = [];
+    const now = startDate;
+    for (let i = hours * pointsPerHour; i >= 0; i--) {
+        const d = new Date(now.getTime() - i * (3600 / pointsPerHour) * 1000);
+        // base with some sinusoidal variation
+        const tBase = 6 + Math.sin(i / 4) * 0.8 + (Math.random() * 0.6 - 0.3);
+        const hBase = 52 + Math.cos(i / 5) * 3 + (Math.random() * 2 - 1);
+        dataTemp.push([d.getTime(), parseFloat(tBase.toFixed(2))]);
+        dataHum.push([d.getTime(), parseFloat(hBase.toFixed(2))]);
+    }
+    return {
+        dataTemp,
+        dataHum
+    };
+}
+
+let currentRange = '24h';
+let seriesData = generateSeries(24, 1);
+
+const historyOptions = {
+    chart: {
+        type: 'line',
+        height: 360,
+        zoom: {
+            enabled: true
+        },
+        toolbar: {
+            show: true
+        },
+        animations: {
+            enabled: true
+        }
+    },
+    stroke: {
+        curve: 'smooth',
+        width: 2
+    },
+    series: [{
+        name: 'Temperature (°C)',
+        type: 'line',
+        data: seriesData.dataTemp
+    }, {
+        name: 'Humidity (%)',
+        type: 'line',
+        data: seriesData.dataHum
+    }],
+    xaxis: {
+        type: 'datetime'
+    },
+    yaxis: [{
+        seriesName: 'Temperature (°C)',
+        title: {
+            text: '°C'
+        },
+        decimalsInFloat: 1,
+        min: 0,
+        max: 15
+    }, {
+        opposite: true,
+        seriesName: 'Humidity (%)',
+        title: {
+            text: '%'
+        },
+        min: 20,
+        max: 90
+    }],
+    tooltip: {
+        shared: true,
+        x: {
+            format: 'yyyy-MM-dd HH:mm'
+        }
+    },
+    legend: {
+        position: 'top'
+    },
+    annotations: {
+        yaxis: [{
+            y: thresholds.temp.min,
+            borderColor: '#198754',
+            label: {
+                text: 'Temp Min 2°C'
+            }
+        }, {
+            y: thresholds.temp.max,
+            borderColor: '#dc3545',
+            label: {
+                text: 'Temp Max 8°C'
+            }
+        }, {
+            y: thresholds.hum.min,
+            yAxisIndex: 1,
+            borderColor: '#198754',
+            label: {
+                text: 'Hum Min 45%'
+            }
+        }, {
+            y: thresholds.hum.max,
+            yAxisIndex: 1,
+            borderColor: '#dc3545',
+            label: {
+                text: 'Hum Max 60%'
+            }
+        }]
+    }
+};
+
+const historyChart = new ApexCharts(document.querySelector('#historyChart'), historyOptions);
+historyChart.render();
+
+function setRange(rangeKey) {
+    currentRange = rangeKey;
+    let hours = 24;
+    let pph = 1;
+    if (rangeKey === '7d') {
+        hours = 7 * 24;
+        pph = 1;
+    }
+    if (rangeKey === 'full') {
+        hours = 10 * 24;
+        pph = 0.5;
+    }
+    seriesData = generateSeries(hours, pph);
+    historyChart.updateSeries([{
+        name: 'Temperature (°C)',
+        data: seriesData.dataTemp
+    }, {
+        name: 'Humidity (%)',
+        data: seriesData.dataHum
+    }], true);
+    historyChart.zoomX(seriesData.dataTemp[0][0], seriesData.dataTemp[seriesData.dataTemp.length - 1][0]);
+}
+
+document.getElementById('range24h').addEventListener('change', () => setRange('24h'));
+document.getElementById('range7d').addEventListener('change', () => setRange('7d'));
+document.getElementById('rangeFull').addEventListener('change', () => setRange('full'));
+
+// CSV Download
+document.getElementById('btnDownloadCsv').addEventListener('click', () => {
+    const rows = [
+        ['Timestamp', 'Temperature (°C)', 'Humidity (%)']
+    ];
+    const len = Math.min(seriesData.dataTemp.length, seriesData.dataHum.length);
+    for (let i = 0; i < len; i++) {
+        const t = new Date(seriesData.dataTemp[i][0]).toISOString();
+        rows.push([t, seriesData.dataTemp[i][1], seriesData.dataHum[i][1]]);
+    }
+    const csv = rows.map(r => r.join(',')).join('\n');
+    const blob = new Blob([csv], {
+        type: 'text/csv;charset=utf-8;'
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'shipment_history.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+});
+
+// Alert log data
+const alertData = [{
+    timestamp: '2026-03-08 03:42 UTC',
+    type: 'High Temperature',
+    value: '9.1°C',
+    threshold: '8°C',
+    severity: 'High'
+}, {
+    timestamp: '2026-03-08 12:10 UTC',
+    type: 'Low Temperature',
+    value: '1.5°C',
+    threshold: '2°C',
+    severity: 'High'
+}, {
+    timestamp: '2026-03-09 01:24 UTC',
+    type: 'High Humidity',
+    value: '67%',
+    threshold: '60%',
+    severity: 'Medium'
+}, {
+    timestamp: '2026-03-09 18:02 UTC',
+    type: 'Low Humidity',
+    value: '42%',
+    threshold: '45%',
+    severity: 'Low'
+}, {
+    timestamp: '2026-03-10 09:17 UTC',
+    type: 'High Temperature',
+    value: '8.6°C',
+    threshold: '8°C',
+    severity: 'Medium'
+}, {
+    timestamp: '2026-03-10 22:45 UTC',
+    type: 'High Humidity',
+    value: '64%',
+    threshold: '60%',
+    severity: 'Medium'
+}];
+
+function severityBadge(sev) {
+    if (sev === 'High') return '<span class="badge-soft error">High</span>';
+    if (sev === 'Medium') return '<span class="badge-soft warning">Medium</span>';
+    return '<span class="badge-soft info">Low</span>';
+}
+
+function pushAlertToLog(type, value, threshold, severity, date) {
+    const record = {
+        timestamp: formatTimestamp(date),
+        type,
+        value,
+        threshold,
+        severity
+    };
+    alertData.unshift(record);
+    renderAlertTable();
+    // Add annotation to chart
+    historyChart.addXaxisAnnotation({
+        x: date.getTime(),
+        strokeDashArray: 4,
+        borderColor: '#dc3545',
+        label: {
+            text: type,
+            style: {
+                background: '#dc3545',
+                color: '#fff'
+            }
+        }
+    });
+}
+
+function renderAlertTable() {
+    const tbody = document.getElementById('alertTbody');
+    const typeFilter = document.getElementById('filterType').value;
+    const sevFilter = document.getElementById('filterSeverity').value;
+    const search = document.getElementById('alertSearch').value?.toLowerCase() || '';
+
+    const filtered = alertData.filter(a =>
+        (!typeFilter || a.type === typeFilter) &&
+        (!sevFilter || a.severity === sevFilter) &&
+        (a.type.toLowerCase().includes(search) || a.timestamp.toLowerCase().includes(search) || a.value.toLowerCase().includes(search))
+    );
+
+    tbody.innerHTML = '';
+    filtered.slice(0, 6).forEach((a, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${a.timestamp}</td>
+          <td>${a.type}</td>
+          <td>${a.value}</td>
+          <td>${a.threshold}</td>
+          <td>${severityBadge(a.severity)}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary" data-action="view" data-time="${a.timestamp}"><i class="fa-solid fa-crosshairs me-1"></i>View</button>
+          </td>
+        `;
+        // click row to view
+        tr.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return; // handled below
+            focusOnAlertTime(a.timestamp, a.type);
+        });
+        tr.querySelector('button').addEventListener('click', () => focusOnAlertTime(a.timestamp, a.type));
+        tbody.appendChild(tr);
+    });
+
+    document.getElementById('paginationInfo').textContent = `Showing ${filtered.length ? 1 : 0}–${Math.min(6, filtered.length)} of ${filtered.length}`;
+}
+
+function focusOnAlertTime(tsStr, label) {
+    const t = new Date(tsStr.replace(' UTC', 'Z'));
+    const start = t.getTime() - 60 * 60 * 1000;
+    const end = t.getTime() + 60 * 60 * 1000;
+    historyChart.clearAnnotations();
+    // Re-apply threshold lines
+    historyChart.updateOptions({
+        annotations: {
+            yaxis: [{
+                y: thresholds.temp.min,
+                borderColor: '#198754',
+                label: {
+                    text: 'Temp Min 2°C'
+                }
+            }, {
+                y: thresholds.temp.max,
+                borderColor: '#dc3545',
+                label: {
+                    text: 'Temp Max 8°C'
+                }
+            }, {
+                y: thresholds.hum.min,
+                yAxisIndex: 1,
+                borderColor: '#198754',
+                label: {
+                    text: 'Hum Min 45%'
+                }
+            }, {
+                y: thresholds.hum.max,
+                yAxisIndex: 1,
+                borderColor: '#dc3545',
+                label: {
+                    text: 'Hum Max 60%'
+                }
+            }]
+        }
+    });
+    historyChart.addXaxisAnnotation({
+        x: t.getTime(),
+        strokeDashArray: 4,
+        borderColor: '#fd7e14',
+        label: {
+            text: label,
+            style: {
+                background: '#fd7e14',
+                color: '#111'
+            }
+        }
+    });
+    historyChart.zoomX(start, end);
+}
+
+// Filters and search
+document.getElementById('filterType').addEventListener('change', renderAlertTable);
+document.getElementById('filterSeverity').addEventListener('change', renderAlertTable);
+document.getElementById('alertSearch').addEventListener('input', renderAlertTable);
+
+// Sorting (simple toggle asc/desc per column)
+const headers = document.querySelectorAll('#alertTable thead th[data-sort]');
+const sortState = {
+    key: null,
+    dir: 1
+};
+
+headers.forEach(h => h.addEventListener('click', () => {
+    const key = h.getAttribute('data-sort');
+    if (sortState.key === key) sortState.dir *= -1;
+    else {
+        sortState.key = key;
+        sortState.dir = 1;
+    }
+    alertData.sort((a, b) => {
+        let va = a[key],
+            vb = b[key];
+        if (key === 'timestamp') {
+            va = new Date(a.timestamp.replace(' UTC', 'Z')).getTime();
+            vb = new Date(b.timestamp.replace(' UTC', 'Z')).getTime();
+        }
+        if (key === 'value') {
+            va = parseFloat(String(a.value).replace('%', '').replace('°C', ''));
+            vb = parseFloat(String(b.value).replace('%', '').replace('°C', ''));
+        }
+        if (va < vb) return -1 * sortState.dir;
+        if (va > vb) return 1 * sortState.dir;
+        return 0;
+    });
+    renderAlertTable();
+}));
+
+// Initial render
+renderAlertTable();
+recolorGauges();
+lastUpdateEl.textContent = formatTimestamp(new Date());
+
+// Real-time interval
+setInterval(updateRealtime, 5000);
+
+// Actions
+document.getElementById('btnGenerateReport').addEventListener('click', async () => {
+    const timerInterval = 1300 + Math.random() * 700;
+    Swal.fire({
+        title: 'Generating report... ',
+        html: 'Compiling IoT logs, signatures and provenance',
+        timer: 2000 + timerInterval,
+        timerProgressBar: true,
+        didOpen: () => {
+            Swal.showLoading();
+        },
+    }).then(() => {
+        Swal.fire({
+            icon: 'success',
+            title: 'Report ready',
+            text: 'Traceability report generated. A download link was sent to your email.',
+            confirmButtonText: 'Great'
+        });
+    });
+});
+
+document.getElementById('btnConfirmDelivery').addEventListener('click', async () => {
+    const result = await Swal.fire({
+        title: 'Confirm Delivery',
+        text: 'Mark this shipment as Delivered? This will update status on-chain.',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, confirm',
+        cancelButtonText: 'Cancel'
+    });
+    if (result.isConfirmed) {
+        Swal.showLoading();
+        // simulate API delay
+        setTimeout(() => {
+            Swal.close();
+            document.getElementById('statusText').textContent = 'Delivered';
+            document.getElementById('btnConfirmDelivery').disabled = true;
+            document.getElementById('btnConfirmDelivery').classList.add('disabled');
+            const statusBadge = document.querySelector('.card-header .badge-soft.info');
+            if (statusBadge) {
+                statusBadge.classList.remove('info');
+                statusBadge.classList.add('success');
+                statusBadge.innerHTML = '<i class="fa-solid fa-box-open me-1"></i>Delivered';
+            }
+            Swal.fire({
+                icon: 'success',
+                title: 'Delivery Confirmed',
+                text: 'Shipment marked as Delivered.'
+            });
+        }, 1200);
+    }
+});
+  </script>
+ </body>
+</html>

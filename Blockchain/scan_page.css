@@ -1,0 +1,158 @@
+/* scan_page.css - Page-specific styles for Scan Page */
+/* Use brand typography */
+body {
+    font-family: "Poppins", var(--font-sans), system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif
+    }
+/* Scanner Section sizing: occupy viewport minus header/footer */
+.scanner-section {
+    position: relative;
+    min-height: calc(100vh - 56px - 40px);
+    /* approx: navbar 56px, footer 40px */
+    background: #000;
+    /* dark backdrop behind video */
+    }
+@media (min-width: 992px) {
+    /* subtract header/footer only; sidebar is outside main content */
+    .scanner-section {
+        min-height: calc(100vh - 56px - 40px)
+        }
+    }
+/* Camera view container used by html5-qrcode */
+.camera-view {
+    position: absolute;
+    inset: 0
+    }
+/* html5-qrcode injects a <div> with video/canvas; ensure it fills area */
+#qr-reader > div {
+    height: 100% !important
+    }
+#qr-reader__scan_region {
+    height: 100% !important
+    }
+#qr-reader video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover
+    }
+/* Overlay with a centered clear viewfinder */
+.scanner-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.35)
+    }
+.viewfinder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(70vw, 380px);
+    height: min(70vw, 380px);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+    border-radius: 16px
+    }
+.viewfinder .corner {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border: 3px solid var(--color-secondary)
+    }
+.viewfinder .corner.tl {
+    top: -2px;
+    left: -2px;
+    border-right: 0;
+    border-bottom: 0;
+    border-top-left-radius: 12px
+    }
+.viewfinder .corner.tr {
+    top: -2px;
+    right: -2px;
+    border-left: 0;
+    border-bottom: 0;
+    border-top-right-radius: 12px
+    }
+.viewfinder .corner.bl {
+    bottom: -2px;
+    left: -2px;
+    border-right: 0;
+    border-top: 0;
+    border-bottom-left-radius: 12px
+    }
+.viewfinder .corner.br {
+    bottom: -2px;
+    right: -2px;
+    border-left: 0;
+    border-top: 0;
+    border-bottom-right-radius: 12px
+    }
+/* Animated scan line */
+.viewfinder .scanline {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    height: 3px;
+    background: var(--color-secondary);
+    border-radius: 2px;
+    opacity: 0.9;
+    animation: scanline 2.4s ease-in-out infinite
+    }
+@keyframes scanline {
+    0% {
+        top: 10%;
+        } 50% {
+        top: 88%;
+        } 100% {
+        top: 10%;
+        }
+    }
+/* Status badge at top center */
+.scanner-status {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translatex(-50%);
+    z-index: 3
+    }
+.scanner-status .badge-soft {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.25)
+    }
+/* Controls at bottom */
+.scanner-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: saturate(160%) blur(10px);
+    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    border-top: 1px solid var(--divider-color)
+    }
+.scanner-controls .btn {
+    min-width: 44px
+    }
+/* Recent scans panel floating on bottom-right above controls */
+.recent-panel {
+    right: 12px;
+    bottom: 84px;
+    width: min(680px, 96vw);
+    z-index: 4
+    }
+@media (max-width: 575.98px) {
+    .recent-panel {
+        right: 8px;
+        left: 8px;
+        width: auto
+        }
+    }
+.recent-panel .card-header {
+    background: var(--surface-muted)
+    }
+.table-theme tbody tr:hover {
+    background: rgba(0, 0, 0, 0.03)
+    }
+/* Accessibility focus style for controls on dark bg */

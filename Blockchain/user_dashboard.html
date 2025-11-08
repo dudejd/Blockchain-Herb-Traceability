@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Herb Traceability — User Dashboard
+  </title>
+  <!-- Brand font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <!-- Font Awesome 6 -->
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+   <!-- SweetAlert2 -->
+   <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet"/>
+   <!-- Global Theme CSS -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page-specific CSS -->
+   <link href="user_dashboard.css" rel="stylesheet"/>
+   <style>
+    body { font-family: 'Poppins', var(--font-sans); }
+   </style>
+  </link>
+ </head>
+ <body>
+  <!-- Common Authenticated Header (All Roles) for Dashboard -->
+  <style>
+   .app-header { background: var(--primary); color:#fff; }
+    .app-header .navbar-brand { color:#fff; font-weight:600; }
+    .app-header .navbar-brand:hover { color:#fff; opacity:.9; }
+    .app-header .btn-toggle { color:#fff; }
+    .app-header .form-control::placeholder { color:#e9ecef; }
+    .header-icon-btn { color:#fff; position:relative; }
+    .header-icon-btn:hover { opacity:.85; }
+    .notif-dot { position:absolute; top:0; right:0; width:8px; height:8px; background: var(--secondary); border-radius:50%; }
+  </style>
+  <header class="app-header">
+   <nav class="navbar navbar-expand-lg navbar-dark px-3">
+    <button aria-controls="appSidebar" aria-label="Toggle Sidebar" class="btn btn-link text-white d-lg-none me-2 btn-toggle" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand" href="./user_dashboard.html">
+     <i class="fas fa-leaf me-2">
+     </i>
+     Herb Traceability
+    </a>
+    <form class="d-none d-md-flex ms-3 flex-grow-1" id="headerSearchForm" role="search">
+     <div class="input-group">
+      <span class="input-group-text bg-transparent text-white border-0">
+       <i class="fas fa-search">
+       </i>
+      </span>
+      <input aria-label="Search Batch ID" class="form-control bg-transparent border-0 text-white" id="headerSearchInput" placeholder="Search Batch ID" type="search"/>
+     </div>
+    </form>
+    <div class="ms-auto d-flex align-items-center gap-3">
+     <button class="btn header-icon-btn" id="btnNotifications" title="Notifications">
+      <i class="fas fa-bell">
+      </i>
+      <span class="notif-dot">
+      </span>
+     </button>
+     <button class="btn header-icon-btn" title="Messages">
+      <i class="fas fa-envelope">
+      </i>
+     </button>
+     <!-- Role-specific quick actions (toggle visibility based on role) -->
+     <div class="dropdown">
+      <button class="btn btn-outline-light dropdown-toggle" data-bs-toggle="dropdown">
+       <i class="fas fa-bolt me-1">
+       </i>
+       Quick Actions
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" data-role="Herbal Farmer" href="./batch_registration.html">
+         <i class="fas fa-seedling me-2">
+         </i>
+         Register New Batch
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="Herb Processor" href="./add_processing.html">
+         <i class="fas fa-tools me-2">
+         </i>
+         Add Processing
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="Exporter" href="./add_logistics.html">
+         <i class="fas fa-shipping-fast me-2">
+         </i>
+         Add Logistics
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="Regulator" href="#alertsPanel">
+         <i class="fas fa-bell me-2">
+         </i>
+         View Alerts
+        </a>
+       </li>
+      </ul>
+     </div>
+     <!-- User Profile -->
+     <div class="dropdown">
+      <button class="btn btn-outline-light dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+       <i class="far fa-user-circle">
+       </i>
+       <span id="headerUserName">
+        User
+       </span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <h6 class="dropdown-header">
+         Signed in as
+         <span id="headerUserRole">
+          Role
+         </span>
+        </h6>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#profile">
+         <i class="fas fa-user me-2">
+         </i>
+         Profile
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#settings">
+         <i class="fas fa-cog me-2">
+         </i>
+         Settings
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item text-danger" href="./login_page.html" id="logoutLink">
+         <i class="fas fa-sign-out-alt me-2">
+         </i>
+         Logout
+        </a>
+       </li>
+      </ul>
+     </div>
+    </div>
+   </nav>
+  </header>
+  <!-- Common Authenticated Sidebar (All Roles) for Dashboard -->
+  <style>
+   :root { --primary:#0000FF; --secondary:#FFFF00; }
+    .app-sidebar { width: 280px; background:#ffffff; border-right:1px solid #e9ecef; position:fixed; top:0; bottom:0; left:0; z-index:1030; transform:translateX(-100%); transition:transform .3s ease; }
+    .app-sidebar.show { transform:translateX(0); }
+    .app-sidebar .sidebar-brand { background: var(--primary); color:#fff; padding:1rem; display:flex; align-items:center; gap:.5rem; }
+    .app-sidebar .profile { padding:1rem; border-bottom:1px solid #f1f3f5; }
+    .app-sidebar .avatar { width:40px; height:40px; border-radius:50%; background:#e9ecef; display:inline-flex; align-items:center; justify-content:center; color:#6c757d; }
+    .app-sidebar .nav-group-title { font-size:.75rem; text-transform:uppercase; color:#6c757d; margin-top:1rem; padding:0 1rem; }
+    .app-sidebar .nav-link { color:#0d6efd; border-radius:.375rem; }
+    .app-sidebar .nav-link:hover { background: rgba(255,255,0,.25); color:#000; }
+    .app-sidebar .nav-link.active { background: var(--primary); color:#fff; }
+    .app-sidebar .submenu .nav-link { padding-left:2.25rem; }
+    @media (min-width:992px){ .app-sidebar { transform:translateX(0); } }
+  </style>
+  <aside class="app-sidebar d-lg-block" id="appSidebar">
+   <div class="sidebar-brand">
+    <i class="fas fa-leaf">
+    </i>
+    <span>
+     Herb Traceability
+    </span>
+   </div>
+   <div class="profile d-flex align-items-center gap-2">
+    <div class="avatar">
+     <i class="far fa-user">
+     </i>
+    </div>
+    <div>
+     <div class="fw-semibold" id="sidebarUserName">
+      {{userName}}
+     </div>
+     <div class="text-muted small" id="sidebarUserRole">
+      {{userRole}}
+     </div>
+    </div>
+   </div>
+   <nav class="nav flex-column p-3">
+    <div class="nav-group">
+     <div class="nav-group-title">
+      Main
+     </div>
+     <a class="nav-link active" href="./user_dashboard.html">
+      <i class="fas fa-home me-2">
+      </i>
+      Dashboard
+     </a>
+     <a aria-expanded="true" class="nav-link" data-bs-target="#batchesMenu" data-bs-toggle="collapse" href="#">
+      <i class="fas fa-clipboard-list me-2">
+      </i>
+      Batches
+      <i class="fas fa-chevron-down float-end small mt-1">
+      </i>
+     </a>
+     <div class="collapse show submenu" id="batchesMenu">
+      <a class="nav-link" data-bs-toggle="modal" href="#searchBatch">
+       <i class="fas fa-search me-2">
+       </i>
+       Search by ID
+      </a>
+      <a class="nav-link" href="./batch_details.html">
+       <i class="fas fa-qrcode me-2">
+       </i>
+       Scan QR (open camera)
+      </a>
+     </div>
+    </div>
+    <div class="nav-group" data-role="Herbal Farmer">
+     <div class="nav-group-title">
+      Farmer
+     </div>
+     <a class="nav-link" href="./batch_registration.html">
+      <i class="fas fa-seedling me-2">
+      </i>
+      Register New Batch
+     </a>
+    </div>
+    <div class="nav-group" data-role="Herb Processor">
+     <div class="nav-group-title">
+      Processor
+     </div>
+     <a class="nav-link" href="./batch_details.html">
+      <i class="fas fa-qrcode me-2">
+      </i>
+      Scan &amp; Verify
+     </a>
+     <a class="nav-link" href="./add_processing.html">
+      <i class="fas fa-tools me-2">
+      </i>
+      Add Processing
+     </a>
+    </div>
+    <div class="nav-group" data-role="Exporter">
+     <div class="nav-group-title">
+      Exporter
+     </div>
+     <a class="nav-link" href="./add_logistics.html">
+      <i class="fas fa-shipping-fast me-2">
+      </i>
+      Add Logistics
+     </a>
+     <a class="nav-link" href="./shipment_monitoring.html">
+      <i class="fas fa-thermometer-half me-2">
+      </i>
+      Shipment Monitoring
+     </a>
+    </div>
+    <div class="nav-group" data-role="Regulator">
+     <div class="nav-group-title">
+      Regulator
+     </div>
+     <a class="nav-link" href="#alertsPanel">
+      <i class="fas fa-bell me-2">
+      </i>
+      Compliance Alerts
+     </a>
+    </div>
+    <div class="nav-group">
+     <div class="nav-group-title">
+      Support
+     </div>
+     <a class="nav-link" href="#help">
+      <i class="fas fa-question-circle me-2">
+      </i>
+      Help
+     </a>
+     <a class="nav-link" href="#contact">
+      <i class="fas fa-envelope me-2">
+      </i>
+      Contact
+     </a>
+    </div>
+   </nav>
+  </aside>
+  <!-- Optional Search Modal -->
+  <div aria-hidden="true" class="modal fade" id="searchBatch" tabindex="-1">
+   <div class="modal-dialog">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h5 class="modal-title">
+       <i class="fas fa-search me-2">
+       </i>
+       Find Batch
+      </h5>
+      <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <div class="input-group">
+       <span class="input-group-text bg-white">
+        <i class="fas fa-hashtag">
+        </i>
+       </span>
+       <input class="form-control" id="modalSearchInput" placeholder="Enter Batch ID" type="text"/>
+       <button class="btn btn-primary" id="modalSearchBtn" type="button">
+        Search
+       </button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Main content area -->
+  <main class="main-content">
+   <div class="container-fluid py-3 py-lg-4">
+    <!-- Page Header -->
+    <div class="page-header">
+     <div class="d-flex align-items-center gap-3">
+      <img alt="User avatar" class="avatar" height="40" id="userAvatar" onerror="this.onerror=null;this.src='https://picsum.photos/seed/user/80/80'" src="" width="40"/>
+      <div>
+       <div class="page-title mb-0">
+        Dashboard
+       </div>
+       <small class="text-muted">
+        Welcome back,
+        <span id="welcomeUserName">
+         User
+        </span>
+        !
+       </small>
+      </div>
+     </div>
+     <div class="d-flex align-items-center gap-2">
+      <!-- Demo-only: Role switcher to preview dashboard states without logging out -->
+      <div class="d-none d-md-inline-flex align-items-center gap-2">
+       <label class="form-label mb-0 small text-muted" for="roleSwitcher">
+        Switch Role (demo)
+       </label>
+       <select class="form-select form-select-sm" id="roleSwitcher" style="min-width:200px">
+        <option>
+         Herbal Farmer
+        </option>
+        <option>
+         Herb Processor
+        </option>
+        <option>
+         Exporter
+        </option>
+        <option>
+         Regulator
+        </option>
+       </select>
+      </div>
+      <button class="btn btn-light" id="refreshDataBtn">
+       <i class="fas fa-rotate me-1">
+       </i>
+       Refresh
+      </button>
+     </div>
+    </div>
+    <!-- Quick Actions Panel (role-aware) -->
+    <div class="card mb-4">
+     <div class="card-header">
+      <div class="widget-title">
+       Quick Actions
+      </div>
+      <div class="text-muted small">
+       Primary actions based on your role
+      </div>
+     </div>
+     <div class="card-body">
+      <div class="row g-3 align-items-center">
+       <!-- Farmer: Register New Batch -->
+       <div class="col-12 d-flex align-items-center gap-2" data-role="Herbal Farmer">
+        <button class="btn btn-success" id="btnRegisterBatch">
+         <i class="fas fa-seedling me-2">
+         </i>
+         Register New Batch
+        </button>
+        <span class="text-muted small">
+         Start a new cultivation record
+        </span>
+       </div>
+       <!-- Processor: Scan Batch QR -->
+       <div class="col-12 d-flex align-items-center gap-2" data-role="Herb Processor">
+        <button class="btn btn-info" id="btnScanQR">
+         <i class="fas fa-qrcode me-2">
+         </i>
+         Scan Incoming Batch
+        </button>
+        <span class="text-muted small">
+         Use device camera to scan QR
+        </span>
+       </div>
+       <!-- Regulator / Exporter: Search bar -->
+       <div class="col-12" data-role="Regulator|Exporter">
+        <form autocomplete="off" class="search-form" id="quickSearchForm">
+         <div class="input-group">
+          <span class="input-group-text">
+           <i class="fas fa-hashtag">
+           </i>
+          </span>
+          <input class="form-control" id="quickSearchInput" placeholder="Enter Batch ID (e.g., HB-2026-0042)" type="text">
+           <button class="btn btn-primary" type="submit">
+            <i class="fas fa-search me-1">
+            </i>
+            Search
+           </button>
+          </input>
+         </div>
+        </form>
+        <small class="text-muted">
+         Tip: Use exact Batch ID for faster lookup
+        </small>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Key Metrics -->
+    <div class="row g-3 mb-4">
+     <div class="col-12 col-md-6 col-xl-3">
+      <div class="metric-card">
+       <div class="metric-title">
+        Active Batches
+       </div>
+       <div class="metric-value" id="metricActive">
+        —
+       </div>
+       <div class="text-muted small">
+        Currently tracked
+       </div>
+      </div>
+     </div>
+     <div class="col-12 col-md-6 col-xl-3">
+      <div class="metric-card">
+       <div class="metric-title">
+        In Processing
+       </div>
+       <div class="metric-value" id="metricProcessing">
+        —
+       </div>
+       <div class="text-muted small">
+        Work-in-progress
+       </div>
+      </div>
+     </div>
+     <div class="col-12 col-md-6 col-xl-3">
+      <div class="metric-card">
+       <div class="metric-title">
+        In Transit
+       </div>
+       <div class="metric-value" id="metricTransit">
+        —
+       </div>
+       <div class="text-muted small">
+        Logistics movement
+       </div>
+      </div>
+     </div>
+     <div class="col-12 col-md-6 col-xl-3" data-role="Regulator">
+      <div class="metric-card">
+       <div class="metric-title">
+        Open Alerts
+       </div>
+       <div class="metric-value text-error" id="metricAlerts">
+        —
+       </div>
+       <div class="text-muted small">
+        Compliance attention
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Chart & Activity -->
+    <div class="row g-3 mb-4">
+     <div class="col-12 col-xl-7">
+      <div class="card h-100">
+       <div class="card-header">
+        <div class="widget-title">
+         Batch Throughput (Last 30 Days)
+        </div>
+        <div class="text-muted small">
+         Daily created/processed
+        </div>
+       </div>
+       <div class="card-body">
+        <canvas height="140" id="throughputChart">
+        </canvas>
+       </div>
+      </div>
+     </div>
+     <div class="col-12 col-xl-5">
+      <div class="card h-100">
+       <div class="card-header">
+        <div class="widget-title">
+         Recent Activity
+        </div>
+        <div class="text-muted small">
+         Latest events
+        </div>
+       </div>
+       <div class="card-body">
+        <ul class="list-group list-group-flush" id="recentActivityList">
+         <li class="list-group-item skeleton">
+         </li>
+         <li class="list-group-item skeleton">
+         </li>
+         <li class="list-group-item skeleton">
+         </li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Batch List (DataTable) -->
+    <div class="card mb-4">
+     <div class="card-header d-flex justify-content-between align-items-center">
+      <div>
+       <div class="widget-title">
+        Batches
+       </div>
+       <small class="text-muted">
+        Filter, sort, and paginate
+       </small>
+      </div>
+      <div aria-label="View switcher" class="view-switcher" role="group">
+       <span class="option active">
+        <i class="fas fa-table me-1">
+        </i>
+        Table
+       </span>
+      </div>
+     </div>
+     <div class="card-body">
+      <!-- Filter Tabs (role-aware options) -->
+      <ul class="nav nav-tabs mb-3" id="batchFilterTabs" role="tablist">
+       <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-status="active" role="tab" type="button">
+         Active
+        </button>
+       </li>
+       <li class="nav-item" role="presentation">
+        <button class="nav-link" data-status="processing" role="tab" type="button">
+         In-Processing
+        </button>
+       </li>
+       <li class="nav-item" data-role="Exporter|Regulator" role="presentation">
+        <button class="nav-link" data-status="transit" role="tab" type="button">
+         In Transit
+        </button>
+       </li>
+       <li class="nav-item" data-role="Regulator" role="presentation">
+        <button class="nav-link" data-status="flagged" role="tab" type="button">
+         Flagged
+        </button>
+       </li>
+      </ul>
+      <div class="table-responsive">
+       <table class="table table-theme align-middle" id="batchesTable">
+        <thead>
+         <tr>
+          <th data-sort="batchId" role="button">
+           Batch ID
+           <i class="fas fa-sort ms-1">
+           </i>
+          </th>
+          <th data-sort="herb" role="button">
+           Herb
+           <i class="fas fa-sort ms-1">
+           </i>
+          </th>
+          <th>
+           Status
+          </th>
+          <th data-sort="date" role="button">
+           Last Update
+           <i class="fas fa-sort ms-1">
+           </i>
+          </th>
+          <th>
+           Actions
+          </th>
+         </tr>
+        </thead>
+        <tbody id="batchesTbody">
+         <tr>
+          <td colspan="5">
+           <div class="skeleton" style="height:28px">
+           </div>
+          </td>
+         </tr>
+         <tr>
+          <td colspan="5">
+           <div class="skeleton" style="height:28px">
+           </div>
+          </td>
+         </tr>
+         <tr>
+          <td colspan="5">
+           <div class="skeleton" style="height:28px">
+           </div>
+          </td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+      <div class="d-flex align-items-center justify-content-between mt-3">
+       <div class="text-muted small" id="paginationInfo">
+        Showing — of —
+       </div>
+       <nav>
+        <ul class="pagination pagination-sm mb-0" id="pagination">
+        </ul>
+       </nav>
+      </div>
+     </div>
+    </div>
+    <!-- Alerts Panel (Regulator only) -->
+    <div class="card mb-4 d-none" data-role="Regulator" id="alertsPanel">
+     <div class="card-header d-flex justify-content-between align-items-center">
+      <div>
+       <div class="widget-title">
+        <i class="fas fa-bell me-2">
+        </i>
+        Compliance Alerts
+       </div>
+       <small class="text-muted">
+        Real-time contract triggers
+       </small>
+      </div>
+      <span class="badge bg-danger" id="alertsCount">
+       0
+      </span>
+     </div>
+     <div class="card-body p-0">
+      <div class="list-group list-group-flush" id="alertsList">
+       <div class="list-group-item skeleton">
+       </div>
+       <div class="list-group-item skeleton">
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Common Authenticated Footer (All Roles) for Dashboard -->
+  <style>
+   .app-footer { background:#f8f9fa; border-top:3px solid var(--primary); color:#6c757d; }
+    .app-footer a { color:#0d6efd; text-decoration:none; }
+    .app-footer a:hover { text-decoration:underline; }
+    .shortcut-btn { border-color: var(--primary); color: var(--primary); }
+    .shortcut-btn:hover { background: var(--secondary); border-color: var(--secondary); color:#000; }
+  </style>
+  <footer class="app-footer py-3 px-3">
+   <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center gap-2">
+     <i class="fas fa-leaf text-primary">
+     </i>
+     <span class="fw-semibold">
+      Herb Traceability
+     </span>
+     <span class="text-muted">
+      © 2026
+     </span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <a href="#terms">
+      Terms
+     </a>
+     <a href="#privacy">
+      Privacy
+     </a>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <a class="btn btn-sm btn-outline-primary shortcut-btn" href="#help">
+      <i class="fas fa-question-circle me-1">
+      </i>
+      Help
+     </a>
+     <a class="btn btn-sm btn-outline-primary shortcut-btn" href="#support">
+      <i class="fas fa-life-ring me-1">
+      </i>
+      Support
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Toast container for system feedback -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+   <div aria-atomic="true" aria-live="assertive" class="toast" id="liveToast" role="alert">
+    <div class="toast-header">
+     <i class="fas fa-circle-info me-2 text-primary">
+     </i>
+     <strong class="me-auto">
+      System
+     </strong>
+     <small class="text-muted">
+      Just now
+     </small>
+     <button aria-label="Close" class="btn-close" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+    <div class="toast-body" id="toastBody">
+     Action completed.
+    </div>
+   </div>
+  </div>
+  <!-- JS Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <script defer="" src="https://unpkg.com/html5-qrcode">
+  </script>
+  <script>
+   // Simple utility toast
+function showToast(message) {
+    const toastEl = document.getElementById('liveToast');
+    document.getElementById('toastBody').textContent = message;
+    const toast = new bootstrap.Toast(toastEl);
+    toast.show();
+}
+
+// Sidebar toggle for mobile
+document.addEventListener('click', (e) => {
+    const toggleBtn = e.target.closest('.btn-toggle');
+    const sidebar = document.getElementById('appSidebar');
+    if (toggleBtn) {
+        sidebar.classList.toggle('show');
+    } else if (sidebar.classList.contains('show')) {
+        const inside = e.target.closest('#appSidebar');
+        if (!inside) sidebar.classList.remove('show');
+    }
+});
+
+// Mock auth/session: get user data from localStorage (set by login page in real flow)
+function getCurrentUser() {
+    // Defaults for demo
+    const name = localStorage.getItem('ht_user_name') || 'Alex Johnson';
+    const role = localStorage.getItem('ht_user_role') || 'Herbal Farmer';
+    return {
+        name,
+        role
+    };
+}
+
+function setCurrentUserRole(role) {
+    localStorage.setItem('ht_user_role', role);
+}
+
+// Apply role-based visibility
+function applyRoleVisibility(role) {
+    // Update header and sidebar labels
+    document.getElementById('headerUserRole').textContent = role;
+    document.getElementById('sidebarUserRole').textContent = role;
+
+    // Elements with data-role = exact match or pipe-separated list (e.g., Regulator|Exporter)
+    document.querySelectorAll('[data-role]').forEach(el => {
+        const spec = el.getAttribute('data-role');
+        const roles = spec.split('|').map(s => s.trim());
+        const visible = roles.includes(role);
+        // In nav-group sections, we hide entire block; elsewhere toggle with d-none
+        if (el.classList.contains('nav-group') || el.id === 'alertsPanel') {
+            el.classList.toggle('d-none', !visible);
+        } else {
+            el.classList.toggle('d-none', !visible);
+        }
+    });
+
+    // QuickActions panel: ensure only relevant items show (handled by data-role above)
+    // Alerts metric only for Regulator already marked data-role="Regulator"
+
+    // Filter tabs: for some roles hide Transit/Flagged; already annotated with data-role
+    document.querySelectorAll('#batchFilterTabs [data-role]')
+        .forEach(li => {
+            const spec = li.getAttribute('data-role');
+            const roles = spec.split('|').map(s => s.trim());
+            li.classList.toggle('d-none', !roles.includes(role));
+        });
+}
+
+// Mock datasets
+const mockHerbs = ['Ashwagandha', 'Tulsi', 'Turmeric', 'Ginger', 'Brahmi', 'Neem'];
+
+function randomItem(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function createMockBatches() {
+    // generate 36 rows
+    const statuses = ['active', 'processing', 'transit', 'flagged'];
+    const rows = [];
+    for (let i = 1; i <= 36; i++) {
+        const st = randomItem(statuses);
+        const id = `HB-2026-${String(1000+i)}`;
+        const herb = randomItem(mockHerbs);
+        const daysAgo = Math.floor(Math.random() * 28);
+        const d = new Date();
+        d.setDate(d.getDate() - daysAgo);
+        rows.push({
+            batchId: id,
+            herb,
+            status: st,
+            date: d
+        });
+    }
+    return rows;
+}
+
+const db = {
+    batches: createMockBatches(),
+    alerts: [{
+        alertId: 'AL-9812',
+        alertType: 'Temperature Excursion',
+        batchId: 'HB-2026-1012',
+        timestamp: new Date(Date.now() - 3600 * 1000 * 2)
+    }, {
+        alertId: 'AL-9825',
+        alertType: 'Documentation Missing',
+        batchId: 'HB-2026-1026',
+        timestamp: new Date(Date.now() - 3600 * 1000 * 14)
+    }, {
+        alertId: 'AL-9831',
+        alertType: 'Origin Mismatch',
+        batchId: 'HB-2026-1033',
+        timestamp: new Date(Date.now() - 3600 * 1000 * 28)
+    }]
+};
+
+// State
+let state = {
+    role: 'Herbal Farmer',
+    currentPage: 1,
+    pageSize: 6,
+    sort: {
+        column: 'date',
+        dir: 'desc'
+    },
+    activeStatus: 'active'
+};
+
+function formatDate(d) {
+    const dt = new Date(d);
+    return dt.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit'
+    }) + ' ' + dt.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
+
+function statusBadge(st) {
+    const map = {
+        active: ['success', 'Active'],
+        processing: ['info', 'In-Processing'],
+        transit: ['warning', 'In Transit'],
+        flagged: ['danger', 'Flagged']
+    };
+    const [variant, label] = map[st] || ['secondary', st];
+    return `<span class="badge rounded-pill bg-${variant}">${label}</span>`;
+}
+
+function renderBatches() {
+    const role = state.role;
+    // role-based filtering logic (example: farmer focuses on active/processing, exporter focuses on transit)
+    let rows = db.batches.filter(r => {
+        if (state.activeStatus === 'active') return r.status === 'active';
+        if (state.activeStatus === 'processing') return r.status === 'processing';
+        if (state.activeStatus === 'transit') return r.status === 'transit';
+        if (state.activeStatus === 'flagged') return r.status === 'flagged';
+        return true;
+    });
+
+    // sort
+    rows.sort((a, b) => {
+        const col = state.sort.column;
+        let av = a[col],
+            bv = b[col];
+        if (col === 'date') {
+            av = new Date(av).getTime();
+            bv = new Date(bv).getTime();
+        }
+        if (av < bv) return state.sort.dir === 'asc' ? -1 : 1;
+        if (av > bv) return state.sort.dir === 'asc' ? 1 : -1;
+        return 0;
+    });
+
+    const total = rows.length;
+    const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+    if (state.currentPage > totalPages) state.currentPage = totalPages;
+    const start = (state.currentPage - 1) * state.pageSize;
+    const pageRows = rows.slice(start, start + state.pageSize);
+
+    const tbody = document.getElementById('batchesTbody');
+    tbody.innerHTML = pageRows.map(r => `
+        <tr>
+          <td class="fw-semibold">${r.batchId}</td>
+          <td>${r.herb}</td>
+          <td>${statusBadge(r.status)}</td>
+          <td>${formatDate(r.date)}</td>
+          <td>
+            <div class="btn-group btn-group-sm">
+              <a class="btn btn-light" href="./batch_details.html?batch=${encodeURIComponent(r.batchId)}"><i class="fas fa-eye me-1"></i>View</a>
+              <button class="btn btn-outline-primary" data-batch="${r.batchId}" onclick="copyBatchId('${r.batchId}')"><i class="fas fa-copy"></i></button>
+            </div>
+          </td>
+        </tr>`).join('');
+
+    // pagination info
+    const info = document.getElementById('paginationInfo');
+    const end = Math.min(start + state.pageSize, total);
+    info.textContent = total ? `Showing ${start+1}–${end} of ${total}` : 'No records to show';
+
+    // pagination controls
+    const ul = document.getElementById('pagination');
+    ul.innerHTML = '';
+    const addPageItem = (label, page, disabled = false, active = false) => {
+        const li = document.createElement('li');
+        li.className = `page-item ${disabled?'disabled':''} ${active?'active':''}`;
+        li.innerHTML = `<a class="page-link" href="#">${label}</a>`;
+        li.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (!disabled && state.currentPage !== page) {
+                state.currentPage = page;
+                renderBatches();
+            }
+        });
+        ul.appendChild(li);
+    };
+    addPageItem('«', 1, state.currentPage === 1);
+    for (let p = 1; p <= totalPages; p++) addPageItem(p, p, false, p === state.currentPage);
+    addPageItem('»', totalPages, state.currentPage === totalPages);
+
+    // metrics
+    document.getElementById('metricActive').textContent = db.batches.filter(b => b.status === 'active').length;
+    document.getElementById('metricProcessing').textContent = db.batches.filter(b => b.status === 'processing').length;
+    document.getElementById('metricTransit').textContent = db.batches.filter(b => b.status === 'transit').length;
+}
+
+function copyBatchId(id) {
+    navigator.clipboard.writeText(id).then(() => showToast(`Copied ${id} to clipboard`));
+}
+
+function initFilterTabs() {
+    document.querySelectorAll('#batchFilterTabs .nav-link').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#batchFilterTabs .nav-link').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.activeStatus = btn.dataset.status;
+            state.currentPage = 1;
+            renderBatches();
+        });
+    });
+}
+
+function initSorting() {
+    document.querySelectorAll('#batchesTable thead [data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+            const col = th.getAttribute('data-sort');
+            if (state.sort.column === col) {
+                state.sort.dir = state.sort.dir === 'asc' ? 'desc' : 'asc';
+            } else {
+                state.sort.column = col;
+                state.sort.dir = 'asc';
+            }
+            renderBatches();
+        });
+    });
+}
+
+function renderRecentActivity() {
+    const ul = document.getElementById('recentActivityList');
+    const items = db.batches.slice(0, 6).map(b => ({
+        text: `${b.herb} batch ${b.batchId} ${b.status==='processing'?'entered processing':b.status==='active'?'created':b.status==='transit'?'dispatched':'flagged'}.`,
+        date: b.date
+    })).sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+    ul.innerHTML = items.map(i => `<li class="list-group-item d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-circle-notch me-2 text-muted"></i>${i.text}</span>
+        <small class="text-muted">${formatDate(i.date)}</small>
+      </li>`).join('');
+}
+
+function renderAlerts(role) {
+    const panel = document.getElementById('alertsPanel');
+    const countEl = document.getElementById('alertsCount');
+    if (role !== 'Regulator') {
+        panel.classList.add('d-none');
+        return;
+    }
+    panel.classList.remove('d-none');
+    countEl.textContent = db.alerts.length;
+    const list = document.getElementById('alertsList');
+    list.innerHTML = db.alerts.map(a => `
+        <a href="./batch_details.html?batch=${encodeURIComponent(a.batchId)}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fw-semibold"><i class="fas fa-triangle-exclamation text-danger me-2"></i>${a.alertType}</div>
+            <small class="text-muted">Batch <span class="text-monospace">${a.batchId}</span> • ${formatDate(a.timestamp)}</small>
+          </div>
+          <i class="fas fa-angle-right text-muted"></i>
+        </a>`).join('');
+    document.getElementById('metricAlerts').textContent = db.alerts.length;
+}
+
+// Chart.js: throughput line chart
+let throughputChart;
+
+function initChart() {
+    const ctx = document.getElementById('throughputChart');
+    const labels = Array.from({
+        length: 30
+    }, (_, i) => {
+        const d = new Date();
+        d.setDate(d.getDate() - (29 - i));
+        return d.toLocaleDateString(undefined, {
+            month: 'short',
+            day: '2-digit'
+        });
+    });
+    const dataCreated = labels.map(() => Math.floor(Math.random() * 6) + 2);
+    const dataProcessed = labels.map(() => Math.floor(Math.random() * 5) + 1);
+    throughputChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Created',
+                data: dataCreated,
+                borderColor: 'rgba(0,0,255,0.9)',
+                backgroundColor: 'rgba(0,0,255,0.15)',
+                tension: 0.3,
+                fill: true
+            }, {
+                label: 'Processed',
+                data: dataProcessed,
+                borderColor: 'rgba(0,153,210,0.9)',
+                backgroundColor: 'rgba(0,153,210,0.15)',
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'index',
+                intersect: false
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                tooltip: {
+                    enabled: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Quick Actions
+function initQuickActions(role) {
+    document.getElementById('btnRegisterBatch').addEventListener('click', () => {
+        window.location.href = './batch_registration.html';
+    });
+
+    // Scanner using html5-qrcode (if available), else fallback to prompt
+    const scanBtn = document.getElementById('btnScanQR');
+    scanBtn.addEventListener('click', async () => {
+        if (window.Html5Qrcode) {
+            const tmpId = 'qr-reader';
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = `<div id="${tmpId}" style="width:100%"></div>`;
+            Swal.fire({
+                title: 'Scan QR Code',
+                html: wrapper,
+                showConfirmButton: false,
+                showCloseButton: true,
+                willOpen: () => {
+                    const html5QrCode = new Html5Qrcode(tmpId);
+                    html5QrCode.start({
+                        facingMode: 'environment'
+                    }, {
+                        fps: 10,
+                        qrbox: 250
+                    }, (decodedText) => {
+                        html5QrCode.stop().then(() => {
+                            Swal.close();
+                            showToast('Scanned: ' + decodedText);
+                            setTimeout(() => window.location.href = `./batch_details.html?batch=${encodeURIComponent(decodedText)}`, 350);
+                        });
+                    }).catch(err => {
+                        console.error(err);
+                    });
+                },
+                willClose: () => {
+                    try {
+                        Html5Qrcode.getCameras().then(() => {});
+                    } catch (e) {}
+                }
+            });
+        } else {
+            const {
+                value: batch
+            } = await Swal.fire({
+                title: 'Enter Batch ID',
+                input: 'text',
+                inputLabel: 'Fallback when camera is unavailable',
+                inputPlaceholder: 'HB-2026-1042',
+                showCancelButton: true
+            });
+            if (batch) window.location.href = `./batch_details.html?batch=${encodeURIComponent(batch)}`;
+        }
+    });
+
+    // Quick search (Exporter/Regulator)
+    const qsForm = document.getElementById('quickSearchForm');
+    if (qsForm) {
+        qsForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('quickSearchInput').value.trim();
+            if (!/^HB-\d{4}-\d{4}$/.test(id)) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Invalid ID',
+                    text: 'Please enter a valid Batch ID like HB-2026-1042.'
+                });
+                return;
+            }
+            window.location.href = `./batch_details.html?batch=${encodeURIComponent(id)}`;
+        });
+    }
+
+    // Header search
+    document.getElementById('headerSearchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('headerSearchInput').value.trim();
+        if (id) window.location.href = `./batch_details.html?batch=${encodeURIComponent(id)}`;
+    });
+
+    // Modal search
+    document.getElementById('modalSearchBtn').addEventListener('click', () => {
+        const id = document.getElementById('modalSearchInput').value.trim();
+        if (id) window.location.href = `./batch_details.html?batch=${encodeURIComponent(id)}`;
+    });
+
+    // Notifications demo
+    document.getElementById('btnNotifications').addEventListener('click', () => {
+        Swal.fire({
+            title: 'Notifications',
+            html: '<ul class="text-start mb-0"><li>No new messages.</li><li>3 shipments updated.</li><li>1 policy change posted.</li></ul>',
+            icon: 'info'
+        });
+    });
+}
+
+function initLogout() {
+    document.getElementById('logoutLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        Swal.fire({
+            title: 'Logout?',
+            text: 'Your session will be cleared.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Logout'
+        }).then(res => {
+            if (res.isConfirmed) {
+                // Clear session
+                localStorage.removeItem('ht_user_name');
+                localStorage.removeItem('ht_user_role');
+                window.location.href = './login_page.html';
+            }
+        });
+    });
+}
+
+function initRoleSwitcher() {
+    const select = document.getElementById('roleSwitcher');
+    select.addEventListener('change', () => {
+        const r = select.value;
+        setCurrentUserRole(r);
+        state.role = r;
+        applyRoleVisibility(r);
+        renderAlerts(r);
+        state.currentPage = 1;
+        renderBatches();
+        showToast('Switched role to ' + r);
+    });
+}
+
+function initHeaderSearchShortcut() {
+    // Allow Enter to submit search
+    const input = document.getElementById('headerSearchInput');
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            document.getElementById('headerSearchForm').dispatchEvent(new Event('submit'));
+        }
+    });
+}
+
+function initPage() {
+    const user = getCurrentUser();
+    state.role = user.role;
+
+    // Fill names
+    document.getElementById('headerUserName').textContent = user.name;
+    document.getElementById('sidebarUserName').textContent = user.name;
+    document.getElementById('welcomeUserName').textContent = user.name;
+
+    // Role switcher default
+    const roleSwitcher = document.getElementById('roleSwitcher');
+    Array.from(roleSwitcher.options).forEach(opt => {
+        if (opt.value === user.role) opt.selected = true;
+    });
+
+    applyRoleVisibility(user.role);
+    initQuickActions(user.role);
+    initFilterTabs();
+    initSorting();
+    renderBatches();
+    renderRecentActivity();
+    renderAlerts(user.role);
+    initChart();
+    initLogout();
+    initRoleSwitcher();
+    initHeaderSearchShortcut();
+
+    document.getElementById('refreshDataBtn').addEventListener('click', () => {
+        // Simulate refresh
+        db.batches = createMockBatches();
+        renderBatches();
+        renderRecentActivity();
+        if (state.role === 'Regulator') renderAlerts(state.role);
+        showToast('Data refreshed');
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initPage);
+  </script>
+ </body>
+</html>

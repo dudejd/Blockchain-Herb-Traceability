@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Regulator Dashboard - BHT
+  </title>
+  <!-- Poppins Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2Pkf6r1sPUSeR3zzFHeLQWqMiFhcn9npkZc6hC1zYXOQ1bZqH0PpN9i7UQ==" referrerpolicy="no-referrer" rel="stylesheet">
+   <!-- Global Theme CSS -->
+   <link href="style.css" rel="stylesheet">
+    <!-- Page-specific CSS -->
+    <link href="regulator_dashboard.css" rel="stylesheet"/>
+   </link>
+  </link>
+ </head>
+ <body>
+  <!-- Header (Common Component) -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" id="regHeader">
+   <div class="container-fluid">
+    <button aria-controls="offcanvasReg" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#offcanvasReg" data-bs-toggle="offcanvas" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand fw-bold" href="./regulator_dashboard.html">
+     BHT
+    </a>
+    <form class="d-none d-md-flex ms-3 flex-grow-1" id="topSearchForm" role="search">
+     <div class="input-group">
+      <span class="input-group-text bg-white">
+       <i class="fas fa-search">
+       </i>
+      </span>
+      <input aria-label="Search" class="form-control" id="topSearchInput" placeholder="Search Batch ID for Audit..." type="search"/>
+     </div>
+    </form>
+    <ul class="navbar-nav ms-auto align-items-center">
+     <li class="nav-item me-2">
+      <a class="btn btn-warning text-dark" href="./certification_update.html">
+       <i class="fas fa-certificate me-1">
+       </i>
+       Certify
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative" href="./regulator_dashboard.html#alerts">
+       <i class="fas fa-bell">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+        5
+       </span>
+      </a>
+     </li>
+     <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#">
+       <img alt="User" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/regheader/32/32';" src="https://via.placeholder.com/32"/>
+       <span>
+        Regulator
+       </span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="#">
+         Settings
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item text-danger" href="./login_page.html" id="logoutBtn">
+         Logout
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <!-- Offcanvas Sidebar for Mobile -->
+  <div aria-labelledby="offcanvasRegLabel" class="offcanvas offcanvas-start" id="offcanvasReg" tabindex="-1">
+   <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasRegLabel">
+     <i class="fas fa-gavel me-2">
+     </i>
+     BHT
+    </h5>
+    <button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body">
+    <div class="d-flex align-items-center mb-3">
+     <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/regoffcanvas/40/40';" src="https://via.placeholder.com/40"/>
+     <div>
+      <div class="fw-semibold">
+       Regulator Name
+      </div>
+      <small class="text-muted">
+       Regulatory Agent
+      </small>
+     </div>
+    </div>
+    <hr/>
+    <ul class="nav nav-pills flex-column mb-auto">
+     <li class="nav-item">
+      <a class="nav-link active" href="./regulator_dashboard.html">
+       <i class="fas fa-gavel me-2">
+       </i>
+       Dashboard
+      </a>
+     </li>
+     <li>
+      <a class="nav-link" href="./batch_details.html">
+       <i class="fas fa-search me-2">
+       </i>
+       Search &amp; Audit
+      </a>
+     </li>
+     <li>
+      <a aria-controls="certGroupOffcanvas" aria-expanded="false" class="nav-link" data-bs-toggle="collapse" href="#certGroupOffcanvas" role="button">
+       <i class="fas fa-certificate me-2">
+       </i>
+       Certifications
+      </a>
+      <div class="collapse show" id="certGroupOffcanvas">
+       <ul class="nav flex-column ms-3 mt-1">
+        <li>
+         <a class="nav-link" href="./certification_update.html">
+          <span class="badge bg-success me-2">
+           New
+          </span>
+          Issue/Revoke
+         </a>
+        </li>
+       </ul>
+      </div>
+     </li>
+     <li>
+      <a class="nav-link" href="./regulator_dashboard.html#alerts">
+       <i class="fas fa-exclamation-triangle me-2">
+       </i>
+       Compliance Alerts
+      </a>
+     </li>
+    </ul>
+    <div class="mt-auto pt-3 border-top">
+     <a class="nav-link" href="#">
+      <i class="fas fa-cog me-2">
+      </i>
+      Settings
+     </a>
+     <a class="nav-link" href="./login_page.html">
+      <i class="fas fa-sign-out-alt me-2">
+      </i>
+      Logout
+     </a>
+    </div>
+   </div>
+  </div>
+  <div class="d-flex" id="layout">
+   <!-- Sidebar (Common Component) -->
+   <div class="d-none d-lg-block">
+    <style>
+     :root{--primary:#0000FF;--secondary:#FFFF00;}
+        #regSidebar{background:var(--primary);color:#fff;}
+        #regSidebar .nav-link{color:#fff;border-radius:.375rem;}
+        #regSidebar .nav-link:hover{background:rgba(255,255,255,0.15);}
+        #regSidebar .nav-link.active{background:var(--secondary);color:#000;font-weight:600;}
+        #regHeader.navbar{background:var(--primary)!important;}
+        #regFooter a{color:#6c757d;text-decoration:none;}
+        #regFooter a:hover{color:#000;}
+    </style>
+    <div class="d-flex flex-column flex-shrink-0 p-3" id="regSidebar" style="width:260px;min-height:100vh;">
+     <div class="d-flex align-items-center mb-3">
+      <span class="fs-5 fw-bold text-white">
+       <i class="fas fa-gavel me-2">
+       </i>
+       BHT
+      </span>
+     </div>
+     <div class="d-flex align-items-center mb-3">
+      <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/regsidebar/40/40';" src="https://via.placeholder.com/40"/>
+      <div>
+       <div class="fw-semibold">
+        Regulator Name
+       </div>
+       <small class="text-light opacity-75">
+        Regulatory Agent
+       </small>
+      </div>
+     </div>
+     <hr class="text-light opacity-25"/>
+     <ul class="nav nav-pills flex-column mb-auto">
+      <li class="nav-item">
+       <a class="nav-link active" href="./regulator_dashboard.html">
+        <i class="fas fa-gavel me-2">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li>
+       <a class="nav-link" href="./batch_details.html">
+        <i class="fas fa-search me-2">
+        </i>
+        Search &amp; Audit
+       </a>
+      </li>
+      <li>
+       <a aria-controls="certGroup" aria-expanded="false" class="nav-link" data-bs-toggle="collapse" href="#certGroup" role="button">
+        <i class="fas fa-certificate me-2">
+        </i>
+        Certifications
+       </a>
+       <div class="collapse show" id="certGroup">
+        <ul class="nav flex-column ms-3 mt-1">
+         <li>
+          <a class="nav-link" href="./certification_update.html">
+           <span class="badge bg-success me-2">
+            New
+           </span>
+           Issue/Revoke
+          </a>
+         </li>
+        </ul>
+       </div>
+      </li>
+      <li>
+       <a class="nav-link" href="./regulator_dashboard.html#alerts">
+        <i class="fas fa-exclamation-triangle me-2">
+        </i>
+        Compliance Alerts
+       </a>
+      </li>
+     </ul>
+     <div class="mt-auto pt-3 border-top border-light opacity-25">
+      <a class="nav-link" href="#">
+       <i class="fas fa-cog me-2">
+       </i>
+       Settings
+      </a>
+      <a class="nav-link" href="./login_page.html">
+       <i class="fas fa-sign-out-alt me-2">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </div>
+   <!-- Main Content -->
+   <main class="flex-grow-1" id="mainContent">
+    <div class="container-fluid py-3">
+     <!-- Breadcrumb and Page Title -->
+     <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+       <nav aria-label="breadcrumb" class="breadcrumb mb-1">
+        <span class="breadcrumb-item">
+         <a href="./regulator_dashboard.html">
+          Dashboard
+         </a>
+        </span>
+        <span aria-current="page" class="breadcrumb-item active">
+         Overview
+        </span>
+       </nav>
+       <h1 class="page-title">
+        Regulator Dashboard
+       </h1>
+       <p class="text-muted mb-0">
+        Audit batches, monitor alerts, and manage certifications.
+       </p>
+      </div>
+      <div class="view-switcher d-none d-md-inline-flex">
+       <div class="option active" title="Dashboard">
+        <i class="fa-solid fa-table-columns">
+        </i>
+       </div>
+       <a class="option" href="./batch_details.html" title="Batch Details">
+        <i class="fa-solid fa-table">
+        </i>
+       </a>
+      </div>
+     </div>
+     <!-- System Info Alert -->
+     <div class="alert alert-info d-flex align-items-center" role="alert">
+      <i class="fa-solid fa-circle-info me-2">
+      </i>
+      Live data is updated every 60 seconds. Click an alert to jump to the batch details.
+     </div>
+     <!-- KPI Cards -->
+     <div class="row g-3" id="kpiRow">
+      <div class="col-12 col-sm-6 col-lg-3">
+       <div class="metric-card h-100 kpi-card" data-filter="all">
+        <div class="d-flex justify-content-between align-items-center">
+         <div class="metric-title">
+          Total Batches
+         </div>
+         <i class="fa-solid fa-boxes-stacked text-info">
+         </i>
+        </div>
+        <div class="metric-value" id="kpiTotal">
+         —
+        </div>
+        <small class="text-muted">
+         All registered batches
+        </small>
+       </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+       <div class="metric-card h-100 kpi-card" data-filter="Pending Review">
+        <div class="d-flex justify-content-between align-items-center">
+         <div class="metric-title">
+          Pending Review
+         </div>
+         <i class="fa-solid fa-hourglass-half text-warning">
+         </i>
+        </div>
+        <div class="metric-value" id="kpiPending">
+         —
+        </div>
+        <small class="text-muted">
+         Awaiting regulator action
+        </small>
+       </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+       <div class="metric-card h-100 kpi-card" data-filter="Certified">
+        <div class="d-flex justify-content-between align-items-center">
+         <div class="metric-title">
+          Certified
+         </div>
+         <i class="fa-solid fa-shield-check text-success">
+         </i>
+        </div>
+        <div class="metric-value" id="kpiCertified">
+         —
+        </div>
+        <small class="text-muted">
+         Completed audits
+        </small>
+       </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+       <div class="metric-card h-100 kpi-card" data-scroll="alerts" id="kpiAlertsCard">
+        <div class="d-flex justify-content-between align-items-center">
+         <div class="metric-title">
+          Active Alerts
+         </div>
+         <i class="fa-solid fa-triangle-exclamation text-danger">
+         </i>
+        </div>
+        <div class="metric-value" id="kpiAlerts">
+         —
+        </div>
+        <small class="text-muted">
+         Unresolved compliance issues
+        </small>
+       </div>
+      </div>
+     </div>
+     <!-- Chart: Alerts over time -->
+     <div class="card mt-3">
+      <div class="card-header">
+       <div class="widget-title">
+        Alerts &amp; Reviews (Last 7 days)
+       </div>
+       <div class="text-muted small">
+        Pan/zoom with mouse or pinch. Double-click to reset.
+       </div>
+      </div>
+      <div class="card-body">
+       <canvas height="110" id="alertsChart">
+       </canvas>
+      </div>
+     </div>
+     <!-- Compliance Alerts Panel -->
+     <section class="mt-4" id="alerts">
+      <div class="card">
+       <div class="card-header">
+        <div class="widget-title">
+         <i class="fa-solid fa-bell me-2 text-warning">
+         </i>
+         Compliance Alerts
+        </div>
+        <button class="btn btn-sm btn-light" id="refreshAlerts">
+         <i class="fa-solid fa-rotate">
+         </i>
+         Refresh
+        </button>
+       </div>
+       <div class="card-body p-0">
+        <ul class="list-group list-group-flush" id="alertsList">
+         <!-- Alerts injected by JS -->
+        </ul>
+       </div>
+      </div>
+     </section>
+     <!-- Batch Audit Section -->
+     <section class="mt-4">
+      <div class="card">
+       <div class="card-header">
+        <div class="widget-title d-flex align-items-center">
+         <i class="fa-solid fa-magnifying-glass me-2 text-primary">
+         </i>
+         Batch Audit
+        </div>
+        <div class="d-flex gap-2">
+         <button class="btn btn-light btn-sm" id="resetFilters">
+          <i class="fa-solid fa-eraser">
+          </i>
+          Reset
+         </button>
+        </div>
+       </div>
+       <div class="card-body">
+        <!-- Search & Filters -->
+        <form class="row g-2 align-items-end" id="searchForm">
+         <div class="col-12 col-md-6">
+          <label class="form-label" for="batchSearch">
+           Batch ID
+          </label>
+          <input class="form-control" id="batchSearch" placeholder="e.g., BHT-2026-00123" type="text"/>
+         </div>
+         <div class="col-12 col-sm-6 col-md-3">
+          <label class="form-label" for="statusFilter">
+           Status
+          </label>
+          <select class="form-select" id="statusFilter">
+           <option value="">
+            All
+           </option>
+           <option value="Certified">
+            Certified
+           </option>
+           <option value="Pending Review">
+            Pending Review
+           </option>
+           <option value="Flagged">
+            Flagged
+           </option>
+           <option value="Revoked">
+            Revoked
+           </option>
+          </select>
+         </div>
+         <div class="col-12 col-sm-6 col-md-3 d-grid d-md-flex gap-2">
+          <button class="btn btn-primary" type="submit">
+           <i class="fa-solid fa-search me-1">
+           </i>
+           Search
+          </button>
+          <a class="btn btn-info text-white" href="./batch_details.html">
+           <i class="fa-solid fa-table-list me-1">
+           </i>
+           Open Batch View
+          </a>
+         </div>
+        </form>
+       </div>
+       <div class="card-body pt-0">
+        <!-- Table -->
+        <div class="table-responsive">
+         <table class="table table-hover table-theme table-clickable" id="batchTable">
+          <thead>
+           <tr>
+            <th class="sortable" data-sort="id">
+             Batch ID
+             <i class="fa-solid fa-sort ms-1">
+             </i>
+            </th>
+            <th class="sortable" data-sort="herb">
+             Herb
+             <i class="fa-solid fa-sort ms-1">
+             </i>
+            </th>
+            <th class="sortable" data-sort="farmer">
+             Farmer
+             <i class="fa-solid fa-sort ms-1">
+             </i>
+            </th>
+            <th class="sortable" data-sort="status">
+             Status
+             <i class="fa-solid fa-sort ms-1">
+             </i>
+            </th>
+            <th class="sortable" data-sort="lastUpdate">
+             Last Update
+             <i class="fa-solid fa-sort ms-1">
+             </i>
+            </th>
+            <th>
+             Action
+            </th>
+           </tr>
+          </thead>
+          <tbody id="batchTbody">
+           <!-- Rows injected by JS -->
+          </tbody>
+         </table>
+        </div>
+        <!-- Pagination -->
+        <div class="d-flex justify-content-between align-items-center mt-2">
+         <small class="text-muted" id="pageInfo">
+          Showing 0–0 of 0
+         </small>
+         <nav>
+          <ul class="pagination pagination-sm mb-0" id="pagination">
+           <!-- Pagination injected by JS -->
+          </ul>
+         </nav>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div>
+   </main>
+  </div>
+  <!-- Footer (Common Component) -->
+  <footer class="bg-light border-top py-2" id="regFooter">
+   <div class="container-fluid d-flex justify-content-between align-items-center small">
+    <div>
+     <span class="fw-bold" style="color:#0000FF;">
+      BHT
+     </span>
+     © 2026
+    </div>
+    <div class="d-flex align-items-center gap-3">
+     <a href="#">
+      Terms
+     </a>
+     <a href="#">
+      Privacy
+     </a>
+     <a class="btn btn-outline-primary btn-sm" href="./regulator_dashboard.html#alerts">
+      <i class="fas fa-exclamation-triangle me-1">
+      </i>
+      Alerts
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Toast (System Feedback) -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1060">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-primary border-0" id="sysToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      <i class="fa-solid fa-circle-check me-2">
+      </i>
+      Filters applied.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <!-- Chart.js and Zoom plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.umd.min.js">
+  </script>
+  <!-- Bootstrap 5 Bundle JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   // Mock Data
+const batches = [{
+    id: 'BHT-2026-00123',
+    herb: 'Basil',
+    farmer: 'A. Kumar',
+    status: 'Pending Review',
+    lastUpdate: '2026-02-18T10:22:00Z'
+}, {
+    id: 'BHT-2026-00124',
+    herb: 'Mint',
+    farmer: 'L. Chen',
+    status: 'Certified',
+    lastUpdate: '2026-02-17T14:05:00Z'
+}, {
+    id: 'BHT-2026-00125',
+    herb: 'Turmeric',
+    farmer: 'R. Singh',
+    status: 'Flagged',
+    lastUpdate: '2026-02-18T08:31:00Z'
+}, {
+    id: 'BHT-2026-00126',
+    herb: 'Ginger',
+    farmer: 'M. Silva',
+    status: 'Pending Review',
+    lastUpdate: '2026-02-16T16:40:00Z'
+}, {
+    id: 'BHT-2026-00127',
+    herb: 'Chamomile',
+    farmer: 'E. Garcia',
+    status: 'Certified',
+    lastUpdate: '2026-02-15T09:12:00Z'
+}, {
+    id: 'BHT-2026-00128',
+    herb: 'Peppermint',
+    farmer: 'S. Ahmed',
+    status: 'Revoked',
+    lastUpdate: '2026-02-14T11:00:00Z'
+}, {
+    id: 'BHT-2026-00129',
+    herb: 'Ashwagandha',
+    farmer: 'P. Rao',
+    status: 'Certified',
+    lastUpdate: '2026-02-18T12:45:00Z'
+}, {
+    id: 'BHT-2026-00130',
+    herb: 'Holy Basil',
+    farmer: 'T. Ndlovu',
+    status: 'Flagged',
+    lastUpdate: '2026-02-13T13:29:00Z'
+}, {
+    id: 'BHT-2026-00131',
+    herb: 'Lavender',
+    farmer: 'J. Smith',
+    status: 'Pending Review',
+    lastUpdate: '2026-02-12T18:55:00Z'
+}, {
+    id: 'BHT-2026-00132',
+    herb: 'Licorice',
+    farmer: 'N. Patel',
+    status: 'Certified',
+    lastUpdate: '2026-02-11T07:22:00Z'
+}];
+
+const alerts = [{
+    id: 'ALT-9801',
+    batchId: 'BHT-2026-00125',
+    message: 'Temperature deviation detected during storage.',
+    timestamp: '2026-02-18T10:05:00Z'
+}, {
+    id: 'ALT-9802',
+    batchId: 'BHT-2026-00130',
+    message: 'Missing transport manifest segment.',
+    timestamp: '2026-02-18T09:51:00Z'
+}, {
+    id: 'ALT-9803',
+    batchId: 'BHT-2026-00131',
+    message: 'Delayed processor handoff beyond SLA.',
+    timestamp: '2026-02-17T19:33:00Z'
+}, {
+    id: 'ALT-9804',
+    batchId: 'BHT-2026-00128',
+    message: 'Certification revoked due to audit findings.',
+    timestamp: '2026-02-17T16:02:00Z'
+}, {
+    id: 'ALT-9805',
+    batchId: 'BHT-2026-00126',
+    message: 'GPS deviation on route to processor.',
+    timestamp: '2026-02-17T11:25:00Z'
+}];
+
+// State
+let currentPage = 1;
+const pageSize = 6;
+let sortColumn = 'lastUpdate';
+let sortDirection = 'desc';
+let searchQuery = '';
+let activeStatus = '';
+
+// Helpers
+function formatDate(iso) {
+    const d = new Date(iso);
+    return d.toLocaleString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
+
+function compare(a, b, col, dir) {
+    const mod = dir === 'asc' ? 1 : -1;
+    if (col === 'lastUpdate') return (new Date(a[col]) - new Date(b[col])) * mod;
+    return ('' + a[col]).localeCompare('' + b[col]) * mod;
+}
+
+function applyFilters(data) {
+    return data.filter(r => (!searchQuery || r.id.toLowerCase().includes(searchQuery.toLowerCase())) && (!activeStatus || r.status === activeStatus));
+}
+
+// Render KPI
+function renderKpis() {
+    const total = batches.length;
+    const pending = batches.filter(b => b.status === 'Pending Review').length;
+    const certified = batches.filter(b => b.status === 'Certified').length;
+    const activeAlerts = alerts.length;
+    document.getElementById('kpiTotal').textContent = total;
+    document.getElementById('kpiPending').textContent = pending;
+    document.getElementById('kpiCertified').textContent = certified;
+    document.getElementById('kpiAlerts').textContent = activeAlerts;
+}
+
+// Render Alerts
+function renderAlerts() {
+    const ul = document.getElementById('alertsList');
+    ul.innerHTML = '';
+    alerts.forEach(a => {
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex justify-content-between align-items-start';
+        li.innerHTML = `
+          <div class="me-auto">
+            <div class="fw-semibold"><i class="fa-solid fa-triangle-exclamation text-warning me-2"></i>${a.message}</div>
+            <small class="text-muted">Batch <a href="./batch_details.html" class="link-underline link-underline-opacity-0">${a.batchId}</a> • ${formatDate(a.timestamp)}</small>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-primary" data-batch="${a.batchId}" data-action="view"><i class="fa-solid fa-eye"></i></button>
+            <button class="btn btn-sm btn-outline-success" data-id="${a.id}" data-action="ack"><i class="fa-solid fa-check"></i></button>
+          </div>`;
+        li.addEventListener('click', (e) => {
+            const act = e.target.closest('button');
+            if (!act) {
+                window.location.href = './batch_details.html';
+                return;
+            }
+            const action = act.dataset.action;
+            if (action === 'view') {
+                window.location.href = './batch_details.html';
+            } else if (action === 'ack') {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Alert acknowledged',
+                    text: `${a.id} has been acknowledged.`,
+                    confirmButtonColor: '#0000FF'
+                });
+            }
+        });
+        ul.appendChild(li);
+    });
+}
+
+// Render Table
+function renderTable() {
+    const tbody = document.getElementById('batchTbody');
+    const pageInfo = document.getElementById('pageInfo');
+    const pagination = document.getElementById('pagination');
+
+    const filtered = applyFilters([...batches]);
+    filtered.sort((a, b) => compare(a, b, sortColumn, sortDirection));
+
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    if (currentPage > totalPages) currentPage = totalPages;
+    const start = (currentPage - 1) * pageSize;
+    const pageRows = filtered.slice(start, start + pageSize);
+
+    tbody.innerHTML = '';
+    pageRows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.className = 'align-middle';
+        tr.innerHTML = `
+          <td><span class="fw-semibold">${r.id}</span></td>
+          <td>${r.herb}</td>
+          <td>${r.farmer}</td>
+          <td>${renderStatus(r.status)}</td>
+          <td>${formatDate(r.lastUpdate)}</td>
+          <td>
+            <div class="btn-group btn-group-sm" role="group">
+              <a class="btn btn-outline-primary" href="./batch_details.html" title="Open"><i class="fa-solid fa-up-right-from-square"></i></a>
+              <button class="btn btn-outline-secondary" title="History"><i class="fa-solid fa-clock-rotate-left"></i></button>
+            </div>
+          </td>`;
+        tr.addEventListener('click', (e) => {
+            if (e.target.closest('a,button')) return; // avoid interception
+            window.location.href = './batch_details.html';
+        });
+        tbody.appendChild(tr);
+    });
+
+    const showingFrom = total ? start + 1 : 0;
+    const showingTo = Math.min(start + pageSize, total);
+    pageInfo.textContent = `Showing ${showingFrom}–${showingTo} of ${total}`;
+
+    // Pagination controls
+    pagination.innerHTML = '';
+    const prevLi = document.createElement('li');
+    prevLi.className = `page-item ${currentPage===1?'disabled':''}`;
+    prevLi.innerHTML = `<a class="page-link" href="#" tabindex="-1">Prev</a>`;
+    prevLi.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentPage > 1) {
+            currentPage--;
+            renderTable();
+        }
+    });
+    pagination.appendChild(prevLi);
+
+    for (let p = Math.max(1, currentPage - 2); p <= Math.min(totalPages, currentPage + 2); p++) {
+        const li = document.createElement('li');
+        li.className = `page-item ${p===currentPage?'active':''}`;
+        li.innerHTML = `<a class="page-link" href="#">${p}</a>`;
+        li.addEventListener('click', (e) => {
+            e.preventDefault();
+            currentPage = p;
+            renderTable();
+        });
+        pagination.appendChild(li);
+    }
+
+    const nextLi = document.createElement('li');
+    nextLi.className = `page-item ${currentPage===totalPages?'disabled':''}`;
+    nextLi.innerHTML = `<a class="page-link" href="#">Next</a>`;
+    nextLi.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (currentPage < totalPages) {
+            currentPage++;
+            renderTable();
+        }
+    });
+    pagination.appendChild(nextLi);
+}
+
+function renderStatus(status) {
+    const map = {
+        'Certified': 'success',
+        'Pending Review': 'warning',
+        'Flagged': 'danger',
+        'Revoked': 'secondary'
+    };
+    const tone = map[status] || 'secondary';
+    return `<span class="status-chip ${tone}"><i class="fa-solid fa-circle me-1"></i>${status}</span>`;
+}
+
+// Sort Handlers
+function bindSorting() {
+    document.querySelectorAll('#batchTable thead th.sortable').forEach(th => {
+        th.style.cursor = 'pointer';
+        th.addEventListener('click', () => {
+            const col = th.dataset.sort;
+            if (sortColumn === col) {
+                sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+            } else {
+                sortColumn = col;
+                sortDirection = 'asc';
+            }
+            renderTable();
+        });
+    });
+}
+
+// KPI interactions
+function bindKpi() {
+    document.querySelectorAll('.kpi-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const filter = card.dataset.filter;
+            const scrollTo = card.dataset.scroll;
+            if (filter) {
+                activeStatus = filter === 'all' ? '' : filter;
+                document.getElementById('statusFilter').value = activeStatus;
+                currentPage = 1;
+                renderTable();
+                const toast = new bootstrap.Toast(document.getElementById('sysToast'));
+                document.querySelector('#sysToast .toast-body').innerHTML = `<i class='fa-solid fa-filter me-2'></i>Filtered by: <strong>${activeStatus || 'All'}</strong>`;
+                toast.show();
+            }
+            if (scrollTo) {
+                document.getElementById(scrollTo).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+}
+
+// Chart
+let chart;
+
+function renderChart() {
+    const ctx = document.getElementById('alertsChart');
+    const labels = Array.from({
+        length: 7
+    }).map((_, i) => {
+        const d = new Date();
+        d.setDate(d.getDate() - (6 - i));
+        return d.toLocaleDateString(undefined, {
+            month: 'short',
+            day: '2-digit'
+        });
+    });
+    const alertSeries = [2, 1, 3, 2, 4, 1, 2];
+    const reviewSeries = [5, 4, 6, 5, 7, 5, 6];
+    if (chart) chart.destroy();
+    chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Alerts',
+                data: alertSeries,
+                borderColor: '#CD2026',
+                backgroundColor: 'rgba(205,32,38,0.1)',
+                tension: .25,
+                fill: true,
+                pointRadius: 3
+            }, {
+                label: 'Reviews Completed',
+                data: reviewSeries,
+                borderColor: '#0000FF',
+                backgroundColor: 'rgba(0,0,255,0.1)',
+                tension: .25,
+                fill: true,
+                pointRadius: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            interaction: {
+                mode: 'index',
+                intersect: false
+            },
+            plugins: {
+                legend: {
+                    position: 'top'
+                },
+                tooltip: {
+                    enabled: true
+                },
+                zoom: {
+                    zoom: {
+                        wheel: {
+                            enabled: true
+                        },
+                        pinch: {
+                            enabled: true
+                        },
+                        mode: 'x'
+                    },
+                    pan: {
+                        enabled: true,
+                        mode: 'x'
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                }
+            }
+        }
+    });
+    ctx.ondblclick = () => {
+        chart.resetZoom();
+    };
+}
+
+// Search and Forms
+function bindForms() {
+    document.getElementById('searchForm').addEventListener('submit', e => {
+        e.preventDefault();
+        searchQuery = document.getElementById('batchSearch').value.trim();
+        activeStatus = document.getElementById('statusFilter').value;
+        currentPage = 1;
+        renderTable();
+        new bootstrap.Toast(document.getElementById('sysToast')).show();
+    });
+    document.getElementById('statusFilter').addEventListener('change', e => {
+        activeStatus = e.target.value;
+        currentPage = 1;
+        renderTable();
+    });
+    document.getElementById('resetFilters').addEventListener('click', () => {
+        document.getElementById('batchSearch').value = '';
+        document.getElementById('statusFilter').value = '';
+        searchQuery = '';
+        activeStatus = '';
+        currentPage = 1;
+        renderTable();
+    });
+    // Top bar search mirrors main search
+    const topForm = document.getElementById('topSearchForm');
+    topForm && topForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const v = document.getElementById('topSearchInput').value.trim();
+        document.getElementById('batchSearch').value = v;
+        searchQuery = v;
+        currentPage = 1;
+        renderTable();
+    });
+}
+
+// Alerts refresh button
+function bindAlertsRefresh() {
+    document.getElementById('refreshAlerts').addEventListener('click', () => {
+        Swal.fire({
+            title: 'Alerts Refreshed',
+            text: 'Compliance alerts have been refreshed from the network.',
+            icon: 'success',
+            confirmButtonColor: '#0000FF'
+        });
+        renderAlerts();
+    });
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+    renderKpis();
+    renderAlerts();
+    renderChart();
+    bindSorting();
+    bindKpi();
+    bindForms();
+    bindAlertsRefresh();
+    renderTable();
+    // Enable tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(function(tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl)
+    });
+});
+  </script>
+ </body>
+</html>

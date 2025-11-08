@@ -1,0 +1,54 @@
+/* Batch Registration Page - page-specific styles */
+:root {
+    --action-bar-height: 68px
+    }
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+.main-container {
+    padding-bottom: calc(var(--action-bar-height) + 16px)
+    }
+.sticky-action-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1070;
+    background: var(--surface-0);
+    border-top: 1px solid var(--border-color);
+    height: var(--action-bar-height);
+    display: flex;
+    align-items: center
+    }
+/* Improve select and inputs on mobile */
+#batchForm .form-select, #batchForm .form-control {
+    min-height: 44px
+    }
+/* File list visuals */
+#fileList .list-group-item {
+    background: var(--surface-0)
+    }
+#fileList .btn-outline-danger {
+    --bs-btn-hover-bg: var(--error-soft)
+    }
+/* Drafts table sorting indicator (optional enhancement) */
+th.sortable:hover {
+    background: var(--neutral-soft)
+    }
+/* Offcanvas width for mobile sidebar */
+.offcanvas.offcanvas-start {
+    width: 260px
+    }
+/* Location error message spacing */
+#gpsInvalid {
+    margin-top: 6px
+    }
+/* Responsive tweaks */
+@media (max-width: 575.98px) {
+    .sticky-action-bar {
+        height: 80px
+        }
+    :root {
+        --action-bar-height: 80px
+        }
+    }

@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   BHT • Batch Details
+  </title>
+  <!-- Google Font: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <!-- SweetAlert2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet"/>
+  <!-- Site Theme -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page-specific CSS -->
+  <link href="batch_details.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- Header (Shared) -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" id="sharedHeader">
+   <div class="container-fluid">
+    <button aria-controls="offcanvasShared" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#offcanvasShared" data-bs-toggle="offcanvas" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand fw-bold" href="./farmer_dashboard.html">
+     BHT
+    </a>
+    <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
+     <div class="input-group">
+      <span class="input-group-text bg-white">
+       <i class="fas fa-search">
+       </i>
+      </span>
+      <input aria-label="Search" class="form-control" placeholder="Search Batch ID..." type="search"/>
+     </div>
+    </form>
+    <ul class="navbar-nav ms-auto align-items-center">
+     <li class="nav-item me-2">
+      <a class="btn btn-warning text-dark" href="./scan_page.html">
+       <i class="fas fa-qrcode me-1">
+       </i>
+       Scan
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative" href="#">
+       <i class="fas fa-bell">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+        2
+       </span>
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link" href="#">
+       <i class="fas fa-envelope">
+       </i>
+      </a>
+     </li>
+     <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#">
+       <img alt="User" class="rounded-circle me-2" onerror="this.src='https://picsum.photos/seed/user/32/32'" src="https://via.placeholder.com/32"/>
+       <span id="navUserName">
+        User
+       </span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="#">
+         Settings
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item text-danger" href="./login_page.html">
+         Logout
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <!-- Offcanvas Sidebar (mobile) -->
+  <div aria-labelledby="offcanvasSharedLabel" class="offcanvas offcanvas-start" id="offcanvasShared" style="width:260px;" tabindex="-1">
+   <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasSharedLabel">
+     Menu
+    </h5>
+    <button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body p-0">
+    <div class="d-flex flex-column flex-shrink-0 p-3" id="sharedSidebar" style="width:100%;min-height:100%;">
+     <div class="d-flex align-items-center mb-3">
+      <span class="fs-5 fw-bold text-white">
+       <i class="fas fa-stream me-2">
+       </i>
+       BHT
+      </span>
+     </div>
+     <div class="d-flex align-items-center mb-3">
+      <img alt="Avatar" class="rounded-circle me-2" onerror="this.src='https://picsum.photos/seed/avatar1/40/40'" src="https://via.placeholder.com/40"/>
+      <div>
+       <div class="fw-semibold">
+        User
+       </div>
+       <small class="text-light opacity-75">
+        All Roles
+       </small>
+      </div>
+     </div>
+     <hr class="text-light opacity-25"/>
+     <ul class="nav nav-pills flex-column mb-3">
+      <li class="nav-item">
+       <a class="nav-link text-white" href="#" onclick="history.back();return false;">
+        <i class="fas fa-home me-2">
+        </i>
+        Back to Dashboard
+       </a>
+      </li>
+      <li>
+       <a class="nav-link text-white" href="./scan_page.html">
+        <i class="fas fa-qrcode me-2">
+        </i>
+        Scan Batch
+       </a>
+      </li>
+      <li>
+       <a class="nav-link active" href="./batch_details.html">
+        <i class="fas fa-stream me-2">
+        </i>
+        Batch Details
+       </a>
+      </li>
+     </ul>
+     <div class="accordion" id="sharedQuickActions">
+      <div class="accordion-item bg-transparent border-0">
+       <h2 class="accordion-header" id="qaHead_m">
+        <button aria-controls="qaCollapse_m" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#qaCollapse_m" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+         <i class="fas fa-bolt me-2">
+         </i>
+         Quick Actions
+        </button>
+       </h2>
+       <div class="accordion-collapse collapse" data-bs-parent="#sharedQuickActions" id="qaCollapse_m">
+        <div class="accordion-body p-2">
+         <a class="nav-link text-white" href="./scan_page.html">
+          <i class="fas fa-qrcode me-2">
+          </i>
+          Start Scanning
+         </a>
+         <a class="nav-link text-white" href="#">
+          <i class="fas fa-file-download me-2">
+          </i>
+          Generate Report
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="mt-auto pt-3 border-top border-light opacity-25">
+      <a class="nav-link text-white" href="#">
+       <i class="fas fa-question-circle me-2">
+       </i>
+       Help
+      </a>
+      <a class="nav-link text-white" href="./login_page.html">
+       <i class="fas fa-sign-out-alt me-2">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Main Layout: Sidebar (desktop) + Content -->
+  <div class="container-fluid px-0">
+   <div class="d-flex">
+    <!-- Left Sidebar (desktop only) -->
+    <div class="d-none d-lg-block">
+     <div class="d-flex flex-column flex-shrink-0 p-3" id="sharedSidebar" style="width:260px;min-height:100vh;">
+      <div class="d-flex align-items-center mb-3">
+       <span class="fs-5 fw-bold text-white">
+        <i class="fas fa-stream me-2">
+        </i>
+        BHT
+       </span>
+      </div>
+      <div class="d-flex align-items-center mb-3">
+       <img alt="Avatar" class="rounded-circle me-2" onerror="this.src='https://picsum.photos/seed/avatar2/40/40'" src="https://via.placeholder.com/40"/>
+       <div>
+        <div class="fw-semibold">
+         User
+        </div>
+        <small class="text-light opacity-75">
+         All Roles
+        </small>
+       </div>
+      </div>
+      <hr class="text-light opacity-25"/>
+      <ul class="nav nav-pills flex-column mb-3">
+       <li class="nav-item">
+        <a class="nav-link text-white" href="#" onclick="history.back();return false;">
+         <i class="fas fa-home me-2">
+         </i>
+         Back to Dashboard
+        </a>
+       </li>
+       <li>
+        <a class="nav-link text-white" href="./scan_page.html">
+         <i class="fas fa-qrcode me-2">
+         </i>
+         Scan Batch
+        </a>
+       </li>
+       <li>
+        <a class="nav-link active" href="./batch_details.html">
+         <i class="fas fa-stream me-2">
+         </i>
+         Batch Details
+        </a>
+       </li>
+      </ul>
+      <div class="accordion" id="sharedQuickActions_d">
+       <div class="accordion-item bg-transparent border-0">
+        <h2 class="accordion-header" id="qaHead_d">
+         <button aria-controls="qaCollapse_d" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#qaCollapse_d" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+          <i class="fas fa-bolt me-2">
+          </i>
+          Quick Actions
+         </button>
+        </h2>
+        <div class="accordion-collapse collapse" data-bs-parent="#sharedQuickActions_d" id="qaCollapse_d">
+         <div class="accordion-body p-2">
+          <a class="nav-link text-white" href="./scan_page.html">
+           <i class="fas fa-qrcode me-2">
+           </i>
+           Start Scanning
+          </a>
+          <a class="nav-link text-white" href="#" id="qaGenerateReport">
+           <i class="fas fa-file-download me-2">
+           </i>
+           Generate Report
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="mt-auto pt-3 border-top border-light opacity-25">
+       <a class="nav-link text-white" href="#">
+        <i class="fas fa-question-circle me-2">
+        </i>
+        Help
+       </a>
+       <a class="nav-link text-white" href="./login_page.html">
+        <i class="fas fa-sign-out-alt me-2">
+        </i>
+        Logout
+       </a>
+      </div>
+     </div>
+    </div>
+    <!-- Main Content -->
+    <main class="flex-grow-1">
+     <div class="container-fluid p-3 p-lg-4">
+      <!-- Breadcrumbs -->
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb small mb-3">
+        <li class="breadcrumb-item">
+         <a href="./farmer_dashboard.html">
+          Dashboard
+         </a>
+        </li>
+        <li class="breadcrumb-item">
+         <a href="#">
+          Batches
+         </a>
+        </li>
+        <li aria-current="page" class="breadcrumb-item active">
+         Batch Details
+        </li>
+       </ol>
+      </nav>
+      <!-- System feedback / alert placeholder -->
+      <div class="alert alert-info d-flex align-items-center" id="pageAlert" role="alert">
+       <i class="fa-solid fa-circle-info me-2">
+       </i>
+       Viewing immutable traceability for batch
+       <span class="fw-semibold ms-1" id="alertBatchId">
+        ...
+       </span>
+       .
+      </div>
+      <!-- Batch Summary Header -->
+      <section class="app-card mb-4">
+       <div class="card-header">
+        <div class="d-flex align-items-center gap-2">
+         <i class="fa-solid fa-leaf text-success">
+         </i>
+         <h5 class="mb-0">
+          Batch Summary
+         </h5>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+         <button class="btn btn-light btn-sm" id="btnGenerateReport">
+          <i class="fa-solid fa-file-export me-1">
+          </i>
+          Generate Report
+         </button>
+        </div>
+       </div>
+       <div class="card-body">
+        <div class="row g-3 align-items-center">
+         <div class="col-md-6">
+          <div class="d-flex align-items-center flex-wrap gap-3">
+           <div>
+            <div class="text-muted small">
+             Batch ID
+            </div>
+            <div class="d-flex align-items-center gap-2">
+             <span class="fw-bold" id="batchIdText">
+              BATCH-HT-2025-000391
+             </span>
+             <button class="btn btn-outline-primary btn-sm" data-bs-title="Copy to clipboard" data-bs-toggle="tooltip" id="copyBatchIdBtn">
+              <i class="fa-regular fa-copy">
+              </i>
+             </button>
+            </div>
+           </div>
+           <div>
+            <div class="text-muted small">
+             Herb
+            </div>
+            <div class="fw-semibold" id="herbNameText">
+             Ashwagandha Root
+            </div>
+           </div>
+           <div>
+            <div class="text-muted small">
+             Status
+            </div>
+            <span class="badge badge-status" data-status="In Transit" id="statusBadge">
+             In Transit
+            </span>
+           </div>
+          </div>
+         </div>
+         <div class="col-md-6">
+          <div class="row g-3">
+           <div class="col-sm-4">
+            <div class="text-muted small">
+             Farmer
+            </div>
+            <div class="fw-semibold" id="farmerNameText">
+             Ravi Kumar
+            </div>
+           </div>
+           <div class="col-sm-5">
+            <div class="text-muted small">
+             Origin
+            </div>
+            <div class="fw-semibold" id="originText">
+             Anantapur, India
+            </div>
+           </div>
+           <div class="col-sm-3 text-center">
+            <div class="text-muted small">
+             QR Code
+            </div>
+            <img alt="Batch QR" class="qr-thumb rounded border" id="qrThumb" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&amp;data=BATCH-HT-2025-000391" style="cursor:zoom-in;"/>
+            <div class="small text-muted">
+             click to enlarge
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </section>
+      <div class="row g-4">
+       <!-- Timeline Column -->
+       <div class="col-12 col-lg-8">
+        <div class="app-card mb-4">
+         <div class="card-header">
+          <div class="d-flex align-items-center gap-2">
+           <i class="fa-solid fa-timeline text-primary">
+           </i>
+           <h6 class="mb-0">
+            Traceability Timeline
+           </h6>
+          </div>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+           <div class="input-group input-group-sm" style="max-width:260px;">
+            <span class="input-group-text bg-white">
+             <i class="fa-solid fa-filter">
+             </i>
+            </span>
+            <input class="form-control" id="timelineSearch" placeholder="Filter events..." type="text"/>
+           </div>
+           <div class="input-group input-group-sm" style="max-width:220px;">
+            <label class="input-group-text" for="timelineSort">
+             Sort
+            </label>
+            <select class="form-select" id="timelineSort">
+             <option selected="" value="asc">
+              Oldest → Newest
+             </option>
+             <option value="desc">
+              Newest → Oldest
+             </option>
+            </select>
+           </div>
+           <span class="badge bg-light text-dark" id="timelineCount">
+            6 events
+           </span>
+          </div>
+         </div>
+         <div class="card-body">
+          <!-- Loading skeleton -->
+          <div class="d-grid gap-2" id="timelineLoading">
+           <div class="skeleton" style="height:20px">
+           </div>
+           <div class="skeleton" style="height:20px">
+           </div>
+           <div class="skeleton" style="height:20px">
+           </div>
+          </div>
+          <!-- Timeline List -->
+          <div class="timeline d-none" id="timeline">
+           <!-- Items injected or pre-rendered -->
+           <div class="timeline-item" data-event-name="Batch Registered" data-stakeholder="Farmer" data-time="2025-02-10 08:14">
+            <div class="timeline-dot bg-success">
+            </div>
+            <div class="timeline-content app-card">
+             <div class="card-body py-3 d-flex justify-content-between align-items-center">
+              <div>
+               <div class="fw-semibold">
+                Batch Registered
+               </div>
+               <div class="small text-muted">
+                2025-02-10 08:14 IST • Ravi Kumar (Farmer)
+               </div>
+              </div>
+              <button aria-expanded="false" class="btn btn-sm btn-light" data-bs-target="#ev1" data-bs-toggle="collapse">
+               <i class="fa-solid fa-chevron-down">
+               </i>
+              </button>
+             </div>
+             <div class="collapse border-top" id="ev1">
+              <div class="card-body">
+               <div class="mb-2">
+                Initial registration with seed lot and farm plot reference.
+               </div>
+               <div class="small text-muted">
+                Signature: 0x91b6...a3f9
+               </div>
+              </div>
+             </div>
+            </div>
+           </div>
+           <div class="timeline-item" data-event-name="Harvested" data-stakeholder="Farmer" data-time="2025-03-05 06:30">
+            <div class="timeline-dot bg-success">
+            </div>
+            <div class="timeline-content app-card">
+             <div class="card-body py-3 d-flex justify-content-between align-items-center">
+              <div>
+               <div class="fw-semibold">
+                Harvested
+               </div>
+               <div class="small text-muted">
+                2025-03-05 06:30 IST • Ravi Kumar (Farmer)
+               </div>
+              </div>
+              <button aria-expanded="false" class="btn btn-sm btn-light" data-bs-target="#ev2" data-bs-toggle="collapse">
+               <i class="fa-solid fa-chevron-down">
+               </i>
+              </button>
+             </div>
+             <div class="collapse border-top" id="ev2">
+              <div class="card-body">
+               <div class="mb-2">
+                Lot weight: 520 kg. Moisture 12.1%.
+               </div>
+               <div class="small text-muted">
+                Signature: 0x73cd...2e11
+               </div>
+              </div>
+             </div>
+            </div>
+           </div>
+           <div class="timeline-item" data-event-name="Processing Started" data-stakeholder="Processor" data-time="2025-03-08 10:00">
+            <div class="timeline-dot bg-info">
+            </div>
+            <div class="timeline-content app-card">
+             <div class="card-body py-3 d-flex justify-content-between align-items-center">
+              <div>
+               <div class="fw-semibold">
+                Processing Started
+               </div>
+               <div class="small text-muted">
+                2025-03-08 10:00 IST • GreenHerb Labs (Processor)
+               </div>
+              </div>
+              <button aria-expanded="false" class="btn btn-sm btn-light" data-bs-target="#ev3" data-bs-toggle="collapse">
+               <i class="fa-solid fa-chevron-down">
+               </i>
+              </button>
+             </div>
+             <div class="collapse border-top" id="ev3">
+              <div class="card-body">
+               <div class="mb-2">
+                Cleaning and drying initiated under SOP GH-DRY-12.
+               </div>
+               <div class="small text-muted">
+                Signature: 0xa1cc...73aa
+               </div>
+              </div>
+             </div>
+            </div>
+           </div>
+           <div class="timeline-item" data-event-name="QC Passed" data-stakeholder="Processor" data-time="2025-03-12 16:40">
+            <div class="timeline-dot bg-success">
+            </div>
+            <div class="timeline-content app-card">
+             <div class="card-body py-3 d-flex justify-content-between align-items-center">
+              <div>
+               <div class="fw-semibold">
+                QC Passed
+               </div>
+               <div class="small text-muted">
+                2025-03-12 16:40 IST • GreenHerb Labs (Processor)
+               </div>
+              </div>
+              <button aria-expanded="false" class="btn btn-sm btn-light" data-bs-target="#ev4" data-bs-toggle="collapse">
+               <i class="fa-solid fa-chevron-down">
+               </i>
+              </button>
+             </div>
+             <div class="collapse border-top" id="ev4">
+              <div class="card-body">
+               <div class="mb-2">
+                Microbial and heavy metal tests passed. Report attached.
+               </div>
+               <div class="d-flex flex-wrap gap-2 small">
+                <a class="btn btn-sm btn-outline-primary" href="#">
+                 <i class="fa-solid fa-file-medical me-1">
+                 </i>
+                 Lab Report
+                </a>
+                <a class="btn btn-sm btn-outline-primary" href="#">
+                 <i class="fa-solid fa-certificate me-1">
+                 </i>
+                 COA
+                </a>
+               </div>
+               <div class="small text-muted mt-2">
+                Signature: 0x55e2...aa13
+               </div>
+              </div>
+             </div>
+            </div>
+           </div>
+           <div class="timeline-item" data-event-name="Shipped" data-stakeholder="Exporter" data-time="2025-03-15 09:05">
+            <div class="timeline-dot bg-warning">
+            </div>
+            <div class="timeline-content app-card">
+             <div class="card-body py-3 d-flex justify-content-between align-items-center">
+              <div>
+               <div class="fw-semibold">
+                Shipped
+               </div>
+               <div class="small text-muted">
+                2025-03-15 09:05 IST • Natura Exports (Exporter)
+               </div>
+              </div>
+              <button aria-expanded="false" class="btn btn-sm btn-light" data-bs-target="#ev5" data-bs-toggle="collapse">
+               <i class="fa-solid fa-chevron-down">
+               </i>
+              </button>
+             </div>
+             <div class="collapse border-top" id="ev5">
+              <div class="card-body">
+               <div class="mb-2">
+                AWB: AE123456789, Container: CNT-9087. IoT tracking enabled.
+               </div>
+               <div class="small text-muted">
+                Signature: 0x9de7...44c0
+               </div>
+              </div>
+             </div>
+            </div>
+           </div>
+           <div class="timeline-item" data-event-name="Delivered" data-stakeholder="Importer" data-time="2025-03-22 15:18">
+            <div class="timeline-dot bg-success">
+            </div>
+            <div class="timeline-content app-card">
+             <div class="card-body py-3 d-flex justify-content-between align-items-center">
+              <div>
+               <div class="fw-semibold">
+                Delivered
+               </div>
+               <div class="small text-muted">
+                2025-03-22 15:18 CET • HerbWell Inc. (Importer)
+               </div>
+              </div>
+              <button aria-expanded="false" class="btn btn-sm btn-light" data-bs-target="#ev6" data-bs-toggle="collapse">
+               <i class="fa-solid fa-chevron-down">
+               </i>
+              </button>
+             </div>
+             <div class="collapse border-top" id="ev6">
+              <div class="card-body">
+               <div class="mb-2">
+                Delivery accepted. Seal intact. Temperature within thresholds.
+               </div>
+               <div class="small text-muted">
+                Signature: 0xf2a0...be71
+               </div>
+              </div>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="card-footer d-flex justify-content-between align-items-center small text-muted">
+          <div>
+           Immutable log from blockchain ledger. Sorted:
+           <span id="sortModeText">
+            Oldest → Newest
+           </span>
+          </div>
+          <div>
+           Page 1 of 1
+          </div>
+         </div>
+        </div>
+       </div>
+       <!-- Right Column: Actions + Documents + IoT -->
+       <div class="col-12 col-lg-4">
+        <!-- Action Toolbar -->
+        <div class="app-card mb-4">
+         <div class="card-header">
+          <div class="d-flex align-items-center gap-2">
+           <i class="fa-solid fa-screwdriver-wrench text-primary">
+           </i>
+           <h6 class="mb-0">
+            Actions
+           </h6>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+           <label class="small text-muted">
+            Preview as
+           </label>
+           <select class="form-select form-select-sm" id="roleSelect" style="min-width:160px;">
+            <option>
+             Viewer
+            </option>
+            <option selected="">
+             Regulator
+            </option>
+            <option>
+             Processor
+            </option>
+            <option>
+             Exporter
+            </option>
+           </select>
+          </div>
+         </div>
+         <div class="card-body d-grid gap-2">
+          <button class="btn btn-info d-none" id="btnAddProcessing">
+           <i class="fa-solid fa-flask me-1">
+           </i>
+           Add Processing Log
+          </button>
+          <button class="btn btn-success d-none" id="btnUpdateCert">
+           <i class="fa-solid fa-shield-check me-1">
+           </i>
+           Update Certification
+          </button>
+          <button class="btn btn-warning d-none" id="btnAddLogistics">
+           <i class="fa-solid fa-truck-plane me-1">
+           </i>
+           Add Logistics
+          </button>
+          <button class="btn btn-light" id="btnActionsReport">
+           <i class="fa-solid fa-file-download me-1">
+           </i>
+           Generate Report
+          </button>
+          <div class="small text-muted">
+           Visibility and enablement depends on role and batch status.
+          </div>
+         </div>
+        </div>
+        <!-- Document Viewer -->
+        <div class="app-card mb-4">
+         <div class="card-header">
+          <div class="d-flex align-items-center gap-2">
+           <i class="fa-solid fa-folder-open text-warning">
+           </i>
+           <h6 class="mb-0">
+            Attached Documents
+           </h6>
+          </div>
+          <div class="d-flex gap-2 align-items-center">
+           <div class="input-group input-group-sm" style="max-width:220px;">
+            <span class="input-group-text bg-white">
+             <i class="fa-solid fa-magnifying-glass">
+             </i>
+            </span>
+            <input class="form-control" id="docSearch" placeholder="Search docs..." type="text"/>
+           </div>
+           <select class="form-select form-select-sm" id="docSort">
+            <option selected="" value="new">
+             Newest first
+            </option>
+            <option value="old">
+             Oldest first
+            </option>
+           </select>
+          </div>
+         </div>
+         <div class="card-body">
+          <ul class="list-group list-group-flush" id="docList">
+           <!-- Document items injected by JS -->
+          </ul>
+         </div>
+         <div class="card-footer d-flex justify-content-between align-items-center small text-muted">
+          <div id="docPaginationText">
+           Showing 1–5 of 5
+          </div>
+          <div aria-label="Docs pagination" class="btn-group btn-group-sm" role="group">
+           <button class="btn btn-light" disabled="">
+            <i class="fa-solid fa-chevron-left">
+            </i>
+           </button>
+           <button class="btn btn-light active">
+            1
+           </button>
+           <button class="btn btn-light" disabled="">
+            <i class="fa-solid fa-chevron-right">
+            </i>
+           </button>
+          </div>
+         </div>
+        </div>
+        <!-- IoT Data Display -->
+        <div class="app-card mb-4 d-none" id="iotCard">
+         <div class="card-header">
+          <div class="d-flex align-items-center gap-2">
+           <i class="fa-solid fa-microchip text-info">
+           </i>
+           <h6 class="mb-0">
+            IoT Shipment Monitoring
+           </h6>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+           <div class="form-check form-switch m-0">
+            <input checked="" class="form-check-input" id="realTimeSwitch" role="switch" type="checkbox"/>
+            <label class="form-check-label small" for="realTimeSwitch">
+             Real-time
+            </label>
+           </div>
+           <div class="btn-group btn-group-sm" role="group">
+            <button class="btn btn-light range-btn active" data-range="24h">
+             24h
+            </button>
+            <button class="btn btn-light range-btn" data-range="7d">
+             7d
+            </button>
+            <button class="btn btn-light range-btn" data-range="30d">
+             30d
+            </button>
+           </div>
+          </div>
+         </div>
+         <div class="card-body">
+          <div class="small text-muted mb-2">
+           Thresholds: Temp 2–8°C, Humidity 30–60%
+          </div>
+          <div class="mb-3">
+           <canvas height="180" id="tempChart">
+           </canvas>
+          </div>
+          <div>
+           <canvas height="180" id="humChart">
+           </canvas>
+          </div>
+         </div>
+         <div class="card-footer small text-muted">
+          Hover to see exact values. Pinch/scroll to zoom. Double-click to reset.
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </main>
+   </div>
+  </div>
+  <!-- Footer (Shared) -->
+  <footer class="bg-light border-top py-2 mt-auto" id="sharedFooter">
+   <div class="container-fluid d-flex justify-content-between align-items-center small">
+    <div>
+     <span class="fw-bold" style="color:#0000FF;">
+      BHT
+     </span>
+     © 2026
+    </div>
+    <div class="d-flex align-items-center gap-3">
+     <a href="#">
+      Terms
+     </a>
+     <a href="#">
+      Privacy
+     </a>
+     <a class="btn btn-outline-primary btn-sm" href="./scan_page.html">
+      <i class="fas fa-qrcode me-1">
+      </i>
+      Scan
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Toast Container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center border-0 shadow" id="actionToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      Action completed successfully.
+     </div>
+     <button aria-label="Close" class="btn-close me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- SweetAlert2 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js">
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <!-- Chart.js Zoom Plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.umd.min.js">
+  </script>
+  <script>
+   // Helper: initialize tooltips
+const initTooltips = () => {
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    tooltipTriggerList.map(function(tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl)
+    })
+};
+
+// Mock Data
+const batchData = {
+    id: 'BATCH-HT-2025-000391',
+    herbName: 'Ashwagandha Root',
+    status: 'In Transit',
+    farmer: 'Ravi Kumar',
+    origin: 'Anantapur, India',
+    qr: 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=BATCH-HT-2025-000391'
+};
+
+const documents = [{
+    name: 'Organic Certificate.pdf',
+    url: '#',
+    uploaded: '2025-03-06 11:20',
+    uploader: 'Regulator'
+}, {
+    name: 'Lab COA - Microbial.pdf',
+    url: '#',
+    uploaded: '2025-03-12 17:05',
+    uploader: 'Processor'
+}, {
+    name: 'Shipping Invoice #AE123456.pdf',
+    url: '#',
+    uploaded: '2025-03-15 09:20',
+    uploader: 'Exporter'
+}, {
+    name: 'Customs Declaration.xml',
+    url: '#',
+    uploaded: '2025-03-15 09:35',
+    uploader: 'Exporter'
+}, {
+    name: 'Delivery Acceptance.pdf',
+    url: '#',
+    uploaded: '2025-03-22 16:10',
+    uploader: 'Importer'
+}];
+
+// UI Bindings
+function fillSummary() {
+    document.getElementById('batchIdText').textContent = batchData.id;
+    document.getElementById('alertBatchId').textContent = batchData.id;
+    document.getElementById('herbNameText').textContent = batchData.herbName;
+    document.getElementById('farmerNameText').textContent = batchData.farmer;
+    document.getElementById('originText').textContent = batchData.origin;
+    const statusBadge = document.getElementById('statusBadge');
+    statusBadge.textContent = batchData.status;
+    statusBadge.setAttribute('data-status', batchData.status);
+}
+
+function bindCopy() {
+    const btn = document.getElementById('copyBatchIdBtn');
+    btn.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(batchData.id);
+            Swal.fire({
+                icon: 'success',
+                title: 'Copied',
+                text: 'Batch ID copied to clipboard',
+                timer: 1500,
+                showConfirmButton: false
+            });
+        } catch (e) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Copy failed',
+                text: 'Please copy manually.'
+            });
+        }
+    });
+}
+
+function bindQR() {
+    const img = document.getElementById('qrThumb');
+    img.addEventListener('click', () => {
+        Swal.fire({
+            title: batchData.id,
+            imageUrl: batchData.qr,
+            imageAlt: 'Batch QR',
+            imageWidth: 300,
+            showCloseButton: true,
+            showConfirmButton: false
+        });
+    });
+}
+
+function initTimeline() {
+    // Simulate async load
+    setTimeout(() => {
+        document.getElementById('timelineLoading').classList.add('d-none');
+        document.getElementById('timeline').classList.remove('d-none');
+    }, 800);
+
+    const timeline = document.getElementById('timeline');
+    const search = document.getElementById('timelineSearch');
+    const sortSel = document.getElementById('timelineSort');
+    const sortText = document.getElementById('sortModeText');
+
+    const getItems = () => Array.from(timeline.querySelectorAll('.timeline-item'));
+
+    const filter = () => {
+        const q = search.value.toLowerCase();
+        let visible = 0;
+        getItems().forEach(it => {
+            const txt = (it.dataset.eventName + ' ' + it.dataset.stakeholder + ' ' + it.dataset.time).toLowerCase();
+            const show = txt.includes(q);
+            it.style.display = show ? '' : 'none';
+            if (show) visible++;
+        });
+        document.getElementById('timelineCount').textContent = visible + ' events';
+    };
+
+    const sort = () => {
+        const items = getItems();
+        items.sort((a, b) => {
+            const at = new Date(a.dataset.time.replace(' ', 'T'));
+            const bt = new Date(b.dataset.time.replace(' ', 'T'));
+            return sortSel.value === 'asc' ? at - bt : bt - at;
+        });
+        items.forEach(it => timeline.appendChild(it));
+        sortText.textContent = sortSel.value === 'asc' ? 'Oldest → Newest' : 'Newest → Oldest';
+    };
+
+    search.addEventListener('input', filter);
+    sortSel.addEventListener('change', sort);
+    filter();
+    sort();
+}
+
+function renderDocs() {
+    const list = document.getElementById('docList');
+    const search = document.getElementById('docSearch');
+    const sortSel = document.getElementById('docSort');
+    const pagText = document.getElementById('docPaginationText');
+
+    let current = documents.slice();
+
+    const draw = () => {
+        list.innerHTML = '';
+        current.forEach((d, idx) => {
+            const li = document.createElement('li');
+            li.className = 'list-group-item d-flex justify-content-between align-items-start';
+            li.innerHTML = `
+            <div class="me-2">
+              <div class="fw-semibold"><i class="fa-regular fa-file-lines me-1 text-primary"></i>${d.name}</div>
+              <div class="small text-muted">Uploaded: ${d.uploaded} • ${d.uploader}</div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <a href="${d.url}" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i></a>
+            </div>`;
+            list.appendChild(li);
+        });
+        pagText.textContent = `Showing 1–${current.length} of ${documents.length}`;
+    };
+
+    const apply = () => {
+        const q = search.value.toLowerCase();
+        current = documents.filter(d => (d.name + ' ' + d.uploader).toLowerCase().includes(q));
+        current.sort((a, b) => sortSel.value === 'new' ? (new Date(b.uploaded) - new Date(a.uploaded)) : (new Date(a.uploaded) - new Date(b.uploaded)));
+        draw();
+    };
+
+    search.addEventListener('input', apply);
+    sortSel.addEventListener('change', apply);
+    apply();
+}
+
+function bindActions() {
+    const roleSel = document.getElementById('roleSelect');
+    const btnProc = document.getElementById('btnAddProcessing');
+    const btnCert = document.getElementById('btnUpdateCert');
+    const btnLog = document.getElementById('btnAddLogistics');
+    const iotCard = document.getElementById('iotCard');
+
+    const refresh = () => {
+        const role = roleSel.value;
+        // Reset
+        [btnProc, btnCert, btnLog].forEach(b => {
+            b.classList.add('d-none');
+            b.disabled = false;
+        });
+
+        if (role === 'Processor') {
+            btnProc.classList.remove('d-none');
+            if (batchData.status === 'Delivered') btnProc.disabled = true;
+        } else if (role === 'Regulator') {
+            btnCert.classList.remove('d-none');
+        } else if (role === 'Exporter') {
+            btnLog.classList.remove('d-none');
+            btnLog.disabled = !(batchData.status === 'Processed-Ready for Distribution' || batchData.status === 'In Transit');
+        }
+
+        // IoT visibility: Exporter or Regulator and status In Transit or Delivered
+        const showIoT = (role === 'Exporter' || role === 'Regulator') && (batchData.status === 'In Transit' || batchData.status === 'Delivered');
+        iotCard.classList.toggle('d-none', !showIoT);
+    };
+
+    roleSel.addEventListener('change', refresh);
+
+    const report = () => Swal.fire({
+        icon: 'info',
+        title: 'Generating Report',
+        text: 'Preparing batch summary PDF...',
+        timer: 1400,
+        showConfirmButton: false
+    });
+    document.getElementById('btnGenerateReport').addEventListener('click', report);
+    document.getElementById('btnActionsReport').addEventListener('click', report);
+    const qaGen = document.getElementById('qaGenerateReport');
+    if (qaGen) qaGen.addEventListener('click', report);
+
+    btnProc.addEventListener('click', () => {
+        window.location.href = './processing_log.html?batchId=' + encodeURIComponent(batchData.id);
+    });
+    btnCert.addEventListener('click', () => {
+        window.location.href = './certification_update.html?batchId=' + encodeURIComponent(batchData.id);
+    });
+    btnLog.addEventListener('click', () => {
+        window.location.href = './logistics_form.html?batchId=' + encodeURIComponent(batchData.id);
+    });
+
+    refresh();
+}
+
+// Charts
+let tempChart, humChart;
+
+function initCharts() {
+    const tempCtx = document.getElementById('tempChart');
+    const humCtx = document.getElementById('humChart');
+    if (!tempCtx || !humCtx) return;
+
+    // Sample time labels
+    const labels = Array.from({
+        length: 24
+    }, (_, i) => `${i}:00`);
+    // Sample readings
+    const temps = labels.map((_, i) => 4 + Math.sin(i / 3) * 2 + (i === 12 ? 5 : 0)); // spike at noon
+    const hums = labels.map((_, i) => 48 + Math.cos(i / 4) * 8 + (i === 3 ? 15 : 0)); // spike
+
+    const threshold = {
+        tempMin: 2,
+        tempMax: 8,
+        humMin: 30,
+        humMax: 60
+    };
+
+    const breachColors = temps.map(v => v > threshold.tempMax || v < threshold.tempMin ? 'rgba(205,32,38,0.9)' : 'rgba(0,0,255,0.9)');
+    const humBreachColors = hums.map(v => v > threshold.humMax || v < threshold.humMin ? 'rgba(205,32,38,0.9)' : 'rgba(0,153,210,0.9)');
+
+    tempChart = new Chart(tempCtx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Temperature (°C)',
+                data: temps,
+                borderColor: 'rgba(0,0,255,0.9)',
+                backgroundColor: breachColors,
+                pointRadius: 3,
+                tension: 0.3
+            }, {
+                label: 'Max (8°C)',
+                data: labels.map(() => threshold.tempMax),
+                borderColor: 'rgba(255,165,0,0.8)',
+                borderDash: [6, 6],
+                pointRadius: 0
+            }, {
+                label: 'Min (2°C)',
+                data: labels.map(() => threshold.tempMin),
+                borderColor: 'rgba(255,165,0,0.5)',
+                borderDash: [6, 6],
+                pointRadius: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            interaction: {
+                mode: 'index',
+                intersect: false
+            },
+            plugins: {
+                legend: {
+                    display: true
+                },
+                zoom: {
+                    pan: {
+                        enabled: true,
+                        mode: 'x'
+                    },
+                    zoom: {
+                        wheel: {
+                            enabled: true
+                        },
+                        pinch: {
+                            enabled: true
+                        },
+                        mode: 'x'
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)}`
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: false
+                }
+            }
+        }
+    });
+
+    humChart = new Chart(humCtx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Humidity (%)',
+                data: hums,
+                borderColor: 'rgba(0,153,210,0.9)',
+                backgroundColor: humBreachColors,
+                pointRadius: 3,
+                tension: 0.3
+            }, {
+                label: 'Max (60%)',
+                data: labels.map(() => threshold.humMax),
+                borderColor: 'rgba(255,165,0,0.8)',
+                borderDash: [6, 6],
+                pointRadius: 0
+            }, {
+                label: 'Min (30%)',
+                data: labels.map(() => threshold.humMin),
+                borderColor: 'rgba(255,165,0,0.5)',
+                borderDash: [6, 6],
+                pointRadius: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            interaction: {
+                mode: 'index',
+                intersect: false
+            },
+            plugins: {
+                legend: {
+                    display: true
+                },
+                zoom: {
+                    pan: {
+                        enabled: true,
+                        mode: 'x'
+                    },
+                    zoom: {
+                        wheel: {
+                            enabled: true
+                        },
+                        pinch: {
+                            enabled: true
+                        },
+                        mode: 'x'
+                    }
+                }
+            }
+        }
+    });
+
+    // Range buttons
+    document.querySelectorAll('.range-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            // In a real app, refetch data for range
+            const toast = new bootstrap.Toast(document.getElementById('actionToast'));
+            document.querySelector('#actionToast .toast-body').textContent = 'Switched to ' + btn.dataset.range + ' view';
+            toast.show();
+        });
+    });
+
+    // Reset zoom on double click
+    [tempCtx, humCtx].forEach(c => c.addEventListener('dblclick', () => {
+        tempChart.resetZoom();
+        humChart.resetZoom();
+    }));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Fonts override
+    document.body.style.fontFamily = "'Poppins', var(--font-sans)";
+    initTooltips();
+    fillSummary();
+    bindCopy();
+    bindQR();
+    initTimeline();
+    renderDocs();
+    bindActions();
+    initCharts();
+});
+  </script>
+ </body>
+</html>

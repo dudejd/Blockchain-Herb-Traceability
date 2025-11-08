@@ -1,0 +1,90 @@
+/* monitoring_page.css - Shipment Monitoring Page specific styles */
+/* Ensure brand font across page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Common Components styling (from provided sidebar/header/footer snippet) */
+:root {
+    --primary: #00F;
+    --secondary: #FF0
+    }
+#operatorSidebar {
+    background: var(--primary);
+    color: #fff
+    }
+#operatorSidebar .nav-link {
+    color: #fff;
+    border-radius: 0.375rem
+    }
+#operatorSidebar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.15)
+    }
+#operatorSidebar .nav-link.active {
+    background: var(--secondary);
+    color: #000;
+    font-weight: 600
+    }
+#operatorHeader.navbar {
+    background: var(--primary) !important
+    }
+#operatorFooter a {
+    color: #6c757d;
+    text-decoration: none
+    }
+#operatorFooter a:hover {
+    color: #000
+    }
+/* Layout tweaks */
+#operatorSidebar hr {
+    border-color: rgba(255, 255, 255, 0.2)
+    }
+main .container-fluid {
+    max-width: var(--container-max)
+    }
+/* Gauges and charts */
+.gauge-box {
+    min-height: 240px;
+    display: grid;
+    place-items: center
+    }
+.history-chart {
+    height: 360px
+    }
+/* Status dot sizes */
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%
+    }
+/* Alert table clickable rows */
+#alertTable tbody tr {
+    cursor: pointer
+    }
+#alertTable tbody tr:hover {
+    background: var(--neutral-soft)
+    }
+/* Buttons in headers */
+.card-header .btn {
+    white-space: nowrap
+    }
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+    /* Sidebar replaced by offcanvas; keep content full width */
+    #operatorSidebar {
+        display: none !important
+        }
+    }
+/* Improve offcanvas look */
+.offcanvas .accordion-button {
+    background: var(--secondary)
+    }
+.offcanvas .nav-link.active {
+    font-weight: 600;
+    color: #000;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 0.375rem
+    }
+/* SweetAlert2 theming tweaks (optional) */
+.swal2-popup {
+    border-radius: var(--radius-2)
+    }

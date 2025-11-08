@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   BHT | Processing Log
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Theme CSS (global) -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page CSS -->
+  <link href="processing_log.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- Header (Common Component) -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" id="operatorHeader">
+   <div class="container-fluid">
+    <button aria-controls="offcanvasOperator" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#offcanvasOperator" data-bs-toggle="offcanvas" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand fw-bold" href="./processor_dashboard.html">
+     BHT
+    </a>
+    <form class="d-none d-md-flex ms-3 flex-grow-1" role="search">
+     <div class="input-group">
+      <span class="input-group-text bg-white">
+       <i class="fas fa-search">
+       </i>
+      </span>
+      <input aria-label="Search" class="form-control" placeholder="Search Batches / Shipments..." type="search"/>
+     </div>
+    </form>
+    <ul class="navbar-nav ms-auto align-items-center">
+     <li class="nav-item me-2">
+      <a class="btn btn-warning text-dark" href="./scan_page.html">
+       <i class="fas fa-qrcode me-1">
+       </i>
+       Scan
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="btn btn-outline-light" href="./logistics_form.html">
+       <i class="fas fa-clipboard-list me-1">
+       </i>
+       Add Logistics
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative" href="#">
+       <i class="fas fa-bell">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+        4
+       </span>
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link" href="#">
+       <i class="fas fa-envelope">
+       </i>
+      </a>
+     </li>
+     <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#">
+       <img alt="" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/u/32/32';" src="https://via.placeholder.com/32"/>
+       <span>
+        Operator
+       </span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="#">
+         Settings
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item text-danger" href="./login_page.html">
+         Logout
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <!-- Offcanvas Sidebar for mobile -->
+  <div aria-labelledby="offcanvasOperatorLabel" class="offcanvas offcanvas-start" id="offcanvasOperator" tabindex="-1">
+   <div class="offcanvas-header" style="background:var(--primary); color:#fff;">
+    <h5 class="offcanvas-title" id="offcanvasOperatorLabel">
+     <i class="fas fa-industry me-2">
+     </i>
+     BHT
+    </h5>
+    <button aria-label="Close" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body p-0" style="background:var(--primary); color:#fff;">
+    <div class="d-flex flex-column flex-shrink-0 p-3" style="min-height:100%;">
+     <div class="d-flex align-items-center mb-3">
+      <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/avatar/40/40';" src="https://via.placeholder.com/40"/>
+      <div>
+       <div class="fw-semibold">
+        Operator Name
+       </div>
+       <small class="text-light opacity-75">
+        Processor / Exporter
+       </small>
+      </div>
+     </div>
+     <hr class="text-light opacity-25"/>
+     <div class="mb-2">
+      <a class="btn btn-warning w-100 text-dark" href="./scan_page.html">
+       <i class="fas fa-qrcode me-2">
+       </i>
+       Scan Batch
+      </a>
+     </div>
+     <div class="accordion" id="operatorGroupsOff">
+      <div class="accordion-item bg-transparent border-0">
+       <h2 class="accordion-header" id="procHeadOff">
+        <button aria-controls="procCollapseOff" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#procCollapseOff" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+         <i class="fas fa-tasks me-2">
+         </i>
+         Processing
+        </button>
+       </h2>
+       <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroupsOff" id="procCollapseOff">
+        <div class="accordion-body p-2">
+         <a class="nav-link text-white" href="./processor_dashboard.html">
+          <i class="fas fa-tasks me-2">
+          </i>
+          Processor Dashboard
+         </a>
+         <a class="nav-link text-white" href="./processing_log.html">
+          <i class="fas fa-clipboard-list me-2">
+          </i>
+          Processing Log
+         </a>
+        </div>
+       </div>
+      </div>
+      <div class="accordion-item bg-transparent border-0 mt-2">
+       <h2 class="accordion-header" id="expHeadOff">
+        <button aria-controls="expCollapseOff" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#expCollapseOff" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+         <i class="fas fa-truck me-2">
+         </i>
+         Export
+        </button>
+       </h2>
+       <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroupsOff" id="expCollapseOff">
+        <div class="accordion-body p-2">
+         <a class="nav-link text-white" href="./exporter_dashboard.html">
+          <i class="fas fa-truck me-2">
+          </i>
+          Exporter Dashboard
+         </a>
+         <a class="nav-link text-white" href="./logistics_form.html">
+          <i class="fas fa-clipboard-list me-2">
+          </i>
+          Logistics Form
+         </a>
+         <a class="nav-link text-white" href="./monitoring_page.html">
+          <i class="fas fa-thermometer-half me-2">
+          </i>
+          Monitoring
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="mt-auto pt-3 border-top border-light opacity-25">
+      <a class="nav-link text-white" href="#">
+       <i class="fas fa-cog me-2">
+       </i>
+       Settings
+      </a>
+      <a class="nav-link text-white" href="./login_page.html">
+       <i class="fas fa-sign-out-alt me-2">
+       </i>
+       Logout
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="container-fluid">
+   <div class="row g-0">
+    <!-- Left Sidebar (Common Component) -->
+    <aside class="col-auto d-none d-lg-block border-end">
+     <div class="d-flex flex-column flex-shrink-0 p-3" id="operatorSidebar" style="width:260px;min-height:100vh;">
+      <div class="d-flex align-items-center mb-3">
+       <span class="fs-5 fw-bold text-white">
+        <i class="fas fa-industry me-2">
+        </i>
+        BHT
+       </span>
+      </div>
+      <div class="d-flex align-items-center mb-3">
+       <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/op/40/40';" src="https://via.placeholder.com/40"/>
+       <div>
+        <div class="fw-semibold">
+         Operator Name
+        </div>
+        <small class="text-light opacity-75">
+         Processor / Exporter
+        </small>
+       </div>
+      </div>
+      <hr class="text-light opacity-25"/>
+      <div class="mb-2">
+       <a class="btn btn-warning w-100 text-dark" href="./scan_page.html">
+        <i class="fas fa-qrcode me-2">
+        </i>
+        Scan Batch
+       </a>
+      </div>
+      <div class="accordion" id="operatorGroups">
+       <div class="accordion-item bg-transparent border-0">
+        <h2 class="accordion-header" id="procHead">
+         <button aria-controls="procCollapse" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#procCollapse" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+          <i class="fas fa-tasks me-2">
+          </i>
+          Processing
+         </button>
+        </h2>
+        <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroups" id="procCollapse">
+         <div class="accordion-body p-2">
+          <a class="nav-link" href="./processor_dashboard.html">
+           <i class="fas fa-tasks me-2">
+           </i>
+           Processor Dashboard
+          </a>
+          <a class="nav-link active" href="./processing_log.html">
+           <i class="fas fa-clipboard-list me-2">
+           </i>
+           Processing Log
+          </a>
+         </div>
+        </div>
+       </div>
+       <div class="accordion-item bg-transparent border-0 mt-2">
+        <h2 class="accordion-header" id="expHead">
+         <button aria-controls="expCollapse" aria-expanded="false" class="accordion-button collapsed text-dark" data-bs-target="#expCollapse" data-bs-toggle="collapse" style="background:var(--secondary);border-radius:.375rem;" type="button">
+          <i class="fas fa-truck me-2">
+          </i>
+          Export
+         </button>
+        </h2>
+        <div class="accordion-collapse collapse show" data-bs-parent="#operatorGroups" id="expCollapse">
+         <div class="accordion-body p-2">
+          <a class="nav-link" href="./exporter_dashboard.html">
+           <i class="fas fa-truck me-2">
+           </i>
+           Exporter Dashboard
+          </a>
+          <a class="nav-link" href="./logistics_form.html">
+           <i class="fas fa-clipboard-list me-2">
+           </i>
+           Logistics Form
+          </a>
+          <a class="nav-link" href="./monitoring_page.html">
+           <i class="fas fa-thermometer-half me-2">
+           </i>
+           Monitoring
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="mt-auto pt-3 border-top border-light opacity-25">
+       <a class="nav-link" href="#">
+        <i class="fas fa-cog me-2">
+        </i>
+        Settings
+       </a>
+       <a class="nav-link" href="./login_page.html">
+        <i class="fas fa-sign-out-alt me-2">
+        </i>
+        Logout
+       </a>
+      </div>
+     </div>
+    </aside>
+    <!-- Main Content -->
+    <main class="col main-panel">
+     <!-- Breadcrumb -->
+     <nav aria-label="breadcrumb" class="breadcrumb small">
+      <ol class="breadcrumb mb-2">
+       <li class="breadcrumb-item">
+        <a href="./processor_dashboard.html">
+         Processor
+        </a>
+       </li>
+       <li class="breadcrumb-item">
+        <a href="./processing_log.html">
+         Processing
+        </a>
+       </li>
+       <li aria-current="page" class="breadcrumb-item active">
+        Log Entry
+       </li>
+      </ol>
+     </nav>
+     <!-- Page Header -->
+     <div class="page-header">
+      <div class="d-flex align-items-center gap-2">
+       <h1 class="page-title mb-0">
+        Processing Log
+       </h1>
+       <span class="badge-soft info" id="envBadge">
+        <i class="fa-solid fa-circle-nodes me-1">
+        </i>
+        Immutable Record
+       </span>
+      </div>
+      <div class="navigation-controls">
+       <a class="btn btn-light" href="./batch_details.html">
+        <i class="fa-solid fa-arrow-left me-1">
+        </i>
+        Back to Batch
+       </a>
+       <a class="btn btn-info text-white" href="./scan_page.html">
+        <i class="fa-solid fa-qrcode me-1">
+        </i>
+        Scan
+       </a>
+      </div>
+     </div>
+     <!-- Alerts/Notifications region -->
+     <div aria-live="polite" class="mb-3" id="systemAlerts">
+     </div>
+     <!-- Batch Header Card -->
+     <section class="card app-card mb-4" id="batchHeaderCard">
+      <div class="card-header">
+       <div class="title d-flex align-items-center gap-2">
+        <i class="fa-solid fa-box-open text-primary">
+        </i>
+        <span class="widget-title">
+         Batch
+        </span>
+       </div>
+       <div class="badge-soft info" id="batchStatusBadge">
+        Loading...
+       </div>
+      </div>
+      <div class="card-body">
+       <div class="row g-3 align-items-center" id="batchHeaderContent">
+        <div class="col-md-4">
+         <div class="text-muted small">
+          Batch ID
+         </div>
+         <div class="h6 mb-0" id="batchIdText">
+          <span class="skeleton" style="width: 160px; height: 14px">
+          </span>
+         </div>
+        </div>
+        <div class="col-md-4">
+         <div class="text-muted small">
+          Herb
+         </div>
+         <div class="h6 mb-0" id="herbNameText">
+          <span class="skeleton" style="width: 120px; height: 14px">
+          </span>
+         </div>
+        </div>
+        <div class="col-md-4">
+         <div class="text-muted small">
+          Origin Farm
+         </div>
+         <div class="h6 mb-0" id="originFarmText">
+          <span class="skeleton" style="width: 180px; height: 14px">
+          </span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section>
+     <!-- Processing Form Card -->
+     <section class="card app-card mb-4" id="processingFormCard">
+      <div class="card-header">
+       <div class="title d-flex align-items-center gap-2">
+        <i class="fa-solid fa-clipboard-list text-primary">
+        </i>
+        <span class="widget-title">
+         New Processing Log Entry
+        </span>
+       </div>
+       <span class="text-muted small" id="formHelper">
+        Required fields marked with *
+       </span>
+      </div>
+      <div class="card-body">
+       <form id="processingForm" novalidate="">
+        <!-- Processing Details Input -->
+        <div class="mb-3">
+         <label class="form-label" for="processingNotes">
+          Processing Details *
+         </label>
+         <textarea class="form-control" id="processingNotes" maxlength="1000" placeholder="Describe the processing steps performed (washing, drying parameters, milling details, etc.)" required="" rows="4"></textarea>
+         <div class="d-flex justify-content-between small mt-1">
+          <div class="text-muted">
+           Max 1000 characters
+          </div>
+          <div class="text-muted" id="charCount">
+           0/1000
+          </div>
+         </div>
+         <div class="invalid-feedback">
+          Please provide processing details.
+         </div>
+        </div>
+        <!-- QC Uploader -->
+        <div class="mb-3">
+         <label class="form-label">
+          Quality Control Documents
+         </label>
+         <div class="d-flex flex-wrap gap-2 align-items-center">
+          <label class="btn btn-outline-primary btn-sm mb-2" for="qcFiles">
+           <i class="fa-solid fa-file-arrow-up me-1">
+           </i>
+           Add Files
+          </label>
+          <input accept="application/pdf,image/jpeg,image/png" class="visually-hidden" id="qcFiles" multiple="" type="file"/>
+          <span class="text-muted small">
+           Accepted: PDF, JPG, PNG
+          </span>
+         </div>
+         <ul class="list-group mt-2" id="filesList">
+         </ul>
+        </div>
+        <!-- Status Updater -->
+        <div class="mb-3">
+         <label class="form-label" for="statusSelect">
+          Update Batch Status *
+         </label>
+         <select class="form-select" id="statusSelect" required="">
+          <option disabled="" selected="" value="">
+           Select next status
+          </option>
+         </select>
+         <div class="invalid-feedback">
+          Please select a status.
+         </div>
+        </div>
+        <!-- Actions -->
+        <div class="d-flex justify-content-end gap-2 submit-action-footer">
+         <button class="btn btn-light back-button" id="cancelBtn" type="button">
+          <i class="fa-solid fa-xmark me-1">
+          </i>
+          Cancel
+         </button>
+         <button class="btn btn-primary submit-button" disabled="" id="submitBtn" type="submit">
+          <span class="btn-text">
+           <i class="fa-solid fa-check me-1">
+           </i>
+           Submit Log
+          </span>
+          <span aria-hidden="true" class="spinner-border spinner-border-sm d-none" role="status">
+          </span>
+         </button>
+        </div>
+       </form>
+      </div>
+     </section>
+     <!-- Log History (Collapsible) -->
+     <section class="card app-card mb-4" id="logHistoryCard">
+      <div class="card-header d-flex align-items-center justify-content-between">
+       <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-clock-rotate-left text-primary">
+        </i>
+        <span class="widget-title">
+         Log History
+        </span>
+        <span class="badge-soft primary" id="logCountBadge">
+         0 entries
+        </span>
+       </div>
+       <button aria-controls="logHistoryCollapse" aria-expanded="false" class="btn btn-sm btn-outline-primary" data-bs-target="#logHistoryCollapse" data-bs-toggle="collapse">
+        <i class="fa-solid fa-chevron-down">
+        </i>
+       </button>
+      </div>
+      <div class="collapse" id="logHistoryCollapse">
+       <div class="card-body">
+        <!-- Filters -->
+        <div class="row g-2 align-items-end mb-3">
+         <div class="col-12 col-md-6">
+          <label class="form-label small" for="logSearch">
+           Search
+          </label>
+          <input class="form-control" id="logSearch" placeholder="Search by notes, processor name..."/>
+         </div>
+         <div class="col-6 col-md-3">
+          <label class="form-label small" for="sortSelect">
+           Sort
+          </label>
+          <select class="form-select" id="sortSelect">
+           <option selected="" value="desc">
+            Date: Newest
+           </option>
+           <option value="asc">
+            Date: Oldest
+           </option>
+          </select>
+         </div>
+         <div class="col-6 col-md-3 d-flex gap-2">
+          <button class="btn btn-light w-100" id="clearFilters">
+           <i class="fa-solid fa-broom me-1">
+           </i>
+           Clear
+          </button>
+         </div>
+        </div>
+        <div class="small text-muted mb-2" id="logStats">
+         Showing 0 of 0
+        </div>
+        <div class="timeline" id="logTimeline">
+        </div>
+       </div>
+      </div>
+     </section>
+     <!-- QC Metrics (Chart) -->
+     <section class="card app-card mb-4" id="qcMetricsCard">
+      <div class="card-header">
+       <div class="title d-flex align-items-center gap-2">
+        <i class="fa-solid fa-chart-line text-primary">
+        </i>
+        <span class="widget-title">
+         QC Metrics
+        </span>
+       </div>
+      </div>
+      <div class="card-body">
+       <div class="row g-3 align-items-center">
+        <div class="col-12 col-lg-8">
+         <canvas height="120" id="qcChart">
+         </canvas>
+        </div>
+        <div class="col-12 col-lg-4">
+         <div class="d-grid gap-2">
+          <div class="metric-card">
+           <div class="metric-title">
+            Target Moisture
+           </div>
+           <div class="metric-value">
+            ≤ 12%
+           </div>
+          </div>
+          <div class="metric-card">
+           <div class="metric-title">
+            Latest Moisture
+           </div>
+           <div class="metric-value" id="latestMoisture">
+            --
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section>
+    </main>
+   </div>
+  </div>
+  <!-- Footer (Common Component) -->
+  <footer class="bg-light border-top py-2 mt-auto" id="operatorFooter">
+   <div class="container-fluid d-flex justify-content-between align-items-center small">
+    <div>
+     <span class="fw-bold" style="color:#0000FF;">
+      BHT
+     </span>
+     © 2026
+    </div>
+    <div class="d-flex align-items-center gap-3">
+     <a href="#">
+      Terms
+     </a>
+     <a href="#">
+      Privacy
+     </a>
+     <a class="btn btn-outline-primary btn-sm" href="./monitoring_page.html">
+      <i class="fas fa-thermometer-half me-1">
+      </i>
+      Monitor
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- Toast Container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-success border-0" id="toastSuccess" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      <i class="fa-solid fa-circle-check me-2">
+      </i>
+      Processing log submitted successfully.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.all.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.10/dayjs.min.js">
+  </script>
+  <script>
+   // Apply Poppins globally for this page
+document.addEventListener('DOMContentLoaded', () => {
+    document.body.style.fontFamily = "'Poppins', var(--font-sans)";
+});
+
+// State
+const state = {
+    batchId: null,
+    batch: null,
+    notes: '',
+    files: [],
+    statusOptions: [],
+    selectedStatus: '',
+    isSubmitting: false,
+    logs: [],
+    logsFiltered: []
+};
+
+// Elements
+const els = {};
+document.addEventListener('DOMContentLoaded', () => {
+    els.batchIdText = document.getElementById('batchIdText');
+    els.herbNameText = document.getElementById('herbNameText');
+    els.originFarmText = document.getElementById('originFarmText');
+    els.batchStatusBadge = document.getElementById('batchStatusBadge');
+    els.processingNotes = document.getElementById('processingNotes');
+    els.charCount = document.getElementById('charCount');
+    els.filesInput = document.getElementById('qcFiles');
+    els.filesList = document.getElementById('filesList');
+    els.statusSelect = document.getElementById('statusSelect');
+    els.submitBtn = document.getElementById('submitBtn');
+    els.cancelBtn = document.getElementById('cancelBtn');
+    els.systemAlerts = document.getElementById('systemAlerts');
+    els.logTimeline = document.getElementById('logTimeline');
+    els.logCountBadge = document.getElementById('logCountBadge');
+    els.logStats = document.getElementById('logStats');
+    els.logSearch = document.getElementById('logSearch');
+    els.sortSelect = document.getElementById('sortSelect');
+    els.clearFilters = document.getElementById('clearFilters');
+    els.toastSuccess = new bootstrap.Toast(document.getElementById('toastSuccess'));
+
+    initPage();
+});
+
+function getParam(name, def = '') {
+    const url = new URL(window.location.href);
+    return url.searchParams.get(name) || def;
+}
+
+async function initPage() {
+    state.batchId = getParam('batchId', 'BATCH-2026-00123');
+    renderSkeleton();
+    try {
+        await Promise.all([
+            fetchBatchDetails(state.batchId).then(b => {
+                state.batch = b;
+                renderBatchHeader();
+            }),
+            fetchValidStatuses('Processor', 'In Processing').then(options => {
+                state.statusOptions = options;
+                renderStatusOptions();
+            }),
+            fetchLogHistory(state.batchId).then(logs => {
+                state.logs = logs;
+                state.logsFiltered = logs.slice();
+                renderLogs();
+            })
+        ]);
+    } catch (e) {
+        showAlert('danger', 'Failed to load page data. Please retry.');
+    }
+    attachFormHandlers();
+    renderChart();
+}
+
+function renderSkeleton() {
+    // Already set in HTML via skeleton spans
+}
+
+function renderBatchHeader() {
+    if (!state.batch) return;
+    els.batchIdText.textContent = state.batch.id;
+    els.herbNameText.textContent = state.batch.herbName;
+    els.originFarmText.textContent = state.batch.originFarm;
+    const badge = statusToBadge(state.batch.status);
+    els.batchStatusBadge.className = `badge-soft ${badge.variant}`;
+    els.batchStatusBadge.innerHTML = `<i class="${badge.icon} me-1"></i>${state.batch.status}`;
+}
+
+function statusToBadge(status) {
+    const map = {
+        'In Processing': {
+            variant: 'info',
+            icon: 'fa-solid fa-rotate'
+        },
+        'QC Pending': {
+            variant: 'warning',
+            icon: 'fa-solid fa-triangle-exclamation'
+        },
+        'Completed': {
+            variant: 'success',
+            icon: 'fa-solid fa-circle-check'
+        },
+        'Paused': {
+            variant: 'secondary',
+            icon: 'fa-solid fa-pause'
+        },
+        'Failed QC': {
+            variant: 'error',
+            icon: 'fa-solid fa-xmark'
+        }
+    };
+    return map[status] || {
+        variant: 'primary',
+        icon: 'fa-solid fa-tag'
+    };
+}
+
+function renderStatusOptions() {
+    els.statusSelect.innerHTML = '<option value="" disabled selected>Select next status</option>' + state.statusOptions.map(o => `<option value="${o}">${o}</option>`).join('');
+}
+
+function attachFormHandlers() {
+    els.processingNotes.addEventListener('input', (e) => {
+        state.notes = e.target.value;
+        document.getElementById('charCount').textContent = `${state.notes.length}/1000`;
+        setDirty(true);
+        validateForm();
+    });
+
+    els.filesInput.addEventListener('change', handleFilesSelected);
+
+    els.statusSelect.addEventListener('change', (e) => {
+        state.selectedStatus = e.target.value;
+        setDirty(true);
+        validateForm();
+    });
+
+    document.getElementById('processingForm').addEventListener('submit', onSubmitForm);
+    els.cancelBtn.addEventListener('click', onCancel);
+
+    // Filters
+    els.logSearch.addEventListener('input', applyFilters);
+    els.sortSelect.addEventListener('change', applyFilters);
+    els.clearFilters.addEventListener('click', (e) => {
+        e.preventDefault();
+        clearFilters();
+    });
+}
+
+function setDirty(v) {
+    state.dirty = v;
+}
+
+function validateForm() {
+    const validNotes = state.notes && state.notes.trim().length > 0;
+    const validStatus = !!state.selectedStatus;
+    els.submitBtn.disabled = !(validNotes && validStatus);
+}
+
+function handleFilesSelected(e) {
+    const accepted = ['application/pdf', 'image/jpeg', 'image/png'];
+    const newFiles = Array.from(e.target.files).filter(f => accepted.includes(f.type));
+    const rejected = Array.from(e.target.files).filter(f => !accepted.includes(f.type));
+    if (rejected.length) {
+        showAlert('warning', `Some files were ignored due to unsupported type: ${rejected.map(f=>f.name).join(', ')}`);
+    }
+    state.files.push(...newFiles);
+    renderFilesList();
+    setDirty(true);
+    e.target.value = '';
+}
+
+function renderFilesList() {
+    els.filesList.innerHTML = '';
+    if (!state.files.length) {
+        els.filesList.classList.remove('list-group');
+        return;
+    }
+    els.filesList.classList.add('list-group');
+    state.files.forEach((file, idx) => {
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex justify-content-between align-items-center';
+        li.innerHTML = `<span><i class="fa-solid fa-file me-2 text-info"></i>${file.name} <small class="text-muted">(${Math.ceil(file.size/1024)} KB)</small></span>`;
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-sm btn-outline-danger';
+        btn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+        btn.addEventListener('click', () => {
+            state.files.splice(idx, 1);
+            renderFilesList();
+            setDirty(true);
+        });
+        li.appendChild(btn);
+        els.filesList.appendChild(li);
+    });
+}
+
+async function onSubmitForm(e) {
+    e.preventDefault();
+    // Client-side validation
+    if (!els.processingNotes.value.trim()) {
+        els.processingNotes.classList.add('is-invalid');
+        els.processingNotes.focus();
+        return;
+    } else {
+        els.processingNotes.classList.remove('is-invalid');
+    }
+    if (!els.statusSelect.value) {
+        els.statusSelect.classList.add('is-invalid');
+        els.statusSelect.focus();
+        return;
+    } else {
+        els.statusSelect.classList.remove('is-invalid');
+    }
+
+    // Simulated digital signature flow
+    const {
+        value: confirmSign
+    } = await Swal.fire({
+        title: 'Sign & Submit',
+        html: '<div class="text-start">You are about to sign this log entry and commit it to the blockchain. This action is immutable.</div>',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Sign & Submit',
+        cancelButtonText: 'Cancel',
+    });
+    if (!confirmSign) return;
+
+    setSubmitting(true);
+    try {
+        // Simulate API call
+        await new Promise(res => setTimeout(res, 1200));
+
+        // Update mock logs
+        const newLog = {
+            id: 'log-' + Date.now(),
+            timestamp: new Date().toISOString(),
+            processor: 'You',
+            details: state.notes.trim(),
+            docUrl: null
+        };
+        state.logs.unshift(newLog);
+        state.logsFiltered = state.logs.slice();
+        renderLogs();
+
+        els.toastSuccess.show = true;
+        els.toastSuccess.show();
+
+        // Redirect to dashboard after a short delay
+        setTimeout(() => {
+            window.location.href = './processor_dashboard.html';
+        }, 1200);
+    } catch (err) {
+        showAlert('danger', 'Submission failed. Please try again.');
+    } finally {
+        setSubmitting(false);
+    }
+}
+
+function setSubmitting(v) {
+    state.isSubmitting = v;
+    const spinner = document.querySelector('#submitBtn .spinner-border');
+    const text = document.querySelector('#submitBtn .btn-text');
+    if (v) {
+        spinner.classList.remove('d-none');
+        text.classList.add('visually-hidden');
+        els.submitBtn.disabled = true;
+    } else {
+        spinner.classList.add('d-none');
+        text.classList.remove('visually-hidden');
+        validateForm();
+    }
+}
+
+async function onCancel() {
+    if (!state.dirty) {
+        window.location.href = './processor_dashboard.html';
+        return;
+    }
+    const result = await Swal.fire({
+        title: 'Discard changes?',
+        text: 'You have unsaved changes. Are you sure you want to leave?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Discard',
+        cancelButtonText: 'Stay'
+    });
+    if (result.isConfirmed) {
+        window.location.href = './processor_dashboard.html';
+    }
+}
+
+function showAlert(type, message) {
+    const alert = document.createElement('div');
+    alert.className = `alert alert-${type} d-flex align-items-center`;
+    alert.innerHTML = `<i class="fa-solid ${type==='success'?'fa-circle-check':type==='danger'?'fa-triangle-exclamation':'fa-circle-info'} me-2"></i><div>${message}</div>`;
+    els.systemAlerts.appendChild(alert);
+    setTimeout(() => alert.remove(), 5000);
+}
+
+// Mock APIs
+function fetchBatchDetails(batchId) {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve({
+                id: batchId,
+                herbName: 'Tulsi (Holy Basil)',
+                originFarm: 'Green Valley Farm, Rajasthan',
+                status: 'In Processing'
+            });
+        }, 500);
+    });
+}
+
+function fetchValidStatuses(role, currentStatus) {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            const rules = {
+                'In Processing': ['QC Pending', 'Paused', 'Completed'],
+                'QC Pending': ['Completed', 'Failed QC'],
+                'Paused': ['In Processing']
+            };
+            resolve(rules[currentStatus] || ['Completed']);
+        }, 400);
+    });
+}
+
+function fetchLogHistory(batchId) {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve([{
+                id: 'l6',
+                timestamp: dayjs().subtract(1, 'day').add(2, 'hour').toISOString(),
+                processor: 'Priya S',
+                details: 'Milled leaves to 2mm sieve. Packed interim bags.',
+                docUrl: 'https://example.com/docs/qc-l6.pdf'
+            }, {
+                id: 'l5',
+                timestamp: dayjs().subtract(2, 'day').toISOString(),
+                processor: 'Arun K',
+                details: 'Drying completed at 50°C for 6 hours. Moisture 11.5%.',
+                docUrl: null
+            }, {
+                id: 'l4',
+                timestamp: dayjs().subtract(3, 'day').toISOString(),
+                processor: 'Priya S',
+                details: 'Washing with RO water, spin-dried.',
+                docUrl: 'https://example.com/docs/qc-l4.pdf'
+            }, {
+                id: 'l3',
+                timestamp: dayjs().subtract(4, 'day').toISOString(),
+                processor: 'Rahul M',
+                details: 'Initial sorting and foreign matter removal.',
+                docUrl: null
+            }, {
+                id: 'l2',
+                timestamp: dayjs().subtract(5, 'day').toISOString(),
+                processor: 'Rahul M',
+                details: 'Batch received at processing unit. Weight 520kg.',
+                docUrl: null
+            }, {
+                id: 'l1',
+                timestamp: dayjs().subtract(6, 'day').toISOString(),
+                processor: 'System',
+                details: 'Batch registered and assigned to processing queue.',
+                docUrl: null
+            }]);
+        }, 600);
+    });
+}
+
+function renderLogs() {
+    applyFilters(true); // initial render without reading inputs again
+}
+
+function applyFilters(initial = false) {
+    let items = state.logs.slice();
+    const q = initial ? '' : (els.logSearch.value || '').toLowerCase();
+    if (q) {
+        items = items.filter(l => l.details.toLowerCase().includes(q) || (l.processor || '').toLowerCase().includes(q));
+    }
+    const sortDir = els.sortSelect.value || 'desc';
+    items.sort((a, b) => sortDir === 'asc' ? (new Date(a.timestamp) - new Date(b.timestamp)) : (new Date(b.timestamp) - new Date(a.timestamp)));
+    state.logsFiltered = items;
+    renderLogTimeline();
+}
+
+function clearFilters() {
+    els.logSearch.value = '';
+    els.sortSelect.value = 'desc';
+    applyFilters();
+}
+
+function renderLogTimeline() {
+    els.logTimeline.innerHTML = '';
+    const total = state.logs.length;
+    const shown = state.logsFiltered.length;
+    els.logCountBadge.textContent = `${total} entries`;
+    els.logStats.textContent = `Showing ${shown} of ${total}`;
+
+    state.logsFiltered.forEach(entry => {
+        const card = document.createElement('div');
+        card.className = 'timeline-item card mb-2';
+        card.innerHTML = `
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="fw-semibold">${entry.processor}</div>
+                <div class="small text-muted">${dayjs(entry.timestamp).format('MMM D, YYYY • HH:mm')}</div>
+              </div>
+              ${entry.docUrl ? `<a class="btn btn-sm btn-outline-info" href="${entry.docUrl}" target="_blank" rel="noopener"><i class=\"fa-solid fa-file-pdf me-1\"></i>Document</a>` : ''}
+            </div>
+            <p class="mb-0 mt-2">${escapeHtml(entry.details)}</p>
+          </div>`;
+        els.logTimeline.appendChild(card);
+    });
+}
+
+function escapeHtml(str) {
+    return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+// Chart
+let qcChart;
+
+function renderChart() {
+    const ctx = document.getElementById('qcChart');
+    const labels = [5, 4, 3, 2, 1, 0].map(d => dayjs().subtract(d, 'day').format('MMM D'));
+    const data = [12.4, 12.1, 11.9, 11.8, 11.6, 11.5];
+    document.getElementById('latestMoisture').textContent = data[data.length - 1].toFixed(1) + '%';
+    qcChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Moisture %',
+                data,
+                tension: 0.35,
+                borderColor: 'rgba(0, 0, 255, 0.8)',
+                backgroundColor: 'rgba(0, 0, 255, 0.1)',
+                fill: true,
+                pointRadius: 3,
+                pointHoverRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: false,
+                    suggestedMin: 10.5,
+                    suggestedMax: 13
+                }
+            },
+            plugins: {
+                legend: {
+                    display: true
+                },
+                tooltip: {
+                    enabled: true,
+                    mode: 'index',
+                    intersect: false
+                }
+            },
+            interaction: {
+                mode: 'nearest',
+                axis: 'x',
+                intersect: false
+            }
+        }
+    });
+}
+  </script>
+ </body>
+</html>

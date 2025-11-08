@@ -1,0 +1,53 @@
+/* certification_update.css - page-specific styles for Certification Update Page */
+/* Ensure the content area uses available space next to sidebar */
+@media (min-width: 992px) {
+    .main-panel {
+        padding-left: 24px
+        }
+    }
+/* Action toggle spacing on small screens */
+.action-toggle .btn {
+    min-width: 170px
+    }
+@media (max-width: 575.98px) {
+    .action-toggle {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px
+        }
+    }
+/* Improve badge subtle variants when using Bootstrap 5 */
+.badge.bg-success-subtle {
+    background-color: #e5f1ed !important;
+    color: #0d5c3d !important;
+    border: 1px solid #cfe6df !important
+    }
+.badge.bg-danger-subtle {
+    background-color: #fae8e9 !important;
+    color: #7a0f12 !important;
+    border: 1px solid #f3cacc !important
+    }
+.badge.bg-warning-subtle {
+    background-color: #fff6e5 !important;
+    color: #5a3f00 !important;
+    border: 1px solid #ffe5b8 !important
+    }
+/* Improve table header sort affordance */
+#auditTable thead th.sortable {
+    user-select: none
+    }
+#auditTable tbody tr:hover {
+    background: rgba(0, 0, 0, 0.02)
+    }
+/* Card header title alignment */
+.card-header .title {
+    font-weight: 600
+    }
+/* Submit button spinner/label handling handled in JS, but ensure consistent spacing */
+#submitBtn .spinner-border {
+    vertical-align: -2px
+    }
+/* SweetAlert2 content alignment tweak */
+.swal2-html-container {
+    text-align: left !important
+    }

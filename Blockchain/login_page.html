@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   BHT - Secure Login
+  </title>
+  <!-- Brand Typography: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <!-- Font Awesome 6 -->
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+   <!-- Global Theme CSS -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page Specific CSS -->
+   <link href="login_page.css" rel="stylesheet"/>
+  </link>
+ </head>
+ <body class="d-flex flex-column min-vh-100">
+  <!-- Common Components Styles (Header/Footer palette & public sidebar styles; sidebar not used on this page) -->
+  <style>
+   :root{--primary:#0000FF;--secondary:#FFFF00;}
+    #publicSidebar{background:var(--primary);color:#fff;}
+    #publicSidebar .nav-link{color:#fff;border-radius:.375rem;}
+    #publicSidebar .nav-link:hover{background:rgba(255,255,255,0.15);} 
+    #publicSidebar .nav-link.active{background:var(--secondary);color:#000;font-weight:600;}
+    #publicHeader.navbar{background:var(--primary)!important;}
+    #publicFooter a{color:#6c757d;text-decoration:none;}
+    #publicFooter a:hover{color:#000;}
+  </style>
+  <!-- Header (kept consistent across pages) -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" id="publicHeader">
+   <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">
+     BHT
+    </a>
+    <button aria-controls="publicNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#publicNav" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="publicNav">
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item">
+       <a class="nav-link" href="#">
+        <i class="fas fa-file-contract me-1">
+        </i>
+        Terms
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="#">
+        <i class="fas fa-user-shield me-1">
+        </i>
+        Privacy
+       </a>
+      </li>
+     </ul>
+    </div>
+   </div>
+  </nav>
+  <main class="flex-fill d-flex align-items-center justify-content-center py-4">
+   <div class="container">
+    <div class="row justify-content-center">
+     <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+      <div class="login-form-container">
+       <!-- LogoDisplay -->
+       <div class="text-center mb-3">
+        <img alt="BHT Logo" class="mx-auto d-block rounded logo-img" onerror="this.src='https://picsum.photos/id/237/120/120'" src="https://picsum.photos/seed/bhtlogo/120/120"/>
+        <h1 class="h4 mt-2 fw-bold text-strong">
+         Blockchain Herb Traceability
+        </h1>
+        <p class="text-muted small mb-0">
+         Secure Access Portal
+        </p>
+       </div>
+       <!-- Notification area (system feedback) -->
+       <div aria-live="polite" class="alert alert-danger d-none" id="formAlert" role="alert">
+       </div>
+       <!-- AuthenticationForm -->
+       <form class="needs-validation" id="authForm" novalidate="">
+        <!-- CredentialInputFields -->
+        <div class="mb-3">
+         <label class="form-label" for="userId">
+          User ID
+         </label>
+         <input autocomplete="username" class="form-control" id="userId" placeholder="Enter your User ID" required="" type="text"/>
+         <div class="invalid-feedback">
+          Please enter your User ID.
+         </div>
+        </div>
+        <div class="mb-2 position-relative">
+         <label class="form-label" for="pin">
+          PIN
+         </label>
+         <div class="input-group">
+          <input aria-describedby="pinHelp" autocomplete="current-password" class="form-control" id="pin" inputmode="numeric" maxlength="6" pattern="\d{4,6}" placeholder="4-6 digit PIN" required="" type="password"/>
+          <button aria-label="Show PIN" class="btn btn-light" id="togglePin" type="button">
+           <i aria-hidden="true" class="fas fa-eye toggle-visibility-icon">
+           </i>
+          </button>
+         </div>
+         <div class="form-text" id="pinHelp">
+          PIN must be 4-6 digits.
+         </div>
+         <div class="invalid-feedback">
+          Please enter a valid 4-6 digit PIN.
+         </div>
+        </div>
+        <div class="d-flex align-items-center justify-content-between mt-3">
+         <div class="form-check">
+          <input class="form-check-input" id="enableBiometric" type="checkbox"/>
+          <label class="form-check-label small" for="enableBiometric">
+           Enable biometric login on this device
+          </label>
+         </div>
+         <!-- SupportLink -->
+         <a class="small" href="#" id="forgotPinLink">
+          Forgot PIN?
+         </a>
+        </div>
+        <!-- ActionButtons -->
+        <div class="d-grid gap-2 mt-3">
+         <button class="btn btn-primary" disabled="" id="loginBtn" type="submit">
+          <span class="btn-label">
+           <i class="fas fa-sign-in-alt me-2">
+           </i>
+           Login
+          </span>
+          <span aria-hidden="true" class="spinner-border spinner-border-sm ms-2 d-none" role="status">
+          </span>
+         </button>
+         <button aria-label="Login with Biometrics" class="btn btn-info d-none" id="biometricBtn" type="button">
+          <i class="fas fa-fingerprint me-2">
+          </i>
+          Login with Biometrics
+         </button>
+         <small class="text-muted text-center d-block" id="biometricNote">
+          Biometric login will appear here once enabled and supported on your device.
+         </small>
+        </div>
+       </form>
+      </div>
+      <!-- Demo Accounts (Bottom of page) -->
+      <div class="card mt-3">
+       <div class="card-header d-flex align-items-center">
+        <i class="fas fa-user-check me-2 text-info">
+        </i>
+        <span class="fw-semibold">
+         Demo Accounts for Testing
+        </span>
+       </div>
+       <div class="card-body">
+        <p class="mb-2 small text-muted">
+         Use any of the following User ID / PIN pairs to explore role-specific dashboards:
+        </p>
+        <ul class="list-group small">
+         <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>
+           <strong>
+            farmer1
+           </strong>
+           / 1234
+          </span>
+          <span class="badge bg-success">
+           Farmer
+          </span>
+         </li>
+         <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>
+           <strong>
+            processor1
+           </strong>
+           / 2345
+          </span>
+          <span class="badge bg-primary">
+           Processor
+          </span>
+         </li>
+         <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>
+           <strong>
+            regulator1
+           </strong>
+           / 3456
+          </span>
+          <span class="badge bg-warning text-dark">
+           Regulator
+          </span>
+         </li>
+         <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>
+           <strong>
+            exporter1
+           </strong>
+           / 4567
+          </span>
+          <span class="badge bg-info text-dark">
+           Exporter
+          </span>
+         </li>
+         <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>
+           <strong>
+            scanner1
+           </strong>
+           / 5678
+          </span>
+          <span class="badge bg-secondary">
+           Scan Ops
+          </span>
+         </li>
+         <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>
+           <strong>
+            qa1
+           </strong>
+           / 6789
+          </span>
+          <span class="badge bg-dark">
+           QA Monitor
+          </span>
+         </li>
+        </ul>
+        <div class="mt-2 small text-muted">
+         On successful login, you will be redirected to the corresponding page.
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Footer (kept consistent across pages) -->
+  <footer class="bg-light border-top py-2 mt-auto" id="publicFooter">
+   <div class="container-fluid d-flex justify-content-between align-items-center small">
+    <div>
+     <span class="fw-bold" style="color:#0000FF;">
+      BHT
+     </span>
+     © 2026
+    </div>
+    <div class="d-flex align-items-center gap-3">
+     <a href="#">
+      Terms
+     </a>
+     <a href="#">
+      Privacy
+     </a>
+    </div>
+   </div>
+  </footer>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- Page Scripts -->
+  <script>
+   // Mock user database & routing
+const USERS = {
+    'farmer1': {
+        pin: '1234',
+        role: 'Farmer',
+        redirect: './farmer_dashboard.html'
+    },
+    'processor1': {
+        pin: '2345',
+        role: 'Processor',
+        redirect: './processor_dashboard.html'
+    },
+    'regulator1': {
+        pin: '3456',
+        role: 'Regulator',
+        redirect: './regulator_dashboard.html'
+    },
+    'exporter1': {
+        pin: '4567',
+        role: 'Exporter',
+        redirect: './exporter_dashboard.html'
+    },
+    'scanner1': {
+        pin: '5678',
+        role: 'Scan Ops',
+        redirect: './scan_page.html'
+    },
+    'qa1': {
+        pin: '6789',
+        role: 'Monitoring',
+        redirect: './monitoring_page.html'
+    }
+};
+
+const authForm = document.getElementById('authForm');
+const userIdEl = document.getElementById('userId');
+const pinEl = document.getElementById('pin');
+const loginBtn = document.getElementById('loginBtn');
+const loginSpinner = loginBtn.querySelector('.spinner-border');
+const formAlert = document.getElementById('formAlert');
+const togglePinBtn = document.getElementById('togglePin');
+const enableBiometricEl = document.getElementById('enableBiometric');
+const biometricBtn = document.getElementById('biometricBtn');
+const biometricNote = document.getElementById('biometricNote');
+const forgotPinLink = document.getElementById('forgotPinLink');
+
+// Helpers
+const isValidPin = (val) => /^\d{4,6}$/.test(val);
+const updateLoginButtonState = () => {
+    const valid = userIdEl.value.trim() !== '' && isValidPin(pinEl.value.trim());
+    loginBtn.disabled = !valid;
+};
+const showError = (msg) => {
+    formAlert.textContent = msg;
+    formAlert.classList.remove('d-none');
+};
+const clearError = () => {
+    formAlert.textContent = '';
+    formAlert.classList.add('d-none');
+};
+const setLoading = (loading) => {
+    if (loading) {
+        loginBtn.setAttribute('disabled', 'disabled');
+        userIdEl.setAttribute('disabled', 'disabled');
+        pinEl.setAttribute('disabled', 'disabled');
+        loginSpinner.classList.remove('d-none');
+    } else {
+        userIdEl.removeAttribute('disabled');
+        pinEl.removeAttribute('disabled');
+        loginSpinner.classList.add('d-none');
+        updateLoginButtonState();
+    }
+};
+
+// PIN numeric enforcement
+pinEl.addEventListener('input', () => {
+    pinEl.value = pinEl.value.replace(/\D/g, '').slice(0, 6);
+    updateLoginButtonState();
+});
+userIdEl.addEventListener('input', updateLoginButtonState);
+
+// Toggle PIN visibility
+togglePinBtn.addEventListener('click', () => {
+    const isPwd = pinEl.getAttribute('type') === 'password';
+    pinEl.setAttribute('type', isPwd ? 'text' : 'password');
+    togglePinBtn.innerHTML = isPwd ?
+        '<i class="fas fa-eye-slash toggle-visibility-icon" aria-hidden="true"></i>' :
+        '<i class="fas fa-eye toggle-visibility-icon" aria-hidden="true"></i>';
+    togglePinBtn.setAttribute('aria-label', isPwd ? 'Hide PIN' : 'Show PIN');
+    pinEl.focus();
+});
+
+// Forgot PIN handler
+forgotPinLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    Swal.fire({
+        icon: 'info',
+        title: 'Forgot PIN',
+        html: '<div class="text-start">\
+               <p class="mb-2">For security, PIN resets require verification.</p>\
+               <ul class="mb-0">\
+                 <li>Contact your organization admin</li>\
+                 <li>Or visit an authorized center for identity verification</li>\
+               </ul>\
+               <hr class="my-2"><p class="mb-0 text-muted small">Demo tip: use the test accounts listed below.</p></div>',
+        confirmButtonText: 'Okay',
+        customClass: {
+            confirmButton: 'btn btn-primary'
+        },
+        buttonsStyling: false
+    });
+});
+
+// Biometric capability check (WebAuthn/platform authenticator)
+async function evaluateBiometricAvailability() {
+    try {
+        const supported = !!window.PublicKeyCredential && typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function' ?
+            await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable() :
+            false;
+        const enrolled = localStorage.getItem('bhtBiometricEnrolled') === 'true';
+        const enrolledUser = localStorage.getItem('bhtBiometricUser');
+
+        if (supported && enrolled && enrolledUser) {
+            biometricBtn.classList.remove('d-none');
+            biometricNote.classList.add('d-none');
+            document.body.classList.add('biometric-available');
+        } else {
+            biometricBtn.classList.add('d-none');
+            biometricNote.classList.remove('d-none');
+            document.body.classList.remove('biometric-available');
+        }
+    } catch (err) {
+        biometricBtn.classList.add('d-none');
+        biometricNote.classList.remove('d-none');
+    }
+}
+
+evaluateBiometricAvailability();
+
+// Form submit (Login)
+authForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    clearError();
+
+    // Browser validation feedback
+    if (!authForm.checkValidity() || !isValidPin(pinEl.value)) {
+        authForm.classList.add('was-validated');
+        updateLoginButtonState();
+        return;
+    }
+
+    const uid = userIdEl.value.trim();
+    const pin = pinEl.value.trim();
+    const record = USERS[uid];
+
+    setLoading(true);
+
+    setTimeout(() => {
+        if (record && record.pin === pin) {
+            // configure biometrics on success if opted-in and supported
+            const wantsBiometric = enableBiometricEl.checked;
+            if (wantsBiometric) {
+                localStorage.setItem('bhtBiometricEnrolled', 'true');
+                localStorage.setItem('bhtBiometricUser', uid);
+            }
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Welcome',
+                text: `${record.role} authenticated. Redirecting...`,
+                timer: 1200,
+                showConfirmButton: false
+            });
+            setTimeout(() => {
+                window.location.href = record.redirect;
+            }, 1100);
+        } else {
+            showError('Invalid credentials. Please check your User ID and PIN.');
+            pinEl.value = '';
+            pinEl.focus();
+        }
+        setLoading(false);
+        evaluateBiometricAvailability();
+    }, 800);
+});
+
+// Biometric login
+biometricBtn.addEventListener('click', async () => {
+    const uid = localStorage.getItem('bhtBiometricUser');
+    if (!uid || !USERS[uid]) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Biometric not configured',
+            text: 'Please login once and enable biometric to use this feature.'
+        });
+        return;
+    }
+    // Demo biometric prompt
+    const result = await Swal.fire({
+        title: 'Biometric Authentication',
+        html: '<div class="d-flex flex-column align-items-center">\
+                <i class="fas fa-fingerprint mb-2" style="font-size:2rem;color:#0099D2"></i>\
+                <div>Touch your fingerprint sensor to continue.</div>\
+               </div>',
+        showCancelButton: true,
+        confirmButtonText: 'Authenticate',
+        cancelButtonText: 'Cancel',
+        reverseButtons: true,
+        customClass: {
+            confirmButton: 'btn btn-info',
+            cancelButton: 'btn btn-light'
+        },
+        buttonsStyling: false
+    });
+    if (result.isConfirmed) {
+        const record = USERS[uid];
+        Swal.fire({
+            icon: 'success',
+            title: 'Authenticated',
+            text: `Welcome back, ${uid}. Redirecting...`,
+            timer: 1200,
+            showConfirmButton: false
+        });
+        setTimeout(() => {
+            window.location.href = record.redirect;
+        }, 1000);
+    }
+});
+  </script>
+ </body>
+</html>

@@ -1,0 +1,60 @@
+/* add_logistics.css - Page-specific styles for Add Logistics Information */
+/* 1) Page typography: prefer Poppins for this page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* 2) Layout adjustments for fixed sidebar and sticky header */
+@media (min-width: 992px) {
+    #mainContent {
+        margin-left: 280px
+        }
+    }
+/* Ensure main content doesn't hide behind header */
+#mainContent {
+    padding-top: var(--space-4)
+    }
+/* 3) Form action bar (sticky within viewport) */
+.form-action-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 100;
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.06);
+    backdrop-filter: saturate(180%) blur(6px)
+    }
+/* 4) Minor card spacing in headers */
+.card-header .title .widget-title {
+    font-weight: 700
+    }
+.card-header small {
+    color: var(--text-muted)
+    }
+/* 5) Documents table icon spacing */
+#docsTable i {
+    width: 18px;
+    text-align: center
+    }
+/* 6) Chart area - consistent height */
+#previewChartCard .card-body {
+    height: 260px
+    }
+/* 7) Responsive tweaks */
+@media (max-width: 575.98px) {
+    .form-action-bar .container-fluid {
+        flex-direction: column;
+        align-items: stretch !important
+        }
+    .form-action-bar .btn {
+        width: 100%
+        }
+    }
+/* 8) Accessibility: improve focus ring for controls in this page */
+/* 9) Helper: soften skeleton corners in header */
+#batchSummarySkeleton .skeleton {
+    border-radius: 10px
+    }
+/* 10) Keep exporter components consistent across pages */
+:root {
+    /* Map component-level CSS vars used by provided components to theme colors */
+    --primary: var(--color-primary);
+    --secondary: var(--color-secondary)
+    }
